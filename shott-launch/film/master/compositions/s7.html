@@ -1,0 +1,48 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    #root .ground { position: absolute; inset: 0; background: #f3e9e4; }
+    #root .card { position: absolute; overflow: hidden; transform-origin: 0 0; }
+    #root .card img, #root .card .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .mask img { position: absolute; display: block; }
+    #root .hl { position: absolute; margin: 0; font-size: 96px; line-height: 1.04; letter-spacing: -0.02em; font-weight: 300; white-space: nowrap; opacity: 0; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(20, 20, 22, 0.85); opacity: 0; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.18); }
+    #root .win { position: absolute; overflow: hidden; }
+    #root .win img { position: absolute; left: 0; display: block; }
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1920" data-height="1080">
+    <div class="ground"></div>
+    <div class="win" data-layout-allow-overflow id="s7-home"><img id="s7-img" src="assets/captures/s7-home.png" alt="" /></div>
+    <h1 class="hl" id="s7-hl"><span class="w">Never</span> <span class="w">asks</span> <span class="w">to</span><br /> <b><span class="w">read</span> <span class="w">your</span> <span class="w">photos</span></b> </h1>
+  </div>
+  <script>
+    (function () {
+      const S = SH.scene(972);
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      // Home opens where S6c left it: the Recent grid, centred, at 0.82. The five tiles are the five edits.
+      const h = S.C("s7-home"), g = h.points.grid;
+      const HX = Math.round(960 - (g[0] + g[2] / 2)), HY = -Math.round(g[1] - 40);
+      Object.assign($("#s7-home").style, { left: "0px", top: "0px", width: "1920px", height: "1080px" });
+      // The status bar never shows: the image is clipped above source y 170.
+      Object.assign($("#s7-img").style, { width: h.w + "px", height: h.h + "px", left: HX + "px", top: HY + "px", clipPath: "inset(" + Math.round(170 * h.scale) + "px 0px 0px 0px)" });
+      // 972-986: the camera pulls back to the whole Home at 0.42 on the left, mark included (S8 pushes into it).
+      const k = 0.42 / h.scale, WX = 96, WY = Math.round(54 - 170 * 0.42);
+      gsap.set("#s7-img", { transformOrigin: "0px 0px" });
+      tl.to("#s7-img", { x: WX - HX, y: WY - HY, scale: k, duration: S.dur(14), ease: "power2.inOut" }, S.at(972));
+      tl.to("#s7-img", { filter: "blur(16px)", duration: S.dur(7), ease: "power2.in" }, S.at(972));
+      tl.to("#s7-img", { filter: "blur(0px)", duration: S.dur(7), ease: "power2.out" }, S.at(979));
+      // 984: the claim lands beside it, per word, once the pull-back has cleared its column ("never" is at 980).
+      const hl = $("#s7-hl");
+      hl.style.left = Math.round(WX + 1206 * 0.42 + 110) + "px"; hl.style.top = "380px";
+      S.headlineIn(tl, hl, 984);
+      // 1056: the claim leaves before S8 pushes into the mark.
+      tl.to(hl, { opacity: 0, filter: "blur(8px)", duration: S.dur(5), ease: "power3.in" }, S.at(1056));
+      window.__timelines["s7"] = tl;
+    })();
+  </script>
+</template>

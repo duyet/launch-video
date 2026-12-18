@@ -1,0 +1,88 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    /* The plate is a window: a screen shows only inside it. stage-in keeps frame coordinates for everything in it. */
+    #root .stage { position: absolute; overflow: hidden; border-radius: 72px; }
+    #root .stage-in { position: absolute; }
+    #root .land .stage { left: 990px; top: 60px; width: 820px; height: 960px; }
+    #root .land .stage-in { left: -990px; top: -60px; width: 1920px; height: 1080px; }
+    #root .port .stage { left: 60px; top: 540px; width: 960px; height: 1320px; }
+    #root .port .stage-in { left: -60px; top: -540px; width: 1080px; height: 1920px; }
+    #root .cam { position: absolute; left: 0; top: 0; width: 600px; height: 1304.5px; transform-origin: 0 0; }
+    #root .phone { position: absolute; inset: 0; border-radius: 84px; overflow: hidden; background: #f3e9e4; opacity: 0; box-shadow: 0 30px 70px rgba(20, 20, 22, 0.18), 0 4px 14px rgba(20, 20, 22, 0.08); }
+    #root .phone img.s, #root .mask .layer { position: absolute; left: 0; top: 0; width: 600px; height: 1304.5px; max-width: none; display: block; background-size: 600px 1304.5px; }
+    #root .phone img.s + img.s { opacity: 0; }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .hlw { position: absolute; display: flex; }
+    #root .land .hlw { left: 140px; top: 0; width: 820px; height: 1080px; align-items: center; }
+    #root .port .hlw { left: 120px; top: 288px; width: 768px; height: 230px; align-items: flex-end; }
+    #root .hl { margin: 0; font-size: 112px; line-height: 1.02; letter-spacing: -0.03em; font-weight: 300; opacity: 0; }
+    #root .port .hl { font-size: 92px; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(20, 20, 22, 0.34); border: 1.5px solid rgba(255, 255, 255, 0.9); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); opacity: 0; }
+    #root .shot { position: absolute; overflow: hidden; box-shadow: 0 24px 60px rgba(20, 20, 22, 0.2); }
+    #root .shot img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    #root .ring { position: absolute; border: 5px solid #ff6b4a; border-radius: 14px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s1">
+    <div id="s1-w" style="position:absolute;inset:0" data-layout-allow-overflow data-layout-allow-overlap>
+      <div class="stage" data-layout-allow-overflow data-layout-allow-overlap>
+        <div class="stage-in" data-layout-allow-overflow>
+          <div class="cam" id="s1-cam" data-layout-allow-overflow>
+            <div class="phone" id="s1-phone" data-layout-allow-overflow>
+              <img class="s" src="assets/v2/rec-01.jpg" alt="" />
+              <div class="mask" id="s1-m0"><div class="layer"></div></div>
+              <div class="mask" id="s1-m1"><div class="layer"></div></div>
+              <div class="mask" id="s1-m2"><div class="layer"></div></div>
+              <div class="mask" id="s1-m3"><div class="layer"></div></div>
+              <div class="mask" id="s1-toast"><div class="layer"></div></div>
+            </div>
+            <div class="shot" id="s1-shot" data-layout-allow-overflow><img src="assets/v2/fixture-receipt.jpg" alt="" /></div>
+            <div class="ring" id="s1-r0"></div><div class="ring" id="s1-r1"></div><div class="ring" id="s1-r2"></div><div class="ring" id="s1-r3"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hlw" data-layout-allow-overlap><h1 class="hl" id="s1-hl1"><span class="w">About</span> <span class="w">to</span><br /><b><span class="w">send</span> <span class="w">this?</span></b></h1></div>
+      <div class="hlw" data-layout-allow-overlap><h1 class="hl" id="s1-hl2"><b><span class="w">Hidden</span></b><br /><span class="w">on</span> <span class="w">open</span></h1></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = V2.scene("s1"), m = S.m, $ = S.el, BW = V2.BW, BH = V2.BH;
+      const tl = gsap.timeline({ paused: true });
+      $("#s1-w").classList.add(V2.PORT ? "port" : "land");
+      const cam = $("#s1-cam"), phone = $("#s1-phone"), shot = $("#s1-shot"), toast = $("#s1-toast");
+      // The raw screenshot sits exactly on the picture inside the editor capture, so the open is one move.
+      const fr = S.point("rec-01", "frame"), rows = S.point("rec-01", "rows");
+      Object.assign(shot.style, { left: fr[0] * BW + "px", top: fr[1] * BH + "px", width: fr[2] * BW + "px", height: fr[3] * BH + "px" });
+      rows.forEach((b, i) => {
+        S.mask($("#s1-m" + i), "rec-02", b);
+        gsap.set($("#s1-m" + i), { clipPath: "inset(0% 100% 0% 0%)" });
+        Object.assign($("#s1-r" + i).style, { left: b[0] * BW - 9 + "px", top: b[1] * BH - 7 + "px", width: b[2] * BW + 18 + "px", height: b[3] * BH + 14 + "px" });
+      });
+      S.mask(toast, "rec-02", S.point("rec-02", "toast"));
+      gsap.set(toast, { opacity: 0 });
+      S.setView(cam, m.hook);
+      // The hook: the screenshot, close, drifting in. The private values get a coral ring one by one.
+      S.toView(tl, cam, m.hook2, 0, m.open, "none");
+      S.hlIn(tl, $("#s1-hl1"), m.hl1);
+      m.ringOrder.forEach((r, i) => tl.fromTo($("#s1-r" + r), { opacity: 0, scale: 1.14 }, { opacity: 1, scale: 1, duration: S.dur(7), ease: V2.EASE.enter }, S.at(m.rings[i])));
+      tl.to("#s1-w .ring", { opacity: 0, duration: S.dur(6), ease: "none" }, S.at(m.open - 4));
+      // The open: the camera pulls back and the editor is around the screenshot.
+      S.toView(tl, cam, m.open1, m.open, 30);
+      tl.to(phone, { opacity: 1, duration: S.dur(10), ease: "none" }, S.at(m.open + 6));
+      tl.to(shot, { opacity: 0, duration: S.dur(6), ease: "none" }, S.at(m.open + 20));
+      // On "hidden": the four values blur one by one, then the toast.
+      S.hlOut(tl, $("#s1-hl1"), m.hl2 - 7);
+      S.hlIn(tl, $("#s1-hl2"), m.hl2);
+      rows.forEach((b, i) => S.wipe(tl, $("#s1-m" + i), m.blur[i]));
+      tl.fromTo(toast, { y: -16, scale: 0.9 }, { y: 0, scale: 1, duration: S.dur(10), ease: V2.spring }, S.at(m.toast));
+      tl.to(toast, { opacity: 1, duration: S.dur(3), ease: "none" }, S.at(m.toast));
+      S.fold(tl, phone, m.out);
+      S.hlOut(tl, $("#s1-hl2"), m.out);
+      window.__timelines["s1"] = tl;
+    })();
+  </script>
+</template>

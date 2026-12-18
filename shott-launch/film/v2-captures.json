@@ -1,0 +1,309 @@
+{
+ "about": "Every screen the v2 cut shows. For each state the first file that exists wins: raw/film-v2/<new>.png (the Interaction v2 UI, from a CI run with film=true), then raw/v2-standin/<standin>.png (CI run 48554700208, the one-thumb UI before Interaction v2). points are fractions of the screen (x from the left, y from the top; boxes are x, y, w, h) measured on the stand-in. When a new capture moves a control, put the new numbers under newPoints for that state. Run: python3 -I scripts/v2-captures.py",
+ "width": 1206,
+ "states": {
+  "fixture-receipt": {
+   "fixture": "fixture-receipt",
+   "note": "the screenshot itself, not UI; stays"
+  },
+  "rec-01": {
+   "new": "film-receipt-01",
+   "standin": "film-receipt-01",
+   "points": {
+    "frame": [
+     0.1202,
+     0.0984,
+     0.7587,
+     0.757
+    ],
+    "rows": [
+     [
+      0.3748,
+      0.3543,
+      0.4677,
+      0.0221
+     ],
+     [
+      0.5058,
+      0.3863,
+      0.3367,
+      0.0221
+     ],
+     [
+      0.4279,
+      0.4516,
+      0.4121,
+      0.0214
+     ],
+     [
+      0.5896,
+      0.4817,
+      0.2537,
+      0.0236
+     ]
+    ]
+   }
+  },
+  "rec-02": {
+   "new": "film-receipt-02",
+   "standin": "film-receipt-02",
+   "points": {
+    "toast": [
+     0.2438,
+     0.1026,
+     0.5124,
+     0.053
+    ]
+   }
+  },
+  "dock-rest": {
+   "new": "film-dock-01",
+   "standin": "OneThumb-rest"
+  },
+  "dock-up": {
+   "new": "film-dock-02",
+   "standin": "OneThumb-ready",
+   "points": {
+    "dock": [
+     0.045,
+     0.668,
+     0.91,
+     0.212
+    ],
+    "hint": [
+     0.0614,
+     0.1037,
+     0.8773,
+     0.05
+    ],
+    "tools": [
+     [
+      0.124,
+      0.836
+     ],
+     [
+      0.274,
+      0.836
+     ],
+     [
+      0.424,
+      0.836
+     ],
+     [
+      0.574,
+      0.836
+     ],
+     [
+      0.724,
+      0.836
+     ],
+     [
+      0.874,
+      0.836
+     ]
+    ]
+   }
+  },
+  "post-00": {
+   "new": "film-post-00",
+   "standin": "film-post-00",
+   "points": {
+    "backdrop": [
+     0.5,
+     0.2
+    ]
+   }
+  },
+  "post-01": {
+   "new": "film-post-01",
+   "standin": "film-post-01",
+   "points": {
+    "imageTab": [
+     0.675,
+     0.712
+    ]
+   }
+  },
+  "post-03": {
+   "new": "film-post-03",
+   "standin": "film-post-03",
+   "points": {
+    "swatch": [
+     0.33,
+     0.77
+    ]
+   }
+  },
+  "post-04": {
+   "new": "film-post-04",
+   "standin": "film-post-04",
+   "points": {
+    "tool": [
+     0.124,
+     0.836
+    ]
+   }
+  },
+  "post-06": {
+   "new": "film-post-06",
+   "standin": "film-post-06",
+   "points": {
+    "copy": [
+     0.75,
+     0.921
+    ],
+    "copyBox": [
+     0.54,
+     0.892,
+     0.42,
+     0.059
+    ]
+   }
+  },
+  "bend-01": {
+   "new": "film-bug-arrow-bend-01",
+   "standin": "film-bug-arrow-bend-01"
+  },
+  "bend-02": {
+   "new": "film-bug-arrow-bend-02",
+   "standin": "film-bug-arrow-bend-02"
+  },
+  "bend-03": {
+   "new": "film-bug-arrow-bend-03",
+   "standin": "film-bug-arrow-bend-03"
+  },
+  "bend-04": {
+   "new": "film-bug-arrow-bend-04",
+   "standin": "film-bug-arrow-bend-04"
+  },
+  "bend-05": {
+   "new": "film-bug-arrow-bend-05",
+   "standin": "film-bug-arrow-bend-05"
+  },
+  "bend-06": {
+   "new": "film-bug-arrow-bend-06",
+   "standin": "film-bug-arrow-bend-06"
+  },
+  "bend-07": {
+   "new": "film-bug-arrow-bend-07",
+   "standin": "film-bug-arrow-bend-07"
+  },
+  "bend-08": {
+   "new": "film-bug-arrow-bend-08",
+   "standin": "film-bug-arrow-bend-08"
+  },
+  "bend-09": {
+   "new": "film-bug-arrow-bend-09",
+   "standin": "film-bug-arrow-bend-09"
+  },
+  "bend-10": {
+   "new": "film-bug-arrow-bend-10",
+   "standin": "film-bug-arrow-bend-10"
+  },
+  "bend-11": {
+   "new": "film-bug-arrow-bend-11",
+   "standin": "film-bug-arrow-bend-11"
+  },
+  "bend-12": {
+   "new": "film-bug-arrow-bend-12",
+   "standin": "film-bug-arrow-bend-12"
+  },
+  "note-01": {
+   "new": "film-note-01",
+   "standin": "Label-typing"
+  },
+  "note-02": {
+   "new": "film-note-02",
+   "standin": "2-Label-added"
+  },
+  "draw-01": {
+   "new": "film-draw-01",
+   "standin": "Draw-on-backdrop",
+   "points": {
+    "line": [
+     [
+      0.19,
+      0.118
+     ],
+     [
+      0.91,
+      0.121
+     ]
+    ]
+   }
+  },
+  "zoom-01": {
+   "new": "film-zoom-01",
+   "standin": "Box-drawn-while-zoomed"
+  },
+  "crop-01": {
+   "new": "film-bug-crop-01",
+   "standin": "film-bug-crop-01"
+  },
+  "crop-02": {
+   "new": "film-bug-crop-02",
+   "standin": "film-bug-crop-02"
+  },
+  "crop-03": {
+   "new": "film-bug-crop-03",
+   "standin": "film-bug-crop-03"
+  },
+  "crop-04": {
+   "new": "film-bug-crop-04",
+   "standin": "film-bug-crop-04"
+  },
+  "crop-05": {
+   "new": "film-bug-crop-05",
+   "standin": "film-bug-crop-05"
+  },
+  "crop-06": {
+   "new": "film-bug-crop-06",
+   "standin": "film-bug-crop-06"
+  },
+  "multi-01": {
+   "new": "film-multi-01",
+   "standin": "Multi-row",
+   "points": {
+    "layout": [
+     0.118,
+     0.773
+    ]
+   }
+  },
+  "multi-02": {
+   "new": "film-multi-02",
+   "standin": "Multi-grid"
+  },
+  "copy-01": {
+   "new": "film-copy-01",
+   "standin": "film-copy-01"
+  },
+  "copy-03": {
+   "new": "film-copy-03",
+   "standin": "film-copy-03"
+  },
+  "copy-04": {
+   "new": "film-copy-04",
+   "standin": "film-copy-04",
+   "points": {
+    "card": [0.3232, 0.4292, 0.3535, 0.1516]
+   }
+  },
+  "copy-06": {
+   "new": "film-copy-06",
+   "standin": "film-copy-06",
+   "points": {
+    "tile": [
+     0.048,
+     0.322,
+     0.282,
+     0.178
+    ]
+   }
+  },
+  "dark-01": {
+   "new": "film-dark-01",
+   "standin": "Editor-dark"
+  }
+ }
+}

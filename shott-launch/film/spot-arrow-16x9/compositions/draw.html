@@ -1,0 +1,87 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    #root .ground { position: absolute; inset: 0; background: #f3e9e4; }
+    #root .card { position: absolute; overflow: hidden; transform-origin: 0 0; }
+    #root .card img, #root .card .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    #root .card img { opacity: 0; }
+    #root .card img.first { opacity: 1; }
+    #root .card.shot { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14); }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .hl { position: absolute; margin: 0; font-size: 96px; line-height: 1.04; letter-spacing: -0.02em; font-weight: 300; white-space: nowrap; opacity: 0; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(20, 20, 22, 0.85); opacity: 0; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.18); }
+  </style>
+  <div id="root" data-composition-id="draw" data-width="1920" data-height="1080">
+    <div class="ground"></div>
+    <div class="card shot" data-layout-allow-overflow id="dr-card">
+      <img id="dr-a01" class="first" src="assets/captures/arrow-h-a01.png" alt="" />
+      <img id="dr-a03" src="assets/captures/arrow-h-a03.png" alt="" />
+      <img id="dr-b02" src="assets/captures/arrow-h-b02.png" alt="" />
+      <img id="dr-b03" src="assets/captures/arrow-h-b03.png" alt="" />
+      <img id="dr-b04" src="assets/captures/arrow-h-b04.png" alt="" />
+      <img id="dr-b05" src="assets/captures/arrow-h-b05.png" alt="" />
+      <img id="dr-b06" src="assets/captures/arrow-h-b06.png" alt="" />
+      <img id="dr-b07" src="assets/captures/arrow-h-b07.png" alt="" />
+      <img id="dr-b08" src="assets/captures/arrow-h-b08.png" alt="" />
+      <img id="dr-b09" src="assets/captures/arrow-h-b09.png" alt="" />
+      <img id="dr-b10" src="assets/captures/arrow-h-b10.png" alt="" />
+      <img id="dr-b11" src="assets/captures/arrow-h-b11.png" alt="" />
+      <img id="dr-b12" src="assets/captures/arrow-h-b12.png" alt="" />
+      <img id="dr-b13" src="assets/captures/arrow-h-b13.png" alt="" />
+      <img id="dr-b14" src="assets/captures/arrow-h-b14.png" alt="" />
+      <img id="dr-a07" src="assets/captures/arrow-h-a07.png" alt="" />
+      <div class="mask" data-layout-allow-overflow id="dr-mask"><div class="layer" style="background-image: url('assets/captures/arrow-h-a03.png'); background-size: 100% 100%"></div></div>
+    </div>
+    <h1 class="hl" id="dr-hl"><span class="w">Show</span> <span class="w">them</span><br /><b><span class="w">where</span></b></h1>
+    <div class="dot" data-layout-allow-overflow id="dr-dot"></div>
+  </div>
+  <script>
+    (function () {
+      // Hook, draw, bend (frames 0-126). Frame 0 is the thumbnail: the bare bug and its red total, the headline landed.
+      const S = SH.scene(0);
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const place = (c) => [1004 + Math.round((796 - c.w) / 2), 54 + Math.round((972 - c.h) / 2)];
+      const box = S.card($("#dr-card"), "arrow-h-a01", ...place(S.C("arrow-h-a01")));
+      const hl = $("#dr-hl");
+      hl.style.left = "192px"; hl.style.top = "300px";
+      S.headlineSet(tl, hl);
+      const P = (name, i) => S.pt(box, "arrow-h-a01", name, i);
+      const img = (k) => $("#dr-" + k);
+      // 4-16: the finger comes up from the bottom edge to the arrow's tail; 30 it goes down.
+      const dot = $("#dr-dot");
+      S.dotEnter(tl, dot, P("tail"), 4, 12, [P("tail")[0], 1140]);
+      tl.to(dot, { scale: 0.82, duration: S.dur(3), ease: "power2.out" }, S.at(30));
+      // 36-54: on "Point" the arrow draws under the finger: the capture with the arrow, through a mask that runs tail to head.
+      const a = S.C("arrow-h-a01"), tail = a.points.tail, head = a.points.head, pad = 64;
+      const mx = Math.min(tail[0], head[0]) - pad, my = Math.min(tail[1], head[1]) - pad;
+      const mask = $("#dr-mask");
+      Object.assign(mask.style, { left: mx + "px", top: my + "px", width: Math.abs(head[0] - tail[0]) + 2 * pad + "px", height: Math.abs(head[1] - tail[1]) + 2 * pad + "px" });
+      Object.assign(mask.querySelector(".layer").style, { left: -mx + "px", top: -my + "px", width: a.w + "px", height: a.h + "px" });
+      tl.fromTo(mask, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: S.dur(18), ease: "power2.out" }, S.at(36));
+      S.dotMove(tl, dot, P("head"), 36, 18, "power2.out");
+      tl.to(dot, { scale: 1, duration: S.dur(3) }, S.at(54));
+      S.cut(tl, img("a03"), img("a01"), 54);
+      tl.set(mask, { opacity: 0 }, S.at(54));
+      // 58-72: to the middle handle, down on "Drag". 76-100: the real bend burst, a frame every 2, the finger 2 frames ahead.
+      S.dotMove(tl, dot, P("mids", 0), 58, 10);
+      tl.to(dot, { scale: 0.82, duration: S.dur(3), ease: "power2.out" }, S.at(69));
+      const bend = ["b02","b03","b04","b05","b06","b07","b08","b09","b10","b11","b12","b13","b14"];
+      const bendAt = bend.map((_, i) => 76 + 2 * i);
+      S.step(tl, [img("a03"), ...bend.map(img)], [54, ...bendAt]);
+      bendAt.forEach((f, i) => S.dotMove(tl, dot, P("mids", i + 1), f - 2, 2, "none"));
+      tl.to(dot, { scale: 1, duration: S.dur(3) }, S.at(101));
+      // 112: a tap on empty image unpicks it: the bent arrow alone, pointing at the wrong total.
+      S.dotMove(tl, dot, [box.x + box.w * 0.82, box.y + box.h * 0.2], 104, 6);
+      S.dotPress(tl, dot, 109);
+      S.cut(tl, img("a07"), img("b14"), 112);
+      S.dotExit(tl, dot, 116, 5);
+      // 120-126: whip left, as if handed on.
+      tl.to(["#dr-card", "#dr-hl"], { x: -2000, filter: "blur(18px)", duration: S.dur(6), ease: "power3.in" }, S.at(120));
+      window.__timelines["draw"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,74 @@
+{
+ "click-soft": {
+  "peak": 0.073,
+  "onset": 0.047,
+  "dur": 0.366,
+  "lufs": -25.4,
+  "lufsMax": -25.4,
+  "tp": -4.7
+ },
+ "click": {
+  "peak": 0.073,
+  "onset": 0.047,
+  "dur": 0.366,
+  "lufs": -25.4,
+  "lufsMax": -25.4,
+  "tp": -4.7
+ },
+ "key-press": {
+  "peak": 0.076,
+  "onset": 0.073,
+  "dur": 0.432,
+  "lufs": -33.3,
+  "lufsMax": -33.3,
+  "tp": -5.6
+ },
+ "pop": {
+  "peak": 0.12,
+  "onset": 0.116,
+  "dur": 0.72,
+  "lufs": -21.2,
+  "lufsMax": -23.8,
+  "tp": -3.2
+ },
+ "whoosh": {
+  "peak": 0.162,
+  "onset": 0.123,
+  "dur": 0.575,
+  "lufs": -15.2,
+  "lufsMax": -16.8,
+  "tp": -2
+ },
+ "whoosh-short": {
+  "peak": 0.162,
+  "onset": 0.123,
+  "dur": 0.575,
+  "lufs": -15.2,
+  "lufsMax": -16.8,
+  "tp": -2
+ },
+ "riser": {
+  "peak": 3.472,
+  "onset": 2.088,
+  "dur": 10.032,
+  "lufs": -6.6,
+  "lufsMax": -7.7,
+  "tp": 0.8
+ },
+ "impact-bass-1": {
+  "peak": 0.073,
+  "onset": 0.049,
+  "dur": 2.116,
+  "lufs": -6.5,
+  "lufsMax": -6.7,
+  "tp": -0.4
+ },
+ "impact-bass-2": {
+  "peak": 1.986,
+  "onset": 0.022,
+  "dur": 2.592,
+  "lufs": -4.5,
+  "lufsMax": -5.1,
+  "tp": 0
+ }
+}

@@ -1,0 +1,45 @@
+[
+   {
+      "text": "Shot.",
+      "pronounce_text": "Shot.",
+      "time_begin": 0.0,
+      "time_end": 747.5283446712018,
+      "text_begin": 0,
+      "text_end": 5,
+      "pronounce_text_begin": 0,
+      "pronounce_text_end": 5,
+      "is_final_segment": true,
+      "timestamped_words": [
+         {
+            "word": "S",
+            "word_begin": 0,
+            "word_end": 1,
+            "pronounce_word": "S",
+            "pronounce_word_begin": 0,
+            "pronounce_word_end": 1,
+            "time_begin": 42.666666666666664,
+            "time_end": 170.66666666666666
+         },
+         {
+            "word": "hot",
+            "word_begin": 1,
+            "word_end": 4,
+            "pronounce_word": "hot",
+            "pronounce_word_begin": 1,
+            "pronounce_word_end": 4,
+            "time_begin": 170.66666666666666,
+            "time_end": 341.3333333333333
+         },
+         {
+            "word": ".",
+            "word_begin": 4,
+            "word_end": 5,
+            "pronounce_word": ".",
+            "pronounce_word_begin": 4,
+            "pronounce_word_end": 5,
+            "time_begin": 341.3333333333333,
+            "time_end": 640.0
+         }
+      ]
+   }
+]

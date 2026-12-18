@@ -1,0 +1,489 @@
+{
+ "lines": [
+  {
+   "id": "m01",
+   "clips": [
+    {
+     "name": "m01",
+     "file": "assets/vo/norm/m01.wav",
+     "start": 0.008,
+     "dur": 1.904,
+     "tight": false
+    }
+   ],
+   "misses": [
+    {
+     "word": "send",
+     "frame": 18,
+     "lands": 18,
+     "missFrames": 0
+    }
+   ]
+  },
+  {
+   "id": "m02",
+   "clips": [
+    {
+     "name": "m02",
+     "file": "assets/vo/norm/m02.wav",
+     "start": 1.892,
+     "dur": 2.508,
+     "tight": false
+    }
+   ],
+   "misses": [
+    {
+     "word": "hidden",
+     "frame": 86,
+     "lands": 86,
+     "missFrames": 0
+    }
+   ]
+  },
+  {
+   "id": "v03",
+   "clips": [
+    {
+     "name": "v03-1",
+     "file": "assets/vo/norm/v03-1.wav",
+     "start": 5.352,
+     "dur": 0.673,
+     "tight": false
+    },
+    {
+     "name": "v03-2",
+     "file": "assets/vo/norm/v03-2.wav",
+     "start": 6.205,
+     "dur": 0.999,
+     "tight": false
+    }
+   ],
+   "misses": [
+    {
+     "word": "drag",
+     "frame": 162,
+     "lands": 162,
+     "missFrames": 0
+    },
+    {
+     "word": "blur",
+     "frame": 198,
+     "lands": 198,
+     "missFrames": 0
+    }
+   ]
+  },
+  {
+   "id": "v04",
+   "clips": [
+    {
+     "name": "v04",
+     "file": "assets/vo/norm/v04.wav",
+     "start": 8.514,
+     "dur": 1.254,
+     "tight": false
+    }
+   ],
+   "misses": [
+    {
+     "word": "point",
+     "frame": 258,
+     "lands": 258,
+     "missFrames": 0
+    }
+   ]
+  },
+  {
+   "id": "v05",
+   "clips": [
+    {
+     "name": "v05",
+     "file": "assets/vo/norm/v05.wav",
+     "start": 10.139,
+     "dur": 1.022,
+     "tight": false
+    }
+   ],
+   "misses": [
+    {
+     "word": "crop",
+     "frame": 306,
+     "lands": 306,
+     "missFrames": 0
+    }
+   ]
+  },
+  {
+   "id": "m10",
+   "clips": [
+    {
+     "name": "m10",
+     "file": "assets/vo/norm/m10.wav",
+     "start": 12.298,
+     "dur": 0.882,
+     "tight": false
+    }
+   ],
+   "misses": [
+    {
+     "word": "backdrop",
+     "frame": 378,
+     "lands": 378,
+     "missFrames": 0
+    }
+   ]
+  },
+  {
+   "id": "m11",
+   "clips": [
+    {
+     "name": "m11",
+     "file": "assets/vo/norm/m11.wav",
+     "start": 13.2,
+     "dur": 2.229,
+     "tight": false
+    }
+   ],
+   "misses": [
+    {
+     "word": "copy",
+     "frame": 432,
+     "lands": 432,
+     "missFrames": 0
+    }
+   ]
+  },
+  {
+   "id": "m12",
+   "clips": [
+    {
+     "name": "m12",
+     "file": "assets/vo/norm/m12.wav",
+     "start": 15.714,
+     "dur": 2.647,
+     "tight": false
+    }
+   ],
+   "misses": [
+    {
+     "word": "paste",
+     "frame": 524,
+     "lands": 524,
+     "missFrames": 0
+    }
+   ]
+  },
+  {
+   "id": "m13",
+   "clips": [
+    {
+     "name": "m13",
+     "file": "assets/vo/norm/m13.wav",
+     "start": 19.103,
+     "dur": 2.229,
+     "tight": false
+    }
+   ],
+   "misses": [
+    {
+     "word": "never",
+     "frame": 594,
+     "lands": 594,
+     "missFrames": 0
+    }
+   ]
+  },
+  {
+   "id": "m14",
+   "clips": [
+    {
+     "name": "m14",
+     "file": "assets/vo/norm/m14.wav",
+     "start": 21.8,
+     "dur": 0.743,
+     "tight": false
+    }
+   ],
+   "misses": [
+    {
+     "word": "shot",
+     "frame": 654,
+     "lands": 654,
+     "missFrames": 0
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "text": "Before",
+   "start": 0.092,
+   "end": 0.403,
+   "line": "m01"
+  },
+  {
+   "text": "you",
+   "start": 0.449,
+   "end": 0.53,
+   "line": "m01"
+  },
+  {
+   "text": "send",
+   "start": 0.6,
+   "end": 0.763,
+   "line": "m01"
+  },
+  {
+   "text": "that",
+   "start": 0.809,
+   "end": 0.925,
+   "line": "m01"
+  },
+  {
+   "text": "screenshot,",
+   "start": 0.983,
+   "end": 1.605,
+   "line": "m01"
+  },
+  {
+   "text": "Shott",
+   "start": 1.892,
+   "end": 2.194,
+   "line": "m02"
+  },
+  {
+   "text": "has",
+   "start": 2.252,
+   "end": 2.368,
+   "line": "m02"
+  },
+  {
+   "text": "already",
+   "start": 2.442,
+   "end": 2.809,
+   "line": "m02"
+  },
+  {
+   "text": "hidden",
+   "start": 2.867,
+   "end": 3.099,
+   "line": "m02"
+  },
+  {
+   "text": "the",
+   "start": 3.134,
+   "end": 3.167,
+   "line": "m02"
+  },
+  {
+   "text": "card",
+   "start": 3.239,
+   "end": 3.471,
+   "line": "m02"
+  },
+  {
+   "text": "number.",
+   "start": 3.517,
+   "end": 3.853,
+   "line": "m02"
+  },
+  {
+   "text": "Drag",
+   "start": 5.4,
+   "end": 5.689,
+   "line": "v03"
+  },
+  {
+   "text": "over",
+   "start": 5.735,
+   "end": 5.909,
+   "line": "v03"
+  },
+  {
+   "text": "a",
+   "start": 5.967,
+   "end": 5.991,
+   "line": "v03"
+  },
+  {
+   "text": "name",
+   "start": 6.24,
+   "end": 6.449,
+   "line": "v03"
+  },
+  {
+   "text": "to",
+   "start": 6.484,
+   "end": 6.542,
+   "line": "v03"
+  },
+  {
+   "text": "blur",
+   "start": 6.6,
+   "end": 6.809,
+   "line": "v03"
+  },
+  {
+   "text": "it.",
+   "start": 7.204,
+   "end": 7.204,
+   "line": "v03"
+  },
+  {
+   "text": "Point",
+   "start": 8.6,
+   "end": 8.816,
+   "line": "v04"
+  },
+  {
+   "text": "at",
+   "start": 8.851,
+   "end": 8.897,
+   "line": "v04"
+  },
+  {
+   "text": "what",
+   "start": 8.92,
+   "end": 9.036,
+   "line": "v04"
+  },
+  {
+   "text": "matters.",
+   "start": 9.083,
+   "end": 9.531,
+   "line": "v04"
+  },
+  {
+   "text": "Crop",
+   "start": 10.2,
+   "end": 10.381,
+   "line": "v05"
+  },
+  {
+   "text": "the",
+   "start": 10.499,
+   "end": 10.569,
+   "line": "v05"
+  },
+  {
+   "text": "rest.",
+   "start": 10.615,
+   "end": 10.946,
+   "line": "v05"
+  },
+  {
+   "text": "Pick",
+   "start": 12.358,
+   "end": 12.495,
+   "line": "m10"
+  },
+  {
+   "text": "a",
+   "start": 12.542,
+   "end": 12.565,
+   "line": "m10"
+  },
+  {
+   "text": "backdrop.",
+   "start": 12.6,
+   "end": 13.083,
+   "line": "m10"
+  },
+  {
+   "text": "Then",
+   "start": 13.26,
+   "end": 13.635,
+   "line": "m11"
+  },
+  {
+   "text": "Copy.",
+   "start": 14.4,
+   "end": 14.874,
+   "line": "m11"
+  },
+  {
+   "text": "It's",
+   "start": 15.802,
+   "end": 15.958,
+   "line": "m12"
+  },
+  {
+   "text": "on",
+   "start": 16.016,
+   "end": 16.132,
+   "line": "m12"
+  },
+  {
+   "text": "your",
+   "start": 16.178,
+   "end": 16.265,
+   "line": "m12"
+  },
+  {
+   "text": "clipboard,",
+   "start": 16.329,
+   "end": 16.807,
+   "line": "m12"
+  },
+  {
+   "text": "ready",
+   "start": 17.072,
+   "end": 17.305,
+   "line": "m12"
+  },
+  {
+   "text": "to",
+   "start": 17.351,
+   "end": 17.396,
+   "line": "m12"
+  },
+  {
+   "text": "paste.",
+   "start": 17.467,
+   "end": 17.874,
+   "line": "m12"
+  },
+  {
+   "text": "Your",
+   "start": 19.168,
+   "end": 19.289,
+   "line": "m13"
+  },
+  {
+   "text": "images",
+   "start": 19.335,
+   "end": 19.683,
+   "line": "m13"
+  },
+  {
+   "text": "never",
+   "start": 19.8,
+   "end": 20.055,
+   "line": "m13"
+  },
+  {
+   "text": "leave",
+   "start": 20.113,
+   "end": 20.287,
+   "line": "m13"
+  },
+  {
+   "text": "your",
+   "start": 20.31,
+   "end": 20.427,
+   "line": "m13"
+  },
+  {
+   "text": "iPhone.",
+   "start": 20.485,
+   "end": 20.947,
+   "line": "m13"
+  },
+  {
+   "text": "Shott.",
+   "start": 21.8,
+   "end": 22.24,
+   "line": "m14"
+  }
+ ]
+}

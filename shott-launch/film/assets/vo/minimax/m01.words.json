@@ -1,0 +1,135 @@
+[
+   {
+      "text": "Before you send that screenshot,",
+      "pronounce_text": "Before you send that screenshot,",
+      "time_begin": 0.0,
+      "time_end": 2117.5056689342405,
+      "text_begin": 0,
+      "text_end": 32,
+      "pronounce_text_begin": 0,
+      "pronounce_text_end": 32,
+      "is_final_segment": true,
+      "timestamped_words": [
+         {
+            "word": "Be",
+            "word_begin": 0,
+            "word_end": 2,
+            "pronounce_word": "Be",
+            "pronounce_word_begin": 0,
+            "pronounce_word_end": 2,
+            "time_begin": 42.666666666666664,
+            "time_end": 213.33333333333331
+         },
+         {
+            "word": "fore",
+            "word_begin": 2,
+            "word_end": 6,
+            "pronounce_word": "fore",
+            "pronounce_word_begin": 2,
+            "pronounce_word_end": 6,
+            "time_begin": 213.33333333333331,
+            "time_end": 298.66666666666663
+         },
+         {
+            "word": " ",
+            "word_begin": 6,
+            "word_end": 7,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 6,
+            "pronounce_word_end": 7,
+            "time_begin": 298.66666666666663,
+            "time_end": 341.3333333333333
+         },
+         {
+            "word": "you",
+            "word_begin": 7,
+            "word_end": 10,
+            "pronounce_word": "you",
+            "pronounce_word_begin": 7,
+            "pronounce_word_end": 10,
+            "time_begin": 341.3333333333333,
+            "time_end": 597.3333333333333
+         },
+         {
+            "word": " ",
+            "word_begin": 10,
+            "word_end": 11,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 10,
+            "pronounce_word_end": 11,
+            "time_begin": 597.3333333333333,
+            "time_end": 640.0
+         },
+         {
+            "word": "send",
+            "word_begin": 11,
+            "word_end": 15,
+            "pronounce_word": "send",
+            "pronounce_word_begin": 11,
+            "pronounce_word_end": 15,
+            "time_begin": 640.0,
+            "time_end": 810.6666666666666
+         },
+         {
+            "word": " ",
+            "word_begin": 15,
+            "word_end": 16,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 15,
+            "pronounce_word_end": 16,
+            "time_begin": 810.6666666666666,
+            "time_end": 853.3333333333333
+         },
+         {
+            "word": "that",
+            "word_begin": 16,
+            "word_end": 20,
+            "pronounce_word": "that",
+            "pronounce_word_begin": 16,
+            "pronounce_word_end": 20,
+            "time_begin": 853.3333333333333,
+            "time_end": 1109.3333333333333
+         },
+         {
+            "word": " ",
+            "word_begin": 20,
+            "word_end": 21,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 20,
+            "pronounce_word_end": 21,
+            "time_begin": 1109.3333333333333,
+            "time_end": 1152.0
+         },
+         {
+            "word": "screen",
+            "word_begin": 21,
+            "word_end": 27,
+            "pronounce_word": "screen",
+            "pronounce_word_begin": 21,
+            "pronounce_word_end": 27,
+            "time_begin": 1152.0,
+            "time_end": 1408.0
+         },
+         {
+            "word": "shot",
+            "word_begin": 27,
+            "word_end": 31,
+            "pronounce_word": "shot",
+            "pronounce_word_begin": 27,
+            "pronounce_word_end": 31,
+            "time_begin": 1408.0,
+            "time_end": 1664.0
+         },
+         {
+            "word": ",",
+            "word_begin": 31,
+            "word_end": 32,
+            "pronounce_word": ",",
+            "pronounce_word_begin": 31,
+            "pronounce_word_end": 32,
+            "time_begin": 1664.0,
+            "time_end": 1962.6666666666665
+         }
+      ]
+   }
+]

@@ -1,0 +1,84 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    #root .ground { position: absolute; inset: 0; background: #f3e9e4; }
+    #root .card { position: absolute; overflow: hidden; transform-origin: 0 0; }
+    #root .card img, #root .card .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .mask img { position: absolute; display: block; }
+    #root .hl { position: absolute; margin: 0; font-size: 96px; line-height: 1.04; letter-spacing: -0.02em; font-weight: 300; white-space: nowrap; opacity: 0; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(20, 20, 22, 0.85); opacity: 0; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.18); }
+    #root .card img { opacity: 0; }
+    #root .card img.first { opacity: 1; }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+    <div class="ground"></div>
+    <div id="s4-stage" style="position:absolute;inset:0">
+      <div class="card" data-layout-allow-overflow id="s4-card">
+        <img id="s4-i01" class="first" src="assets/captures/s4-01.png" alt="" />
+        <img id="s4-id02" src="assets/captures/s4-d02.png" alt="" />
+        <img id="s4-id03" src="assets/captures/s4-d03.png" alt="" />
+        <img id="s4-id04" src="assets/captures/s4-d04.png" alt="" />
+        <img id="s4-id05" src="assets/captures/s4-d05.png" alt="" />
+        <img id="s4-id06" src="assets/captures/s4-d06.png" alt="" />
+        <img id="s4-id07" src="assets/captures/s4-d07.png" alt="" />
+        <img id="s4-id08" src="assets/captures/s4-d08.png" alt="" />
+        <img id="s4-id09" src="assets/captures/s4-d09.png" alt="" />
+        <img id="s4-id10" src="assets/captures/s4-d10.png" alt="" />
+        <img id="s4-id11" src="assets/captures/s4-d11.png" alt="" />
+        <img id="s4-id12" src="assets/captures/s4-d12.png" alt="" />
+        <img id="s4-id13" src="assets/captures/s4-d13.png" alt="" />
+        <img id="s4-i06" src="assets/captures/s4-06.png" alt="" />
+        <img id="s4-i07" src="assets/captures/s4-07.png" alt="" />
+        <img id="s4-i08" src="assets/captures/s4-08.png" alt="" />
+      </div>
+      <h1 class="hl" id="s4-hl"><span class="w">Drag</span> <span class="w">to</span><br /> <b><span class="w">hide</span></b> </h1>
+      <div class="dot" data-layout-allow-overflow id="s4-dot"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = SH.scene(324);
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const c1 = S.C("s4-01");
+      const box = S.card($("#s4-card"), "s4-01", 96, 54 + Math.round((972 - c1.h) / 2));
+      const hl = $("#s4-hl");
+      hl.style.left = Math.max(1040, box.x + box.w + 64) + "px"; hl.style.top = "300px";
+      const img = (k) => $("#s4-i" + k);
+      // 324-338: the chat comes in at 1.04 and settles (the Photos tile opened it).
+      tl.fromTo($("#s4-card"), { scale: 1.04, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: S.dur(14), ease: "expo.out" }, S.at(324));
+      S.headlineIn(tl, hl, 330);
+      // 378-400: on "Drag" the finger goes down on the name and drags its box open: the real drag burst,
+      // one frame every 2, the finger on the box's moving corner 2 frames ahead of the picture.
+      const dot = $("#s4-dot");
+      const from = S.pt(box, "s4-01", "dragFrom");
+      S.dotEnter(tl, dot, from, 364, 12, [-60, from[1]]);
+      tl.to(dot, { scale: 0.82, duration: S.dur(3), ease: "power2.out" }, S.at(376));
+      const drag = ["d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12", "d13"];
+      const dragAt = drag.map((_, i) => 378 + 2 * i);
+      S.step(tl, [img("01"), ...drag.map(img)], [0, ...dragAt].map((f, i) => (i ? f : 324)));
+      dragAt.slice(1).forEach((f, i) => S.dotMove(tl, dot, S.pt(box, "s4-01", "corners", i), f - 4, 2, "none"));
+      // 408: finger up. The box fits the two words and the bar is there.
+      tl.to(dot, { scale: 1, duration: S.dur(5), ease: "power2.out" }, S.at(408));
+      S.cut(tl, img("06"), img("d13"), 408);
+      // 432 / 450 / 486: Blur (already on, press only), Pixelate, Solid, one press each on the spoken word.
+      const press = (name, frame, arriveFrames) => {
+        S.dotMove(tl, dot, S.pt(box, "s4-01", name), frame - arriveFrames, arriveFrames - 1);
+        S.dotPress(tl, dot, frame);
+      };
+      press("blur", 432, 14);
+      press("pixelate", 450, 12);
+      S.cut(tl, img("07"), img("06"), 450);
+      press("solid", 486, 14);
+      S.cut(tl, img("08"), img("07"), 486);
+      S.dotExit(tl, dot, 492, 6);
+      // 498-504: blur swap on one stage: the page never cuts. The solid box holds 12 frames first.
+      tl.to("#s4-stage", { opacity: 0, filter: "blur(8px)", duration: S.dur(6), ease: "power3.in" }, S.at(498));
+      window.__timelines["s4"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,2215 @@
+{
+ "_about": "One entry per shot state: the source capture under raw/, its crop (x, y, w, h in source px) and scale, or a fit box. captures.py writes assets/captures/<state>.png and maps each point (source px of something the film touches) into that image's px. Every state is a real capture or export from raw/film/ except s3-home (raw/ui/Home-empty-light.png). Editor canvas in a 1206x2622 capture: origin 177,413, 0.7222 capture px per fixture px. Measured on the files by diff (masks, toast), coral pixels (drag box, crop corners) and gridded zooms (buttons, handles). Run: python3 -I scripts/captures.py",
+ "states": {
+  "s1-hook": [
+   {
+    "src": "film/fixture-receipt.png",
+    "crop": [
+     47,
+     741,
+     1085,
+     652
+    ],
+    "scale": 1,
+    "align": [
+     211,
+     948,
+     784,
+     471
+    ],
+    "note": "six rows; align = the same rows in editor-capture px (origin 177,413, 0.7222 px per fixture px)"
+   }
+  ],
+  "s1-01": [
+   {
+    "src": "film/film-receipt-01.png",
+    "crop": [
+     177,
+     414,
+     852,
+     1040
+    ],
+    "scale": 0.934,
+    "points": {
+     "masks": [
+      [
+       455,
+       1029,
+       539,
+       69
+      ],
+      [
+       602,
+       1106,
+       392,
+       70
+      ],
+      [
+       514,
+       1264,
+       477,
+       69
+      ],
+      [
+       695,
+       1338,
+       300,
+       73
+      ]
+     ]
+    }
+   }
+  ],
+  "s1-02": [
+   {
+    "src": "film/film-receipt-02.png",
+    "crop": [
+     177,
+     414,
+     852,
+     1040
+    ],
+    "scale": 0.934
+   }
+  ],
+  "s1-toast": [
+   {
+    "src": "film/film-receipt-02.png",
+    "crop": [
+     293,
+     362,
+     620,
+     120
+    ],
+    "scale": 1.25,
+    "radius": 60
+   }
+  ],
+  "s2-01": [
+   {
+    "src": "film/film-terminal-01.png",
+    "crop": [
+     177,
+     414,
+     852,
+     1040
+    ],
+    "scale": 0.934,
+    "points": {
+     "masks": [
+      [
+       296,
+       571,
+       358,
+       63
+      ],
+      [
+       198,
+       885,
+       577,
+       65
+      ],
+      [
+       198,
+       946,
+       457,
+       66
+      ],
+      [
+       597,
+       1193,
+       398,
+       75
+      ]
+     ]
+    }
+   }
+  ],
+  "s2-02": [
+   {
+    "src": "film/film-terminal-02.png",
+    "crop": [
+     177,
+     414,
+     852,
+     1040
+    ],
+    "scale": 0.934
+   }
+  ],
+  "s2-toast": [
+   {
+    "src": "film/film-terminal-02.png",
+    "crop": [
+     293,
+     362,
+     620,
+     120
+    ],
+    "scale": 1.25,
+    "radius": 60
+   }
+  ],
+  "s3-home": [
+   {
+    "src": "ui/Home-empty-light.png",
+    "crop": [
+     0,
+     170,
+     1206,
+     1460
+    ],
+    "scale": 0.666,
+    "points": {
+     "photos": [
+      324,
+      1380
+     ]
+    }
+   }
+  ],
+  "s4-01": [
+   {
+    "src": "film/film-chat-01.png",
+    "crop": [
+     177,
+     414,
+     852,
+     778
+    ],
+    "scale": 1.25,
+    "points": {
+     "blur": [
+      238,
+      856
+     ],
+     "pixelate": [
+      399,
+      856
+     ],
+     "solid": [
+      568,
+      856
+     ],
+     "dragFrom": [
+      339,
+      539
+     ],
+     "corners": [
+      [
+       382,
+       546
+      ],
+      [
+       412,
+       551
+      ],
+      [
+       447,
+       557
+      ],
+      [
+       483,
+       563
+      ],
+      [
+       522,
+       570
+      ],
+      [
+       559,
+       576
+      ],
+      [
+       592,
+       582
+      ],
+      [
+       627,
+       587
+      ],
+      [
+       659,
+       593
+      ],
+      [
+       699,
+       599
+      ],
+      [
+       713,
+       602
+      ]
+     ]
+    }
+   }
+  ],
+  "s4-d02": [
+   {
+    "src": "film/film-chat-drag-02.png",
+    "crop": [
+     177,
+     414,
+     852,
+     778
+    ],
+    "scale": 1.25
+   }
+  ],
+  "s4-d03": [
+   {
+    "src": "film/film-chat-drag-03.png",
+    "crop": [
+     177,
+     414,
+     852,
+     778
+    ],
+    "scale": 1.25
+   }
+  ],
+  "s4-d04": [
+   {
+    "src": "film/film-chat-drag-04.png",
+    "crop": [
+     177,
+     414,
+     852,
+     778
+    ],
+    "scale": 1.25
+   }
+  ],
+  "s4-d05": [
+   {
+    "src": "film/film-chat-drag-05.png",
+    "crop": [
+     177,
+     414,
+     852,
+     778
+    ],
+    "scale": 1.25
+   }
+  ],
+  "s4-d06": [
+   {
+    "src": "film/film-chat-drag-06.png",
+    "crop": [
+     177,
+     414,
+     852,
+     778
+    ],
+    "scale": 1.25
+   }
+  ],
+  "s4-d07": [
+   {
+    "src": "film/film-chat-drag-07.png",
+    "crop": [
+     177,
+     414,
+     852,
+     778
+    ],
+    "scale": 1.25
+   }
+  ],
+  "s4-d08": [
+   {
+    "src": "film/film-chat-drag-08.png",
+    "crop": [
+     177,
+     414,
+     852,
+     778
+    ],
+    "scale": 1.25
+   }
+  ],
+  "s4-d09": [
+   {
+    "src": "film/film-chat-drag-09.png",
+    "crop": [
+     177,
+     414,
+     852,
+     778
+    ],
+    "scale": 1.25
+   }
+  ],
+  "s4-d10": [
+   {
+    "src": "film/film-chat-drag-10.png",
+    "crop": [
+     177,
+     414,
+     852,
+     778
+    ],
+    "scale": 1.25
+   }
+  ],
+  "s4-d11": [
+   {
+    "src": "film/film-chat-drag-11.png",
+    "crop": [
+     177,
+     414,
+     852,
+     778
+    ],
+    "scale": 1.25
+   }
+  ],
+  "s4-d12": [
+   {
+    "src": "film/film-chat-drag-12.png",
+    "crop": [
+     177,
+     414,
+     852,
+     778
+    ],
+    "scale": 1.25
+   }
+  ],
+  "s4-d13": [
+   {
+    "src": "film/film-chat-drag-13.png",
+    "crop": [
+     177,
+     414,
+     852,
+     778
+    ],
+    "scale": 1.25
+   }
+  ],
+  "s4-06": [
+   {
+    "src": "film/film-chat-06.png",
+    "crop": [
+     177,
+     414,
+     852,
+     778
+    ],
+    "scale": 1.25
+   }
+  ],
+  "s4-07": [
+   {
+    "src": "film/film-chat-07.png",
+    "crop": [
+     177,
+     414,
+     852,
+     778
+    ],
+    "scale": 1.25
+   }
+  ],
+  "s4-08": [
+   {
+    "src": "film/film-chat-08.png",
+    "crop": [
+     177,
+     414,
+     852,
+     778
+    ],
+    "scale": 1.25
+   }
+  ],
+  "s5-a01": [
+   {
+    "src": "film/film-bug-arrow-01.png",
+    "crop": [
+     177,
+     414,
+     852,
+     1040
+    ],
+    "scale": 0.934,
+    "points": {
+     "tail": [
+      430,
+      1018
+     ],
+     "head": [
+      720,
+      1274
+     ],
+     "mids": [
+      [
+       577,
+       1147
+      ],
+      [
+       599,
+       1114
+      ],
+      [
+       600,
+       1110
+      ],
+      [
+       601,
+       1105
+      ],
+      [
+       602,
+       1101
+      ],
+      [
+       605,
+       1097
+      ],
+      [
+       608,
+       1094
+      ],
+      [
+       611,
+       1090
+      ],
+      [
+       613,
+       1087
+      ],
+      [
+       615,
+       1083
+      ],
+      [
+       617,
+       1080
+      ],
+      [
+       618,
+       1078
+      ],
+      [
+       619,
+       1076
+      ],
+      [
+       620,
+       1075
+      ]
+     ]
+    }
+   }
+  ],
+  "s5-a03": [
+   {
+    "src": "film/film-bug-arrow-03.png",
+    "crop": [
+     177,
+     414,
+     852,
+     1040
+    ],
+    "scale": 0.934
+   }
+  ],
+  "s5-b02": [
+   {
+    "src": "film/film-bug-arrow-bend-02.png",
+    "crop": [
+     177,
+     414,
+     852,
+     1040
+    ],
+    "scale": 0.934
+   }
+  ],
+  "s5-b03": [
+   {
+    "src": "film/film-bug-arrow-bend-03.png",
+    "crop": [
+     177,
+     414,
+     852,
+     1040
+    ],
+    "scale": 0.934
+   }
+  ],
+  "s5-b04": [
+   {
+    "src": "film/film-bug-arrow-bend-04.png",
+    "crop": [
+     177,
+     414,
+     852,
+     1040
+    ],
+    "scale": 0.934
+   }
+  ],
+  "s5-b05": [
+   {
+    "src": "film/film-bug-arrow-bend-05.png",
+    "crop": [
+     177,
+     414,
+     852,
+     1040
+    ],
+    "scale": 0.934
+   }
+  ],
+  "s5-b06": [
+   {
+    "src": "film/film-bug-arrow-bend-06.png",
+    "crop": [
+     177,
+     414,
+     852,
+     1040
+    ],
+    "scale": 0.934
+   }
+  ],
+  "s5-b07": [
+   {
+    "src": "film/film-bug-arrow-bend-07.png",
+    "crop": [
+     177,
+     414,
+     852,
+     1040
+    ],
+    "scale": 0.934
+   }
+  ],
+  "s5-b08": [
+   {
+    "src": "film/film-bug-arrow-bend-08.png",
+    "crop": [
+     177,
+     414,
+     852,
+     1040
+    ],
+    "scale": 0.934
+   }
+  ],
+  "s5-b09": [
+   {
+    "src": "film/film-bug-arrow-bend-09.png",
+    "crop": [
+     177,
+     414,
+     852,
+     1040
+    ],
+    "scale": 0.934
+   }
+  ],
+  "s5-b10": [
+   {
+    "src": "film/film-bug-arrow-bend-10.png",
+    "crop": [
+     177,
+     414,
+     852,
+     1040
+    ],
+    "scale": 0.934
+   }
+  ],
+  "s5-b11": [
+   {
+    "src": "film/film-bug-arrow-bend-11.png",
+    "crop": [
+     177,
+     414,
+     852,
+     1040
+    ],
+    "scale": 0.934
+   }
+  ],
+  "s5-b12": [
+   {
+    "src": "film/film-bug-arrow-bend-12.png",
+    "crop": [
+     177,
+     414,
+     852,
+     1040
+    ],
+    "scale": 0.934
+   }
+  ],
+  "s5-b13": [
+   {
+    "src": "film/film-bug-arrow-bend-13.png",
+    "crop": [
+     177,
+     414,
+     852,
+     1040
+    ],
+    "scale": 0.934
+   }
+  ],
+  "s5-b14": [
+   {
+    "src": "film/film-bug-arrow-bend-14.png",
+    "crop": [
+     177,
+     414,
+     852,
+     1040
+    ],
+    "scale": 0.934
+   }
+  ],
+  "s5-a06": [
+   {
+    "src": "film/film-bug-arrow-06.png",
+    "crop": [
+     177,
+     414,
+     852,
+     1040
+    ],
+    "scale": 0.934
+   }
+  ],
+  "s5-a07": [
+   {
+    "src": "film/film-bug-arrow-07.png",
+    "crop": [
+     177,
+     414,
+     852,
+     1040
+    ],
+    "scale": 0.934
+   }
+  ],
+  "s5-c01": [
+   {
+    "src": "film/film-bug-crop-01.png",
+    "crop": [
+     0,
+     380,
+     1206,
+     1880
+    ],
+    "scale": 0.5170212765957447,
+    "points": {
+     "corner": [
+      980,
+      2010
+     ],
+     "done": [
+      1033,
+      2185
+     ]
+    }
+   }
+  ],
+  "s5-c02": [
+   {
+    "src": "film/film-bug-crop-02.png",
+    "crop": [
+     0,
+     380,
+     1206,
+     1880
+    ],
+    "scale": 0.5170212765957447,
+    "points": {
+     "corner": [
+      975,
+      1832
+     ],
+     "done": [
+      1033,
+      2185
+     ]
+    }
+   }
+  ],
+  "s5-c03": [
+   {
+    "src": "film/film-bug-crop-03.png",
+    "crop": [
+     0,
+     380,
+     1206,
+     1880
+    ],
+    "scale": 0.5170212765957447,
+    "points": {
+     "corner": [
+      969,
+      1653
+     ],
+     "done": [
+      1033,
+      2185
+     ]
+    }
+   }
+  ],
+  "s5-c04": [
+   {
+    "src": "film/film-bug-crop-04.png",
+    "crop": [
+     0,
+     380,
+     1206,
+     1880
+    ],
+    "scale": 0.5170212765957447,
+    "points": {
+     "corner": [
+      963,
+      1474
+     ],
+     "done": [
+      1033,
+      2185
+     ]
+    }
+   }
+  ],
+  "s5-c05": [
+   {
+    "src": "film/film-bug-crop-05.png",
+    "crop": [
+     0,
+     380,
+     1206,
+     1880
+    ],
+    "scale": 0.5170212765957447,
+    "points": {
+     "corner": [
+      957,
+      1296
+     ],
+     "done": [
+      1033,
+      2185
+     ]
+    }
+   }
+  ],
+  "s5-c06": [
+   {
+    "src": "film/film-export-bug.png",
+    "fit": [
+     796,
+     972
+    ],
+    "note": "the exported picture"
+   }
+  ],
+  "s6-share01": [
+   {
+    "src": "film/film-share-01.png",
+    "crop": [
+     0,
+     300,
+     1206,
+     2322
+    ],
+    "scale": 0.75,
+    "points": {
+     "share": [
+      155,
+      2462
+     ]
+    }
+   }
+  ],
+  "s6-share02": [
+   {
+    "src": "film/film-share-02.png",
+    "crop": [
+     0,
+     300,
+     1206,
+     2322
+    ],
+    "scale": 0.75,
+    "points": {
+     "row": [
+      330,
+      2219
+     ]
+    }
+   }
+  ],
+  "s6-sbar": [
+   {
+    "src": "film/film-share-03.png",
+    "crop": [
+     40,
+     2318,
+     1126,
+     190
+    ],
+    "scale": 0.7,
+    "points": {
+     "backdrop": [
+      136,
+      2412
+     ]
+    },
+    "note": "the extension editor, bare post"
+   }
+  ],
+  "s6-export-01": [
+   {
+    "src": "film/film-export-post-01.png",
+    "fit": [
+     900,
+     900
+    ]
+   }
+  ],
+  "s6-export-02": [
+   {
+    "src": "film/film-export-post-02.png",
+    "fit": [
+     900,
+     900
+    ]
+   }
+  ],
+  "s6-export-03": [
+   {
+    "src": "film/film-export-post-03.png",
+    "fit": [
+     900,
+     900
+    ]
+   }
+  ],
+  "s6-export-04": [
+   {
+    "src": "film/film-export-post-04.png",
+    "fit": [
+     900,
+     900
+    ]
+   }
+  ],
+  "s6-export-05": [
+   {
+    "src": "film/film-export-post-05.png",
+    "fit": [
+     900,
+     900
+    ]
+   }
+  ],
+  "s6-panel-01": [
+   {
+    "src": "film/film-post-01.png",
+    "crop": [
+     40,
+     1245,
+     1126,
+     1050
+    ],
+    "scale": 0.7,
+    "points": {
+     "imageTab": [
+      952,
+      1488
+     ],
+     "colormixTab": [
+      600,
+      1488
+     ],
+     "swatch3": [
+      402,
+      1648
+     ],
+     "shadow30": [
+      248,
+      2162
+     ],
+     "shadow100": [
+      524,
+      2162
+     ],
+     "done": [
+      1033,
+      1331
+     ]
+    }
+   }
+  ],
+  "s6-panel-02": [
+   {
+    "src": "film/film-post-02.png",
+    "crop": [
+     40,
+     1245,
+     1126,
+     1050
+    ],
+    "scale": 0.7,
+    "points": {
+     "imageTab": [
+      952,
+      1488
+     ],
+     "colormixTab": [
+      600,
+      1488
+     ],
+     "swatch3": [
+      402,
+      1648
+     ],
+     "shadow30": [
+      248,
+      2162
+     ],
+     "shadow100": [
+      524,
+      2162
+     ],
+     "done": [
+      1033,
+      1331
+     ]
+    }
+   }
+  ],
+  "s6-panel-03": [
+   {
+    "src": "film/film-post-03.png",
+    "crop": [
+     40,
+     1245,
+     1126,
+     1050
+    ],
+    "scale": 0.7,
+    "points": {
+     "imageTab": [
+      952,
+      1488
+     ],
+     "colormixTab": [
+      600,
+      1488
+     ],
+     "swatch3": [
+      402,
+      1648
+     ],
+     "shadow30": [
+      248,
+      2162
+     ],
+     "shadow100": [
+      524,
+      2162
+     ],
+     "done": [
+      1033,
+      1331
+     ]
+    }
+   }
+  ],
+  "s6-panel-04": [
+   {
+    "src": "film/film-post-04.png",
+    "crop": [
+     40,
+     1245,
+     1126,
+     1050
+    ],
+    "scale": 0.7,
+    "points": {
+     "imageTab": [
+      952,
+      1488
+     ],
+     "colormixTab": [
+      600,
+      1488
+     ],
+     "swatch3": [
+      402,
+      1648
+     ],
+     "shadow30": [
+      248,
+      2162
+     ],
+     "shadow100": [
+      524,
+      2162
+     ],
+     "done": [
+      1033,
+      1331
+     ]
+    }
+   }
+  ],
+  "s6-panel-05": [
+   {
+    "src": "film/film-post-05.png",
+    "crop": [
+     40,
+     1245,
+     1126,
+     1050
+    ],
+    "scale": 0.7,
+    "points": {
+     "imageTab": [
+      952,
+      1488
+     ],
+     "colormixTab": [
+      600,
+      1488
+     ],
+     "swatch3": [
+      402,
+      1648
+     ],
+     "shadow30": [
+      248,
+      2162
+     ],
+     "shadow100": [
+      524,
+      2162
+     ],
+     "done": [
+      1033,
+      1331
+     ]
+    }
+   }
+  ],
+  "s6-bar-01": [
+   {
+    "src": "film/film-copy-01.png",
+    "crop": [
+     40,
+     2318,
+     1126,
+     190
+    ],
+    "scale": 0.7,
+    "points": {
+     "copy": [
+      925,
+      2412
+     ]
+    }
+   }
+  ],
+  "s6-bar-02": [
+   {
+    "src": "film/film-copy-burst-02.png",
+    "crop": [
+     40,
+     2318,
+     1126,
+     190
+    ],
+    "scale": 0.7
+   }
+  ],
+  "s6-bar-03": [
+   {
+    "src": "film/film-copy-burst-03.png",
+    "crop": [
+     40,
+     2318,
+     1126,
+     190
+    ],
+    "scale": 0.7
+   }
+  ],
+  "s6-bar-04": [
+   {
+    "src": "film/film-copy-burst-04.png",
+    "crop": [
+     40,
+     2318,
+     1126,
+     190
+    ],
+    "scale": 0.7
+   }
+  ],
+  "s6-copied": [
+   {
+    "src": "film/film-copy-04.png",
+    "crop": [
+     390,
+     1118,
+     428,
+     468
+    ],
+    "scale": 0.9,
+    "radius": 70
+   }
+  ],
+  "s6-home": [
+   {
+    "src": "film/film-copy-06.png",
+    "crop": [
+     0,
+     0,
+     1206,
+     2622
+    ],
+    "scale": 0.82,
+    "points": {
+     "tile": [
+      69,
+      1338,
+      321,
+      441
+     ],
+     "mark": [
+      61,
+      238,
+      100,
+      100
+     ],
+     "grid": [
+      40,
+      1260,
+      1130,
+      1140
+     ],
+     "preview": [
+      84,
+      1415,
+      290,
+      290
+     ]
+    }
+   }
+  ],
+  "s7-home": [
+   {
+    "src": "film/film-home-recent.png",
+    "crop": [
+     0,
+     0,
+     1206,
+     2622
+    ],
+    "scale": 0.82,
+    "points": {
+     "tile": [
+      69,
+      1338,
+      321,
+      441
+     ],
+     "mark": [
+      61,
+      238,
+      100,
+      100
+     ],
+     "grid": [
+      40,
+      1260,
+      1130,
+      1140
+     ],
+     "preview": [
+      84,
+      1415,
+      290,
+      290
+     ]
+    }
+   }
+  ],
+  "v1-hook": [
+   {
+    "src": "film/fixture-receipt.png",
+    "crop": [
+     47,
+     741,
+     1085,
+     652
+    ],
+    "scale": 0.83,
+    "align": [
+     211,
+     948,
+     784,
+     471
+    ]
+   }
+  ],
+  "v1-01": [
+   {
+    "src": "film/film-receipt-01.png",
+    "crop": [
+     177,
+     760,
+     852,
+     840
+    ],
+    "scale": 0.845,
+    "points": {
+     "masks": [
+      [
+       455,
+       1029,
+       539,
+       69
+      ],
+      [
+       602,
+       1106,
+       392,
+       70
+      ],
+      [
+       514,
+       1264,
+       477,
+       69
+      ],
+      [
+       695,
+       1338,
+       300,
+       73
+      ]
+     ]
+    }
+   }
+  ],
+  "v1-02": [
+   {
+    "src": "film/film-receipt-02.png",
+    "crop": [
+     177,
+     760,
+     852,
+     840
+    ],
+    "scale": 0.845
+   }
+  ],
+  "v1-toast": [
+   {
+    "src": "film/film-receipt-02.png",
+    "crop": [
+     293,
+     362,
+     620,
+     120
+    ],
+    "scale": 1.1,
+    "radius": 60
+   }
+  ],
+  "v2-01": [
+   {
+    "src": "film/film-chat-01.png",
+    "crop": [
+     177,
+     414,
+     852,
+     676
+    ],
+    "scale": 1.05,
+    "points": {
+     "blur": [
+      238,
+      856
+     ],
+     "pixelate": [
+      399,
+      856
+     ],
+     "solid": [
+      568,
+      856
+     ],
+     "dragFrom": [
+      339,
+      539
+     ],
+     "corners": [
+      [
+       382,
+       546
+      ],
+      [
+       412,
+       551
+      ],
+      [
+       447,
+       557
+      ],
+      [
+       483,
+       563
+      ],
+      [
+       522,
+       570
+      ],
+      [
+       559,
+       576
+      ],
+      [
+       592,
+       582
+      ],
+      [
+       627,
+       587
+      ],
+      [
+       659,
+       593
+      ],
+      [
+       699,
+       599
+      ],
+      [
+       713,
+       602
+      ]
+     ]
+    }
+   }
+  ],
+  "v2-d02": [
+   {
+    "src": "film/film-chat-drag-02.png",
+    "crop": [
+     177,
+     414,
+     852,
+     676
+    ],
+    "scale": 1.05
+   }
+  ],
+  "v2-d03": [
+   {
+    "src": "film/film-chat-drag-03.png",
+    "crop": [
+     177,
+     414,
+     852,
+     676
+    ],
+    "scale": 1.05
+   }
+  ],
+  "v2-d04": [
+   {
+    "src": "film/film-chat-drag-04.png",
+    "crop": [
+     177,
+     414,
+     852,
+     676
+    ],
+    "scale": 1.05
+   }
+  ],
+  "v2-d05": [
+   {
+    "src": "film/film-chat-drag-05.png",
+    "crop": [
+     177,
+     414,
+     852,
+     676
+    ],
+    "scale": 1.05
+   }
+  ],
+  "v2-d06": [
+   {
+    "src": "film/film-chat-drag-06.png",
+    "crop": [
+     177,
+     414,
+     852,
+     676
+    ],
+    "scale": 1.05
+   }
+  ],
+  "v2-d07": [
+   {
+    "src": "film/film-chat-drag-07.png",
+    "crop": [
+     177,
+     414,
+     852,
+     676
+    ],
+    "scale": 1.05
+   }
+  ],
+  "v2-d08": [
+   {
+    "src": "film/film-chat-drag-08.png",
+    "crop": [
+     177,
+     414,
+     852,
+     676
+    ],
+    "scale": 1.05
+   }
+  ],
+  "v2-d09": [
+   {
+    "src": "film/film-chat-drag-09.png",
+    "crop": [
+     177,
+     414,
+     852,
+     676
+    ],
+    "scale": 1.05
+   }
+  ],
+  "v2-d10": [
+   {
+    "src": "film/film-chat-drag-10.png",
+    "crop": [
+     177,
+     414,
+     852,
+     676
+    ],
+    "scale": 1.05
+   }
+  ],
+  "v2-d11": [
+   {
+    "src": "film/film-chat-drag-11.png",
+    "crop": [
+     177,
+     414,
+     852,
+     676
+    ],
+    "scale": 1.05
+   }
+  ],
+  "v2-d12": [
+   {
+    "src": "film/film-chat-drag-12.png",
+    "crop": [
+     177,
+     414,
+     852,
+     676
+    ],
+    "scale": 1.05
+   }
+  ],
+  "v2-d13": [
+   {
+    "src": "film/film-chat-drag-13.png",
+    "crop": [
+     177,
+     414,
+     852,
+     676
+    ],
+    "scale": 1.05
+   }
+  ],
+  "v2-06": [
+   {
+    "src": "film/film-chat-06.png",
+    "crop": [
+     177,
+     414,
+     852,
+     676
+    ],
+    "scale": 1.05
+   }
+  ],
+  "v2-07": [
+   {
+    "src": "film/film-chat-07.png",
+    "crop": [
+     177,
+     414,
+     852,
+     676
+    ],
+    "scale": 1.05
+   }
+  ],
+  "v2-08": [
+   {
+    "src": "film/film-chat-08.png",
+    "crop": [
+     177,
+     414,
+     852,
+     676
+    ],
+    "scale": 1.05
+   }
+  ],
+  "v3-a01": [
+   {
+    "src": "film/film-bug-arrow-01.png",
+    "crop": [
+     177,
+     620,
+     852,
+     786
+    ],
+    "scale": 0.9,
+    "points": {
+     "tail": [
+      430,
+      1018
+     ],
+     "head": [
+      720,
+      1274
+     ],
+     "mids": [
+      [
+       577,
+       1147
+      ],
+      [
+       599,
+       1114
+      ],
+      [
+       600,
+       1110
+      ],
+      [
+       601,
+       1105
+      ],
+      [
+       602,
+       1101
+      ],
+      [
+       605,
+       1097
+      ],
+      [
+       608,
+       1094
+      ],
+      [
+       611,
+       1090
+      ],
+      [
+       613,
+       1087
+      ],
+      [
+       615,
+       1083
+      ],
+      [
+       617,
+       1080
+      ],
+      [
+       618,
+       1078
+      ],
+      [
+       619,
+       1076
+      ],
+      [
+       620,
+       1075
+      ]
+     ]
+    }
+   }
+  ],
+  "v3-a03": [
+   {
+    "src": "film/film-bug-arrow-03.png",
+    "crop": [
+     177,
+     620,
+     852,
+     786
+    ],
+    "scale": 0.9
+   }
+  ],
+  "v3-b02": [
+   {
+    "src": "film/film-bug-arrow-bend-02.png",
+    "crop": [
+     177,
+     620,
+     852,
+     786
+    ],
+    "scale": 0.9
+   }
+  ],
+  "v3-b03": [
+   {
+    "src": "film/film-bug-arrow-bend-03.png",
+    "crop": [
+     177,
+     620,
+     852,
+     786
+    ],
+    "scale": 0.9
+   }
+  ],
+  "v3-b04": [
+   {
+    "src": "film/film-bug-arrow-bend-04.png",
+    "crop": [
+     177,
+     620,
+     852,
+     786
+    ],
+    "scale": 0.9
+   }
+  ],
+  "v3-b05": [
+   {
+    "src": "film/film-bug-arrow-bend-05.png",
+    "crop": [
+     177,
+     620,
+     852,
+     786
+    ],
+    "scale": 0.9
+   }
+  ],
+  "v3-b06": [
+   {
+    "src": "film/film-bug-arrow-bend-06.png",
+    "crop": [
+     177,
+     620,
+     852,
+     786
+    ],
+    "scale": 0.9
+   }
+  ],
+  "v3-b07": [
+   {
+    "src": "film/film-bug-arrow-bend-07.png",
+    "crop": [
+     177,
+     620,
+     852,
+     786
+    ],
+    "scale": 0.9
+   }
+  ],
+  "v3-b08": [
+   {
+    "src": "film/film-bug-arrow-bend-08.png",
+    "crop": [
+     177,
+     620,
+     852,
+     786
+    ],
+    "scale": 0.9
+   }
+  ],
+  "v3-b09": [
+   {
+    "src": "film/film-bug-arrow-bend-09.png",
+    "crop": [
+     177,
+     620,
+     852,
+     786
+    ],
+    "scale": 0.9
+   }
+  ],
+  "v3-b10": [
+   {
+    "src": "film/film-bug-arrow-bend-10.png",
+    "crop": [
+     177,
+     620,
+     852,
+     786
+    ],
+    "scale": 0.9
+   }
+  ],
+  "v3-b11": [
+   {
+    "src": "film/film-bug-arrow-bend-11.png",
+    "crop": [
+     177,
+     620,
+     852,
+     786
+    ],
+    "scale": 0.9
+   }
+  ],
+  "v3-b12": [
+   {
+    "src": "film/film-bug-arrow-bend-12.png",
+    "crop": [
+     177,
+     620,
+     852,
+     786
+    ],
+    "scale": 0.9
+   }
+  ],
+  "v3-b13": [
+   {
+    "src": "film/film-bug-arrow-bend-13.png",
+    "crop": [
+     177,
+     620,
+     852,
+     786
+    ],
+    "scale": 0.9
+   }
+  ],
+  "v3-b14": [
+   {
+    "src": "film/film-bug-arrow-bend-14.png",
+    "crop": [
+     177,
+     620,
+     852,
+     786
+    ],
+    "scale": 0.9
+   }
+  ],
+  "v3-a07": [
+   {
+    "src": "film/film-bug-arrow-07.png",
+    "crop": [
+     177,
+     620,
+     852,
+     786
+    ],
+    "scale": 0.9
+   }
+  ],
+  "v3-c01": [
+   {
+    "src": "film/film-bug-crop-01.png",
+    "crop": [
+     0,
+     380,
+     1206,
+     1880
+    ],
+    "scale": 0.3776595744680851,
+    "points": {
+     "corner": [
+      980,
+      2010
+     ],
+     "done": [
+      1033,
+      2185
+     ]
+    }
+   }
+  ],
+  "v3-c02": [
+   {
+    "src": "film/film-bug-crop-02.png",
+    "crop": [
+     0,
+     380,
+     1206,
+     1880
+    ],
+    "scale": 0.3776595744680851,
+    "points": {
+     "corner": [
+      975,
+      1832
+     ],
+     "done": [
+      1033,
+      2185
+     ]
+    }
+   }
+  ],
+  "v3-c03": [
+   {
+    "src": "film/film-bug-crop-03.png",
+    "crop": [
+     0,
+     380,
+     1206,
+     1880
+    ],
+    "scale": 0.3776595744680851,
+    "points": {
+     "corner": [
+      969,
+      1653
+     ],
+     "done": [
+      1033,
+      2185
+     ]
+    }
+   }
+  ],
+  "v3-c04": [
+   {
+    "src": "film/film-bug-crop-04.png",
+    "crop": [
+     0,
+     380,
+     1206,
+     1880
+    ],
+    "scale": 0.3776595744680851,
+    "points": {
+     "corner": [
+      963,
+      1474
+     ],
+     "done": [
+      1033,
+      2185
+     ]
+    }
+   }
+  ],
+  "v3-c05": [
+   {
+    "src": "film/film-bug-crop-05.png",
+    "crop": [
+     0,
+     380,
+     1206,
+     1880
+    ],
+    "scale": 0.3776595744680851,
+    "points": {
+     "corner": [
+      957,
+      1296
+     ],
+     "done": [
+      1033,
+      2185
+     ]
+    }
+   }
+  ],
+  "v3-c06": [
+   {
+    "src": "film/film-export-bug.png",
+    "fit": [
+     900,
+     710
+    ]
+   }
+  ],
+  "v4-export-01": [
+   {
+    "src": "film/film-export-post-01.png",
+    "fit": [
+     560,
+     560
+    ]
+   }
+  ],
+  "v4-export-02": [
+   {
+    "src": "film/film-export-post-02.png",
+    "fit": [
+     560,
+     560
+    ]
+   }
+  ],
+  "v4-export-04": [
+   {
+    "src": "film/film-export-post-04.png",
+    "fit": [
+     560,
+     560
+    ]
+   }
+  ],
+  "v4-pic": [
+   {
+    "src": "film/film-export-post-04.png",
+    "fit": [
+     760,
+     760
+    ],
+    "note": "the vertical skips the shadow drag, so it copies the pink state"
+   }
+  ],
+  "v4-sbar": [
+   {
+    "src": "film/film-share-03.png",
+    "crop": [
+     40,
+     2318,
+     1126,
+     190
+    ],
+    "scale": 0.8,
+    "points": {
+     "backdrop": [
+      136,
+      2412
+     ]
+    }
+   }
+  ],
+  "v4-swatch-01": [
+   {
+    "src": "film/film-post-01.png",
+    "crop": [
+     40,
+     1558,
+     1126,
+     180
+    ],
+    "scale": 0.8,
+    "points": {
+     "swatch3": [
+      402,
+      1648
+     ]
+    }
+   }
+  ],
+  "v4-swatch-04": [
+   {
+    "src": "film/film-post-04.png",
+    "crop": [
+     40,
+     1558,
+     1126,
+     180
+    ],
+    "scale": 0.8,
+    "points": {
+     "swatch3": [
+      402,
+      1648
+     ]
+    }
+   }
+  ],
+  "v4-bar-01": [
+   {
+    "src": "film/film-copy-01.png",
+    "crop": [
+     40,
+     2318,
+     1126,
+     190
+    ],
+    "scale": 0.8,
+    "points": {
+     "copy": [
+      925,
+      2412
+     ]
+    }
+   }
+  ],
+  "v4-bar-02": [
+   {
+    "src": "film/film-copy-burst-02.png",
+    "crop": [
+     40,
+     2318,
+     1126,
+     190
+    ],
+    "scale": 0.8
+   }
+  ],
+  "v4-copied": [
+   {
+    "src": "film/film-copy-04.png",
+    "crop": [
+     390,
+     1118,
+     428,
+     468
+    ],
+    "scale": 0.9,
+    "radius": 70
+   }
+  ],
+  "v4-home": [
+   {
+    "src": "film/film-copy-06.png",
+    "crop": [
+     0,
+     0,
+     1206,
+     2622
+    ],
+    "scale": 0.6,
+    "points": {
+     "tile": [
+      69,
+      1338,
+      321,
+      441
+     ],
+     "mark": [
+      61,
+      238,
+      100,
+      100
+     ],
+     "grid": [
+      40,
+      1260,
+      1130,
+      1140
+     ],
+     "preview": [
+      84,
+      1415,
+      290,
+      290
+     ]
+    }
+   }
+  ],
+  "t-yt-before": [
+   {
+    "src": "film/fixture-receipt.png",
+    "crop": [
+     47,
+     741,
+     1085,
+     652
+    ],
+    "scale": 0.56
+   }
+  ],
+  "t-yt-after": [
+   {
+    "src": "film/film-export-receipt.png",
+    "crop": [
+     47,
+     741,
+     1085,
+     652
+    ],
+    "scale": 0.56
+   }
+  ],
+  "t-yt-toast": [
+   {
+    "src": "film/film-receipt-02.png",
+    "crop": [
+     297,
+     366,
+     612,
+     112
+    ],
+    "scale": 0.8,
+    "radius": 56
+   }
+  ],
+  "t-tt-card": [
+   {
+    "src": "film/film-export-receipt.png",
+    "crop": [
+     0,
+     380,
+     1179,
+     1060
+    ],
+    "fitW": 760,
+    "note": "Transfer sent, the amount and the six rows, four of them hidden"
+   }
+  ],
+  "t-x-card": [
+   {
+    "src": "film/film-export-post-05.png",
+    "fit": [
+     720,
+     720
+    ]
+   }
+  ],
+  "t-tt-toast": [
+   {
+    "src": "film/film-receipt-02.png",
+    "crop": [
+     297,
+     366,
+     612,
+     112
+    ],
+    "scale": 1,
+    "radius": 56
+   }
+  ]
+ }
+}

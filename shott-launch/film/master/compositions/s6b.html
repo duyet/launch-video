@@ -1,0 +1,100 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    #root .ground { position: absolute; inset: 0; background: #f3e9e4; }
+    #root .card { position: absolute; overflow: hidden; transform-origin: 0 0; }
+    #root .card img, #root .card .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .mask img { position: absolute; display: block; }
+    #root .hl { position: absolute; margin: 0; font-size: 96px; line-height: 1.04; letter-spacing: -0.02em; font-weight: 300; white-space: nowrap; opacity: 0; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(20, 20, 22, 0.85); opacity: 0; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.18); }
+    #root .card img { opacity: 0; }
+    #root .card img.first { opacity: 1; }
+    #root .win { position: absolute; overflow: hidden; border-radius: 28px; }
+    #root .win img { position: absolute; left: 0; top: 0; display: block; opacity: 0; }
+    #root .win img.first { opacity: 1; }
+  </style>
+  <div id="root" data-composition-id="s6b" data-width="1920" data-height="1080">
+    <div class="ground"></div>
+    <div class="card" data-layout-allow-overflow id="s6b-pic">
+      <img id="s6b-e01" class="first" src="assets/captures/s6-export-01.png" alt="" />
+      <img id="s6b-e02" src="assets/captures/s6-export-02.png" alt="" />
+      <img id="s6b-e03" src="assets/captures/s6-export-03.png" alt="" />
+      <img id="s6b-e04" src="assets/captures/s6-export-04.png" alt="" />
+      <img id="s6b-e05" src="assets/captures/s6-export-05.png" alt="" />
+    </div>
+    <div class="card" data-layout-allow-overflow id="s6b-sbar"><img class="first" src="assets/captures/s6-sbar.png" alt="" /></div>
+    <div class="win" data-layout-allow-overflow id="s6b-panel">
+      <img id="s6b-p01" class="first" src="assets/captures/s6-panel-01.png" alt="" />
+      <img id="s6b-p02" src="assets/captures/s6-panel-02.png" alt="" />
+      <img id="s6b-p03" src="assets/captures/s6-panel-03.png" alt="" />
+      <img id="s6b-p04" src="assets/captures/s6-panel-04.png" alt="" />
+      <img id="s6b-p05" src="assets/captures/s6-panel-05.png" alt="" />
+    </div>
+    <h1 class="hl" id="s6b-hl"><span class="w">Pick</span> <span class="w">a</span><br /> <b><span class="w">backdrop</span></b> </h1>
+    <div class="dot" data-layout-allow-overflow id="s6b-dot"></div>
+  </div>
+  <script>
+    (function () {
+      const S = SH.scene(765);
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      // Left: the exported picture in a 900 x 900 box at x 96, y 90, one export per backdrop state.
+      ["01", "02", "03", "04", "05"].forEach((k) => {
+        const c = S.C("s6-export-" + k), el = $("#s6b-e" + k);
+        Object.assign(el.style, { width: c.w + "px", height: c.h + "px", left: Math.round((900 - c.w) / 2) + "px", top: Math.round((900 - c.h) / 2) + "px" });
+      });
+      Object.assign($("#s6b-pic").style, { left: "96px", top: "90px", width: "900px", height: "900px", overflow: "visible" });
+      // Right: first the editor's tool bar (the share extension, bare post), then the panel window, 788 x 371 at x 1040, y 560.
+      const bar = S.card($("#s6b-sbar"), "s6-sbar", 1040, 640);
+      const p1 = S.C("s6-panel-01"), PW = p1.w, PH = 371, PX = 1040, PY = 560;
+      Object.assign($("#s6b-panel").style, { left: PX + "px", top: PY + "px", width: PW + "px", height: PH + "px" });
+      document.querySelectorAll("#s6b-panel img").forEach((el) => Object.assign(el.style, { width: p1.w + "px", height: p1.h + "px" }));
+      gsap.set("#s6b-panel", { opacity: 0 });
+      const hl = $("#s6b-hl");
+      hl.style.left = "1040px"; hl.style.top = "150px";
+      // 765-777: the bare picture and the bar arrive on the match cut, settling from 1.03.
+      tl.fromTo(["#s6b-pic", "#s6b-sbar"], { scale: 1.03, transformOrigin: "50% 50%" }, { scale: 1, duration: S.dur(12), ease: "expo.out" }, S.at(765));
+      S.headlineIn(tl, hl, 771);
+      const dot = $("#s6b-dot");
+      const P = (state, name, scroll = 0) => { const p = S.pt({ x: PX, y: PY }, state, name); return [p[0], p[1] - scroll]; };
+      // 792: on "backdrop" the finger presses the Backdrop tool. The panel opens with the first gradient applied.
+      const tool = S.pt(bar, "s6-sbar", "backdrop");
+      S.dotEnter(tl, dot, tool, 780, 10, [tool[0], 1140]);
+      S.dotPress(tl, dot, 792);
+      tl.set("#s6b-sbar", { opacity: 0 }, S.at(792));
+      tl.set("#s6b-panel", { opacity: 1 }, S.at(792));
+      tl.fromTo("#s6b-panel", { y: 24 }, { y: 0, duration: S.dur(8), ease: "expo.out", immediateRender: false }, S.at(792));
+      S.cut(tl, $("#s6b-e02"), $("#s6b-e01"), 792);
+      // 804 / 816 / 828: Image tab (its first wallpaper), Colormix tab (its first gradient), the third gradient.
+      // A tab press applies that tab's first fill (BackdropPanel.kindBinding), so each press cuts both images.
+      const press = (frame, name, from, panel, pic, prevPanel, prevPic) => {
+        S.dotMove(tl, dot, P("s6-panel-" + from, name), frame - 10, 9);
+        S.dotPress(tl, dot, frame);
+        S.cut(tl, $("#s6b-p" + panel), $("#s6b-p" + prevPanel), frame);
+        S.cut(tl, $("#s6b-e" + pic), $("#s6b-e" + prevPic), frame);
+      };
+      press(804, "imageTab", "01", "03", "03", "01", "02");
+      press(816, "colormixTab", "03", "02", "02", "03", "03");
+      press(828, "swatch3", "02", "04", "04", "02", "02");
+      // 832-848: the panel window tilts to the Shadow slider; the finger drags it from 30% to 100%.
+      const shadowAt = P("s6-panel-04", "shadow30")[1] - PY;
+      const scroll = Math.max(0, Math.min(p1.h - PH, shadowAt - PH * 0.55));
+      tl.to("#s6b-panel img", { y: -scroll, duration: S.dur(8), ease: "power2.inOut" }, S.at(830));
+      S.dotMove(tl, dot, P("s6-panel-04", "shadow30", scroll), 830, 6);
+      tl.to(dot, { scale: 0.82, duration: S.dur(3) }, S.at(836));
+      S.dotMove(tl, dot, P("s6-panel-05", "shadow100", scroll), 836, 12);
+      // The shadow grows: the 100% export fades in over the 30% one, which stays opaque under it until 848.
+      tl.to($("#s6b-e05"), { opacity: 1, duration: S.dur(12), ease: "none" }, S.at(836));
+      tl.set($("#s6b-e04"), { opacity: 0 }, S.at(848));
+      S.cut(tl, $("#s6b-p05"), $("#s6b-p04"), 848);
+      tl.to(dot, { scale: 1, duration: S.dur(4) }, S.at(848));
+      S.dotExit(tl, dot, 848, 4);
+      // 852: the panel cuts to the tool bar on the scene change (S6c), so no frame shows neither.
+      window.__timelines["s6b"] = tl;
+    })();
+  </script>
+</template>

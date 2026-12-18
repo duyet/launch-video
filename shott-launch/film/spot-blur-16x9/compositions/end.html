@@ -1,0 +1,80 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    #root .ground { position: absolute; inset: 0; background: #f3e9e4; }
+    #root .card { position: absolute; overflow: hidden; transform-origin: 0 0; }
+    #root .card img, #root .card .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .hl { position: absolute; margin: 0; font-size: 96px; line-height: 1.04; letter-spacing: -0.02em; font-weight: 300; white-space: nowrap; opacity: 0; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(20, 20, 22, 0.85); opacity: 0; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.18); }
+    #root .card.shot { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14); }
+    #root .line { position: absolute; left: 0; width: 1920px; text-align: center; margin: 0; line-height: 1; white-space: nowrap; }
+    #root #end-name { font-size: 150px; font-weight: 800; letter-spacing: -0.03em; }
+    #root .tag { font-size: 56px; font-weight: 300; letter-spacing: -0.01em; }
+    #root .tag b { font-weight: 800; }
+    #root #end-store { font-size: 40px; font-weight: 500; }
+    #root #end-icon { position: absolute; border-radius: 22.4%; overflow: hidden; }
+    #root #end-icon svg, #root #end-mark svg { display: block; width: 100%; height: 100%; }
+    #root #end-mark { position: absolute; }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1920" data-height="1080">
+    <div class="ground"></div>
+    <div id="end-icon" data-layout-allow-overflow>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+        <defs>
+          <linearGradient id="end-bg" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#CFC4FF"/>
+            <stop offset="1" stop-color="#FFC9D6"/>
+          </linearGradient>
+        </defs>
+        <rect id="end-icon-ground" width="1024" height="1024" fill="url(#end-bg)"/>
+        <rect id="end-icon-card" x="-200" y="400" width="800" height="900" rx="200" fill="#FFFFFF"/>
+        <path id="end-icon-corner" d="M 300 270 H 400 A 330 330 0 0 1 730 600 V 700" fill="none" stroke="#FF6B4A" stroke-width="124" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div id="end-mark">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 70 70" width="70" height="70">
+        <path d="M 0 30 H 34 A 16 16 0 0 1 50 46 V 80 H 0 Z" fill="#141416"/>
+        <path d="M 22 16 H 34 A 30 30 0 0 1 64 46 V 58" fill="none" stroke="#141416" stroke-width="12" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1 class="line" id="end-name">Shott</h1>
+    <p class="line tag" id="end-tag">Hide just the <b>words</b></p>
+    <p class="line" id="end-store">On the App Store</p>
+  </div>
+  <script>
+    (function () {
+      // End card: the mark, the icon landing on the chord (360), "Shott", the spot's line and "App Store".
+      const L = {"icon":[810,220,300],"name":[700,150],"tag":[790,56],"store":[870,40]};
+      const S = SH.scene(342);
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const [ix, iy, isz] = L.icon;
+      Object.assign($("#end-icon").style, { left: ix + "px", top: iy + "px", width: isz + "px", height: isz + "px" });
+      // The mark sits where the icon's white card and coral corner will be (the same two shapes).
+      const mk = isz * 0.55;
+      Object.assign($("#end-mark").style, { left: ix + (isz - mk) / 2 + "px", top: iy + (isz - mk) / 2 + "px", width: mk + "px", height: mk + "px" });
+      const place = (sel, baseline, size) => { $(sel).style.top = Math.round(baseline - size * 0.93) + "px"; };
+      place("#end-name", L.name[0], L.name[1]); place("#end-tag", L.tag[0], L.tag[1]); place("#end-store", L.store[0], L.store[1]);
+      gsap.set(["#end-icon", "#end-name", "#end-tag", "#end-store", "#end-mark"], { opacity: 0 });
+      // 342-350: the ink mark comes up out of the blur.
+      tl.fromTo("#end-mark", { opacity: 0, scale: 0.92, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: S.dur(8), ease: "expo.out", immediateRender: false }, S.at(342));
+      // 350-360: the icon takes over; landed on 360, the chord. It ends as the untouched SVG.
+      tl.fromTo("#end-icon", { scale: 0.92, transformOrigin: "50% 50%" }, { scale: 1, duration: S.dur(10), ease: S.spring, immediateRender: false }, S.at(350));
+      tl.to("#end-icon", { opacity: 1, duration: S.dur(4), ease: "none" }, S.at(350));
+      tl.fromTo("#end-icon-card", { y: 640 }, { y: 0, duration: S.dur(8), ease: "expo.out" }, S.at(350));
+      tl.fromTo("#end-icon-corner", { strokeDasharray: 720, strokeDashoffset: 720, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: S.dur(8), ease: "power2.out" }, S.at(351));
+      tl.set("#end-icon-corner", { strokeDasharray: "none" }, S.at(360));
+      tl.to("#end-mark", { opacity: 0, duration: S.dur(4), ease: "none" }, S.at(352));
+      // 360-370: the name wipes in as the voice says it; 366 the line; 370 App Store. Still from 376.
+      tl.set("#end-name", { opacity: 1 }, S.at(360));
+      tl.fromTo("#end-name", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: S.dur(10), ease: "power2.out", immediateRender: false }, S.at(360));
+      tl.fromTo("#end-tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: S.dur(6), ease: "expo.out", immediateRender: false }, S.at(366));
+      tl.fromTo("#end-store", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: S.dur(6), ease: "expo.out", immediateRender: false }, S.at(370));
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>

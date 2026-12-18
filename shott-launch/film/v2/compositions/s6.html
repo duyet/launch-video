@@ -1,0 +1,103 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    /* The plate is a window: a screen shows only inside it. stage-in keeps frame coordinates for everything in it. */
+    #root .stage { position: absolute; overflow: hidden; border-radius: 72px; }
+    #root .stage-in { position: absolute; }
+    #root .land .stage { left: 990px; top: 60px; width: 820px; height: 960px; }
+    #root .land .stage-in { left: -990px; top: -60px; width: 1920px; height: 1080px; }
+    #root .port .stage { left: 60px; top: 540px; width: 960px; height: 1320px; }
+    #root .port .stage-in { left: -60px; top: -540px; width: 1080px; height: 1920px; }
+    #root .cam { position: absolute; left: 0; top: 0; width: 600px; height: 1304.5px; transform-origin: 0 0; }
+    #root .phone { position: absolute; inset: 0; border-radius: 84px; overflow: hidden; background: #f3e9e4; opacity: 0; box-shadow: 0 30px 70px rgba(20, 20, 22, 0.18), 0 4px 14px rgba(20, 20, 22, 0.08); }
+    #root .phone img.s, #root .mask .layer { position: absolute; left: 0; top: 0; width: 600px; height: 1304.5px; max-width: none; display: block; background-size: 600px 1304.5px; }
+    #root .phone img.s + img.s { opacity: 0; }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .hlw { position: absolute; display: flex; }
+    #root .land .hlw { left: 140px; top: 0; width: 820px; height: 1080px; align-items: center; }
+    #root .port .hlw { left: 120px; top: 288px; width: 768px; height: 230px; align-items: flex-end; }
+    #root .hl { margin: 0; font-size: 112px; line-height: 1.02; letter-spacing: -0.03em; font-weight: 300; opacity: 0; }
+    #root .port .hl { font-size: 92px; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(20, 20, 22, 0.34); border: 1.5px solid rgba(255, 255, 255, 0.9); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); opacity: 0; }
+    #root .flood { position: absolute; background: #ff6b4a; opacity: 0; }
+    #root .copied { position: absolute; overflow: hidden; border-radius: 26%/24%; opacity: 0; box-shadow: 0 18px 40px rgba(20, 20, 22, 0.22); }
+    #root .copied img { position: absolute; width: 600px; height: 1304.5px; max-width: none; display: block; }
+    #root .hl2 { position: absolute; left: 0; width: 100%; margin: 0; text-align: center; font-size: 104px; line-height: 1.04; letter-spacing: -0.03em; font-weight: 300; opacity: 0; }
+    #root .port .hl2 { font-size: 80px; }
+    #root .hl2 b { font-weight: 800; }
+    #root .hl2 .w { display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="s6">
+    <div id="s6-w" style="position:absolute;inset:0" data-layout-allow-overflow data-layout-allow-overlap>
+      <div class="stage" data-layout-allow-overflow data-layout-allow-overlap>
+        <div class="stage-in" data-layout-allow-overflow>
+          <div class="cam" id="s6-cam" data-layout-allow-overflow>
+            <div class="phone" id="s6-phone" data-layout-allow-overflow>
+              <img class="s" id="s6-post-06" src="assets/v2/post-06.jpg" alt="" />
+              <img class="s" id="s6-copy-01" src="assets/v2/copy-01.jpg" alt="" />
+              <img class="s" id="s6-copy-03" src="assets/v2/copy-03.jpg" alt="" />
+              <img class="s" id="s6-copy-06" src="assets/v2/copy-06.jpg" alt="" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hlw" data-layout-allow-overlap><h1 class="hl" id="s6-hl"><span class="w">Five</span> <span class="w">taps</span><br /><b><span class="w">or</span> <span class="w">fewer</span></b></h1></div>
+      <div class="dot" id="s6-dot"></div>
+      <div class="flood" id="s6-flood" data-layout-allow-overflow></div>
+      <div class="flood" id="s6-close" data-layout-allow-overflow></div>
+      <div class="copied" id="s6-card"><img src="assets/v2/copy-04.jpg" alt="" /></div>
+      <h1 class="hl2" id="s6-hl2"><span class="w">On</span> <span class="w">your</span> <b><span class="w">clipboard</span></b></h1>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = V2.scene("s6"), m = S.m, $ = S.el, BW = V2.BW, BH = V2.BH;
+      const tl = gsap.timeline({ paused: true });
+      $("#s6-w").classList.add(V2.PORT ? "port" : "land");
+      const cam = $("#s6-cam"), phone = $("#s6-phone"), dot = $("#s6-dot"), flood = $("#s6-flood"), close = $("#s6-close"), card = $("#s6-card"), hl2 = $("#s6-hl2");
+      const W = V2.W, H = V2.H;
+      S.setView(cam, m.view);
+      S.lift(tl, phone, 0);
+      S.hlIn(tl, $("#s6-hl"), m.hl);
+      // The finger comes to Copy and presses on the downbeat.
+      const copy = S.px(m.view, S.point("post-06", "copy"));
+      S.dotIn(tl, dot, [copy[0] - 150, copy[1] - 240], m.dot);
+      S.dotTo(tl, dot, copy, m.dot, 16, "power2.out");
+      S.dotPress(tl, dot, m.press);
+      S.dotOut(tl, dot, m.press + 5);
+      S.step(tl, [$("#s6-post-06"), $("#s6-copy-01"), $("#s6-copy-03")], [0, m.press, m.press + 4]);
+      // The signature: the coral Copy capsule grows until it is the whole frame. A plain shape under a scale, so it
+      // stays sharp at any size: its far corner sets how far it must grow.
+      const cb = S.box(m.view, S.point("post-06", "copyBox"));
+      const cover = (b) => { const cx = b[0] + b[2] / 2, cy = b[1] + b[3] / 2; return (Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) / (Math.min(b[2], b[3]) / 2)) * 1.08; };
+      Object.assign(flood.style, { left: cb[0] + "px", top: cb[1] + "px", width: cb[2] + "px", height: cb[3] + "px", borderRadius: cb[3] / 2 + "px" });
+      tl.set(flood, { opacity: 1 }, S.at(m.press + 2));
+      tl.fromTo(flood, { scale: 1 }, { scale: cover(cb), duration: S.dur(13), ease: "power3.in" }, S.at(m.press + 2));
+      S.hlOut(tl, $("#s6-hl"), m.press + 4);
+      // On the coral: the app's own Copied card.
+      const cd = S.point("copy-04", "card"), k = m.cardScale[V2.PORT ? 1 : 0], cc = m.cardAt[V2.PORT ? 1 : 0];
+      Object.assign(card.style, { width: cd[2] * BW + "px", height: cd[3] * BH + "px", left: cc[0] - (cd[2] * BW) / 2 + "px", top: cc[1] - (cd[3] * BH) / 2 + "px" });
+      Object.assign(card.querySelector("img").style, { left: -cd[0] * BW + "px", top: -cd[1] * BH + "px" });
+      // Under the card; in portrait above it, where the apps leave the full width clear.
+      hl2.style.top = (V2.PORT ? cc[1] - (cd[3] * BH * k) / 2 - 56 - 84 : cc[1] + (cd[3] * BH * k) / 2 + 56) + "px";
+      tl.fromTo(card, { scale: k * 0.7 }, { scale: k, duration: S.dur(12), ease: V2.spring }, S.at(m.copied));
+      tl.to(card, { opacity: 1, duration: S.dur(3), ease: "none" }, S.at(m.copied));
+      S.hlIn(tl, hl2, m.hl2);
+      // Under the coral the app has gone Home. The coral closes onto the first Recent tile and is gone.
+      tl.set($("#s6-copy-06"), { opacity: 1 }, S.at(m.copied));
+      tl.to([card, hl2], { opacity: 0, duration: S.dur(5), ease: "none" }, S.at(m.land - 5));
+      const tb = S.box(m.view, S.point("copy-06", "tile"));
+      Object.assign(close.style, { left: tb[0] + "px", top: tb[1] + "px", width: tb[2] + "px", height: tb[3] + "px", borderRadius: "30px" });
+      tl.set(close, { opacity: 1 }, S.at(m.land));
+      tl.set(flood, { opacity: 0 }, S.at(m.land));
+      tl.fromTo(close, { scale: cover(tb) }, { scale: 1, duration: S.dur(14), ease: "power3.out" }, S.at(m.land));
+      tl.to(close, { opacity: 0, duration: S.dur(6), ease: "none" }, S.at(m.land + 12));
+      S.toView(tl, cam, m.view2, m.punch, 22);
+      S.fold(tl, phone, m.out);
+      window.__timelines["s6"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,235 @@
+[
+   {
+      "text": "Posting it? Share, then Edit in Shot.",
+      "pronounce_text": "Posting it? Share, then Edit in Shot.",
+      "time_begin": 0.0,
+      "time_end": 4079.591836734694,
+      "text_begin": 0,
+      "text_end": 37,
+      "pronounce_text_begin": 0,
+      "pronounce_text_end": 37,
+      "is_final_segment": true,
+      "timestamped_words": [
+         {
+            "word": "Po",
+            "word_begin": 0,
+            "word_end": 2,
+            "pronounce_word": "Po",
+            "pronounce_word_begin": 0,
+            "pronounce_word_end": 2,
+            "time_begin": 42.666666666666664,
+            "time_end": 170.66666666666666
+         },
+         {
+            "word": "st",
+            "word_begin": 2,
+            "word_end": 4,
+            "pronounce_word": "st",
+            "pronounce_word_begin": 2,
+            "pronounce_word_end": 4,
+            "time_begin": 170.66666666666666,
+            "time_end": 213.33333333333331
+         },
+         {
+            "word": "ing",
+            "word_begin": 4,
+            "word_end": 7,
+            "pronounce_word": "ing",
+            "pronounce_word_begin": 4,
+            "pronounce_word_end": 7,
+            "time_begin": 213.33333333333331,
+            "time_end": 341.3333333333333
+         },
+         {
+            "word": " ",
+            "word_begin": 7,
+            "word_end": 8,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 7,
+            "pronounce_word_end": 8,
+            "time_begin": 341.3333333333333,
+            "time_end": 384.0
+         },
+         {
+            "word": "it",
+            "word_begin": 8,
+            "word_end": 10,
+            "pronounce_word": "it",
+            "pronounce_word_begin": 8,
+            "pronounce_word_end": 10,
+            "time_begin": 384.0,
+            "time_end": 554.6666666666666
+         },
+         {
+            "word": "?",
+            "word_begin": 10,
+            "word_end": 11,
+            "pronounce_word": "?",
+            "pronounce_word_begin": 10,
+            "pronounce_word_end": 11,
+            "time_begin": 554.6666666666666,
+            "time_end": 725.3333333333333
+         },
+         {
+            "word": " ",
+            "word_begin": 11,
+            "word_end": 12,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 11,
+            "pronounce_word_end": 12,
+            "time_begin": 725.3333333333333,
+            "time_end": 768.0
+         },
+         {
+            "word": "S",
+            "word_begin": 12,
+            "word_end": 13,
+            "pronounce_word": "S",
+            "pronounce_word_begin": 12,
+            "pronounce_word_end": 13,
+            "time_begin": 768.0,
+            "time_end": 1280.0
+         },
+         {
+            "word": "ha",
+            "word_begin": 13,
+            "word_end": 15,
+            "pronounce_word": "ha",
+            "pronounce_word_begin": 13,
+            "pronounce_word_end": 15,
+            "time_begin": 1280.0,
+            "time_end": 1365.3333333333333
+         },
+         {
+            "word": "re",
+            "word_begin": 15,
+            "word_end": 17,
+            "pronounce_word": "re",
+            "pronounce_word_begin": 15,
+            "pronounce_word_end": 17,
+            "time_begin": 1365.3333333333333,
+            "time_end": 1493.3333333333333
+         },
+         {
+            "word": ",",
+            "word_begin": 17,
+            "word_end": 18,
+            "pronounce_word": ",",
+            "pronounce_word_begin": 17,
+            "pronounce_word_end": 18,
+            "time_begin": 1493.3333333333333,
+            "time_end": 1664.0
+         },
+         {
+            "word": " ",
+            "word_begin": 18,
+            "word_end": 19,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 18,
+            "pronounce_word_end": 19,
+            "time_begin": 1664.0,
+            "time_end": 1706.6666666666665
+         },
+         {
+            "word": "then",
+            "word_begin": 19,
+            "word_end": 23,
+            "pronounce_word": "then",
+            "pronounce_word_begin": 19,
+            "pronounce_word_end": 23,
+            "time_begin": 1706.6666666666665,
+            "time_end": 1877.3333333333333
+         },
+         {
+            "word": " ",
+            "word_begin": 23,
+            "word_end": 24,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 23,
+            "pronounce_word_end": 24,
+            "time_begin": 1877.3333333333333,
+            "time_end": 2389.333333333333
+         },
+         {
+            "word": "Ed",
+            "word_begin": 24,
+            "word_end": 26,
+            "pronounce_word": "Ed",
+            "pronounce_word_begin": 24,
+            "pronounce_word_end": 26,
+            "time_begin": 2389.333333333333,
+            "time_end": 2773.3333333333335
+         },
+         {
+            "word": "it",
+            "word_begin": 26,
+            "word_end": 28,
+            "pronounce_word": "it",
+            "pronounce_word_begin": 26,
+            "pronounce_word_end": 28,
+            "time_begin": 2773.3333333333335,
+            "time_end": 3199.9999999999995
+         },
+         {
+            "word": " ",
+            "word_begin": 28,
+            "word_end": 29,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 28,
+            "pronounce_word_end": 29,
+            "time_begin": 3199.9999999999995,
+            "time_end": 3242.6666666666665
+         },
+         {
+            "word": "in",
+            "word_begin": 29,
+            "word_end": 31,
+            "pronounce_word": "in",
+            "pronounce_word_begin": 29,
+            "pronounce_word_end": 31,
+            "time_begin": 3242.6666666666665,
+            "time_end": 3370.6666666666665
+         },
+         {
+            "word": " ",
+            "word_begin": 31,
+            "word_end": 32,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 31,
+            "pronounce_word_end": 32,
+            "time_begin": 3370.6666666666665,
+            "time_end": 3413.333333333333
+         },
+         {
+            "word": "S",
+            "word_begin": 32,
+            "word_end": 33,
+            "pronounce_word": "S",
+            "pronounce_word_begin": 32,
+            "pronounce_word_end": 33,
+            "time_begin": 3413.333333333333,
+            "time_end": 3584.0
+         },
+         {
+            "word": "hot",
+            "word_begin": 33,
+            "word_end": 36,
+            "pronounce_word": "hot",
+            "pronounce_word_begin": 33,
+            "pronounce_word_end": 36,
+            "time_begin": 3584.0,
+            "time_end": 3711.9999999999995
+         },
+         {
+            "word": ".",
+            "word_begin": 36,
+            "word_end": 37,
+            "pronounce_word": ".",
+            "pronounce_word_begin": 36,
+            "pronounce_word_end": 37,
+            "time_begin": 3711.9999999999995,
+            "time_end": 4010.6666666666665
+         }
+      ]
+   }
+]

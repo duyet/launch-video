@@ -1,0 +1,165 @@
+[
+   {
+      "text": "Your images never leave your iPhone.",
+      "pronounce_text": "Your images never leave your iPhone.",
+      "time_begin": 0.0,
+      "time_end": 2628.344671201814,
+      "text_begin": 0,
+      "text_end": 36,
+      "pronounce_text_begin": 0,
+      "pronounce_text_end": 36,
+      "is_final_segment": true,
+      "timestamped_words": [
+         {
+            "word": "Your",
+            "word_begin": 0,
+            "word_end": 4,
+            "pronounce_word": "Your",
+            "pronounce_word_begin": 0,
+            "pronounce_word_end": 4,
+            "time_begin": 42.666666666666664,
+            "time_end": 256.0
+         },
+         {
+            "word": " ",
+            "word_begin": 4,
+            "word_end": 5,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 4,
+            "pronounce_word_end": 5,
+            "time_begin": 256.0,
+            "time_end": 298.66666666666663
+         },
+         {
+            "word": "im",
+            "word_begin": 5,
+            "word_end": 7,
+            "pronounce_word": "im",
+            "pronounce_word_begin": 5,
+            "pronounce_word_end": 7,
+            "time_begin": 298.66666666666663,
+            "time_end": 512.0
+         },
+         {
+            "word": "ages",
+            "word_begin": 7,
+            "word_end": 11,
+            "pronounce_word": "ages",
+            "pronounce_word_begin": 7,
+            "pronounce_word_end": 11,
+            "time_begin": 512.0,
+            "time_end": 682.6666666666666
+         },
+         {
+            "word": " ",
+            "word_begin": 11,
+            "word_end": 12,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 11,
+            "pronounce_word_end": 12,
+            "time_begin": 682.6666666666666,
+            "time_end": 725.3333333333333
+         },
+         {
+            "word": "never",
+            "word_begin": 12,
+            "word_end": 17,
+            "pronounce_word": "never",
+            "pronounce_word_begin": 12,
+            "pronounce_word_end": 17,
+            "time_begin": 725.3333333333333,
+            "time_end": 1109.3333333333333
+         },
+         {
+            "word": " ",
+            "word_begin": 17,
+            "word_end": 18,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 17,
+            "pronounce_word_end": 18,
+            "time_begin": 1109.3333333333333,
+            "time_end": 1152.0
+         },
+         {
+            "word": "leave",
+            "word_begin": 18,
+            "word_end": 23,
+            "pronounce_word": "leave",
+            "pronounce_word_begin": 18,
+            "pronounce_word_end": 23,
+            "time_begin": 1152.0,
+            "time_end": 1408.0
+         },
+         {
+            "word": " ",
+            "word_begin": 23,
+            "word_end": 24,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 23,
+            "pronounce_word_end": 24,
+            "time_begin": 1408.0,
+            "time_end": 1450.6666666666665
+         },
+         {
+            "word": "your",
+            "word_begin": 24,
+            "word_end": 28,
+            "pronounce_word": "your",
+            "pronounce_word_begin": 24,
+            "pronounce_word_end": 28,
+            "time_begin": 1450.6666666666665,
+            "time_end": 1664.0
+         },
+         {
+            "word": " ",
+            "word_begin": 28,
+            "word_end": 29,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 28,
+            "pronounce_word_end": 29,
+            "time_begin": 1664.0,
+            "time_end": 1706.6666666666665
+         },
+         {
+            "word": "i",
+            "word_begin": 29,
+            "word_end": 30,
+            "pronounce_word": "i",
+            "pronounce_word_begin": 29,
+            "pronounce_word_end": 30,
+            "time_begin": 1706.6666666666665,
+            "time_end": 1877.3333333333333
+         },
+         {
+            "word": "P",
+            "word_begin": 30,
+            "word_end": 31,
+            "pronounce_word": "P",
+            "pronounce_word_begin": 30,
+            "pronounce_word_end": 31,
+            "time_begin": 1877.3333333333333,
+            "time_end": 2048.0
+         },
+         {
+            "word": "hone",
+            "word_begin": 31,
+            "word_end": 35,
+            "pronounce_word": "hone",
+            "pronounce_word_begin": 31,
+            "pronounce_word_end": 35,
+            "time_begin": 2048.0,
+            "time_end": 2175.9999999999995
+         },
+         {
+            "word": ".",
+            "word_begin": 35,
+            "word_end": 36,
+            "pronounce_word": ".",
+            "pronounce_word_begin": 35,
+            "pronounce_word_end": 36,
+            "time_begin": 2175.9999999999995,
+            "time_end": 2432.0
+         }
+      ]
+   }
+]

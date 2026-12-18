@@ -1,0 +1,97 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    #root .ground { position: absolute; inset: 0; background: #f3e9e4; }
+    #root .card { position: absolute; overflow: hidden; transform-origin: 0 0; }
+    #root .card img, #root .card .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .mask img { position: absolute; display: block; }
+    #root .hl { position: absolute; margin: 0; font-size: 96px; line-height: 1.04; letter-spacing: -0.02em; font-weight: 300; white-space: nowrap; opacity: 0; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(20, 20, 22, 0.85); opacity: 0; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.18); }
+    #root .win { position: absolute; overflow: hidden; }
+    #root .win img { position: absolute; left: 0; display: block; }
+    #root .line { position: absolute; left: 0; width: 1920px; text-align: center; margin: 0; line-height: 1; white-space: nowrap; }
+    #root #s8-name { font-size: 150px; font-weight: 800; letter-spacing: -0.03em; }
+    #root #s8-tag { font-size: 56px; font-weight: 300; letter-spacing: -0.01em; }
+    #root #s8-tag b { font-weight: 800; }
+    #root #s8-q1 { font-size: 36px; font-weight: 500; opacity: 0.7; }
+    #root #s8-q2 { font-size: 36px; font-weight: 500; }
+    #root #s8-q2 .arrow { color: #ff6b4a; }
+    #root #s8-icon { position: absolute; left: 810px; top: 250px; width: 300px; height: 300px; border-radius: 22.4%; overflow: hidden; }
+    #root #s8-icon svg { display: block; width: 100%; height: 100%; }
+    #root #s8-mark { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    #root #s8-mark svg { display: block; width: 100%; height: 100%; }
+  </style>
+  <div id="root" data-composition-id="s8" data-width="1920" data-height="1080">
+    <div class="ground"></div>
+    <div class="win" data-layout-allow-overflow id="s8-home"><img id="s8-homeimg" src="assets/captures/s7-home.png" alt="" /></div>
+    <div id="s8-icon" data-layout-allow-overflow>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+        <defs>
+          <linearGradient id="s8-bg" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#CFC4FF"/>
+            <stop offset="1" stop-color="#FFC9D6"/>
+          </linearGradient>
+        </defs>
+        <rect id="s8-icon-ground" width="1024" height="1024" fill="url(#s8-bg)"/>
+        <rect id="s8-icon-card" x="-200" y="400" width="800" height="900" rx="200" fill="#FFFFFF"/>
+        <path id="s8-icon-corner" d="M 300 270 H 400 A 330 330 0 0 1 730 600 V 700" fill="none" stroke="#FF6B4A" stroke-width="124" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div id="s8-mark">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 70 70" width="70" height="70">
+        <path d="M 0 30 H 34 A 16 16 0 0 1 50 46 V 80 H 0 Z" fill="#141416"/>
+        <path d="M 22 16 H 34 A 30 30 0 0 1 64 46 V 58" fill="none" stroke="#141416" stroke-width="12" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1 class="line" id="s8-name">Shott</h1>
+    <p class="line" id="s8-tag">Make your screenshot <b>beautiful</b></p>
+    <p class="line" id="s8-q1">One paid download. No in-app purchase.</p>
+    <p class="line" id="s8-q2"><span class="arrow">↗</span> shott.duyet.net</p>
+  </div>
+  <script>
+    (function () {
+      const S = SH.scene(1062);
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      // Home exactly as S7 left it: the whole screen at 0.42 on the left, status bar clipped.
+      const h = S.C("s7-home"), g = h.points.grid;
+      const HX = Math.round(960 - (g[0] + g[2] / 2)), HY = -Math.round(g[1] - 40);
+      const k = 0.42 / h.scale, WX = 96, WY = Math.round(54 - 170 * 0.42);
+      Object.assign($("#s8-home").style, { left: "0px", top: "0px", width: "1920px", height: "1080px" });
+      Object.assign($("#s8-homeimg").style, { width: h.w + "px", height: h.h + "px", left: HX + "px", top: HY + "px", clipPath: "inset(" + Math.round(170 * h.scale) + "px 0px 0px 0px)" });
+      gsap.set("#s8-homeimg", { transformOrigin: "0px 0px", x: WX - HX, y: WY - HY, scale: k });
+      // Baselines from SPEC.md: name 700, tagline 790, quiet lines 870 and 940 (cap height ~0.72 em above the baseline).
+      const place = (sel, baseline, size) => { $(sel).style.top = Math.round(baseline - size * 0.93) + "px"; };
+      place("#s8-name", 700, 150); place("#s8-tag", 790, 56); place("#s8-q1", 870, 36); place("#s8-q2", 940, 36);
+      // The mark on Home, in frame px: the hand-over point.
+      const m = h.points.mark, mk = [WX + m[0] * k, WY + m[1] * k, m[2] * k, m[3] * k];
+      const mark = $("#s8-mark");
+      Object.assign(mark.style, { width: mk[2] + "px", height: mk[3] + "px", left: mk[0] + "px", top: mk[1] + "px" });
+      gsap.set(mark, { opacity: 0 });
+      tl.set(mark, { opacity: 1 }, S.at(1062));
+      // 1062-1076: the camera pushes to the mark; Home blurs 15 px and fades in 9 frames; the mark travels to the centre.
+      tl.to("#s8-home", { scale: 2.2, transformOrigin: (mk[0] + mk[2] / 2) + "px " + (mk[1] + mk[3] / 2) + "px", filter: "blur(15px)", opacity: 0, duration: S.dur(9), ease: "power2.in" }, S.at(1062));
+      const targetSize = 210, tx = 960 - targetSize / 2, ty = 400 - targetSize / 2;
+      tl.to(mark, { x: tx - mk[0], y: ty - mk[1], scale: targetSize / mk[2], duration: S.dur(14), ease: "power2.inOut" }, S.at(1062));
+      // 1072-1080: the icon takes the mark's place: its card rises, the coral corner draws on, the mark fades under it.
+      // Landed on 1080 (the bar 16 downbeat), spring 0.8 on scale 0.92 to 1. It ends on the untouched SVG.
+      tl.fromTo("#s8-icon", { scale: 0.92, transformOrigin: "50% 50%" }, { scale: 1, duration: S.dur(12), ease: S.spring }, S.at(1072));
+      tl.fromTo("#s8-icon", { opacity: 0 }, { opacity: 1, duration: S.dur(4), ease: "none" }, S.at(1072));
+      tl.fromTo("#s8-icon-card", { y: 640 }, { y: 0, duration: S.dur(8), ease: "expo.out" }, S.at(1072));
+      tl.fromTo("#s8-icon-corner", { strokeDasharray: 720, strokeDashoffset: 720, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: S.dur(8), ease: "power2.out" }, S.at(1073));
+      tl.set("#s8-icon-corner", { strokeDasharray: "none" }, S.at(1082));
+      tl.to(mark, { opacity: 0, duration: S.dur(4), ease: "none" }, S.at(1074));
+      // 1080-1090: the name wipes in left to right under the icon.
+      tl.fromTo("#s8-name", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: S.dur(10), ease: "power2.out" }, S.at(1080));
+      // 1086-1092: the tagline, whole line, blur 8 px to 0. Then the quiet lines.
+      tl.fromTo("#s8-tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: S.dur(6), ease: "expo.out" }, S.at(1086));
+      tl.fromTo("#s8-q1", { opacity: 0, filter: "blur(8px)" }, { opacity: 0.7, filter: "blur(0px)", duration: S.dur(6), ease: "expo.out" }, S.at(1088));
+      tl.fromTo("#s8-q2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: S.dur(6), ease: "expo.out" }, S.at(1090));
+      window.__timelines["s8"] = tl;
+    })();
+  </script>
+</template>

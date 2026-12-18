@@ -1,0 +1,216 @@
+{
+ "lines": [
+  {
+   "id": "a1",
+   "start": 0.208,
+   "dur": 1.718,
+   "speechStart": 0.266,
+   "speechEnd": 1.742
+  },
+  {
+   "id": "a2",
+   "start": 2.352,
+   "dur": 1.44,
+   "speechStart": 2.4,
+   "speechEnd": 3.542
+  },
+  {
+   "id": "a3",
+   "start": 4.652,
+   "dur": 1.95,
+   "speechStart": 4.75,
+   "speechEnd": 5.992
+  },
+  {
+   "id": "a4",
+   "start": 6.945,
+   "dur": 1.95,
+   "speechStart": 7.018,
+   "speechEnd": 8.326
+  },
+  {
+   "id": "a5",
+   "start": 9.939,
+   "dur": 1.254,
+   "speechStart": 10,
+   "speechEnd": 10.982
+  },
+  {
+   "id": "a6",
+   "start": 12.2,
+   "dur": 0.743,
+   "speechStart": 12.2,
+   "speechEnd": 12.622
+  }
+ ],
+ "words": [
+  {
+   "text": "Found",
+   "start": 0.266,
+   "end": 0.475,
+   "line": "a1"
+  },
+  {
+   "text": "a",
+   "start": 0.51,
+   "end": 0.533,
+   "line": "a1"
+  },
+  {
+   "text": "bug?",
+   "start": 0.58,
+   "end": 0.878,
+   "line": "a1"
+  },
+  {
+   "text": "Point",
+   "start": 1.2,
+   "end": 1.369,
+   "line": "a1"
+  },
+  {
+   "text": "at",
+   "start": 1.427,
+   "end": 1.532,
+   "line": "a1"
+  },
+  {
+   "text": "it.",
+   "start": 1.59,
+   "end": 1.742,
+   "line": "a1"
+  },
+  {
+   "text": "Drag",
+   "start": 2.4,
+   "end": 2.689,
+   "line": "a2"
+  },
+  {
+   "text": "the",
+   "start": 2.735,
+   "end": 2.805,
+   "line": "a2"
+  },
+  {
+   "text": "middle",
+   "start": 2.84,
+   "end": 3.083,
+   "line": "a2"
+  },
+  {
+   "text": "to",
+   "start": 3.118,
+   "end": 3.188,
+   "line": "a2"
+  },
+  {
+   "text": "bend",
+   "start": 3.246,
+   "end": 3.432,
+   "line": "a2"
+  },
+  {
+   "text": "it.",
+   "start": 3.478,
+   "end": 3.542,
+   "line": "a2"
+  },
+  {
+   "text": "Pick",
+   "start": 4.75,
+   "end": 4.896,
+   "line": "a3"
+  },
+  {
+   "text": "a",
+   "start": 4.931,
+   "end": 4.954,
+   "line": "a3"
+  },
+  {
+   "text": "style",
+   "start": 5,
+   "end": 5.383,
+   "line": "a3"
+  },
+  {
+   "text": "and",
+   "start": 5.418,
+   "end": 5.523,
+   "line": "a3"
+  },
+  {
+   "text": "a",
+   "start": 5.569,
+   "end": 5.575,
+   "line": "a3"
+  },
+  {
+   "text": "color.",
+   "start": 5.65,
+   "end": 5.992,
+   "line": "a3"
+  },
+  {
+   "text": "Then",
+   "start": 7.018,
+   "end": 7.131,
+   "line": "a4"
+  },
+  {
+   "text": "crop",
+   "start": 7.2,
+   "end": 7.433,
+   "line": "a4"
+  },
+  {
+   "text": "out",
+   "start": 7.491,
+   "end": 7.607,
+   "line": "a4"
+  },
+  {
+   "text": "everything",
+   "start": 7.653,
+   "end": 7.955,
+   "line": "a4"
+  },
+  {
+   "text": "else.",
+   "start": 8.013,
+   "end": 8.326,
+   "line": "a4"
+  },
+  {
+   "text": "Now",
+   "start": 10,
+   "end": 10.113,
+   "line": "a5"
+  },
+  {
+   "text": "nobody",
+   "start": 10.171,
+   "end": 10.461,
+   "line": "a5"
+  },
+  {
+   "text": "misses",
+   "start": 10.519,
+   "end": 10.798,
+   "line": "a5"
+  },
+  {
+   "text": "it.",
+   "start": 10.868,
+   "end": 10.982,
+   "line": "a5"
+  },
+  {
+   "text": "Shott.",
+   "start": 12.2,
+   "end": 12.622,
+   "line": "a6"
+  }
+ ]
+}

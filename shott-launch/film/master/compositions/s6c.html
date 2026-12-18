@@ -1,0 +1,94 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    #root .ground { position: absolute; inset: 0; background: #f3e9e4; }
+    #root .card { position: absolute; overflow: hidden; transform-origin: 0 0; }
+    #root .card img, #root .card .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .mask img { position: absolute; display: block; }
+    #root .hl { position: absolute; margin: 0; font-size: 96px; line-height: 1.04; letter-spacing: -0.02em; font-weight: 300; white-space: nowrap; opacity: 0; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(20, 20, 22, 0.85); opacity: 0; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.18); }
+    #root .flood { position: absolute; inset: 0; background: linear-gradient(180deg, #fda5ae 0%, #fdba74 50%, #fde589 100%); }
+    #root .win { position: absolute; overflow: hidden; }
+    #root .win img { position: absolute; left: 0; display: block; }
+    #root .card img { opacity: 0; }
+    #root .card img.first { opacity: 1; }
+  </style>
+  <div id="root" data-composition-id="s6c" data-width="1920" data-height="1080">
+    <div class="ground"></div>
+    <div class="win" data-layout-allow-overflow id="s6c-home"><img id="s6c-homeimg" src="assets/captures/s6-home.png" alt="" /></div>
+    <div class="flood" id="s6c-flood"></div>
+    <div class="card" data-layout-allow-overflow id="s6c-pic"><img id="s6c-img" class="first" src="assets/captures/s6-export-05.png" alt="" /></div>
+    <div class="card" data-layout-allow-overflow id="s6c-bar">
+      <img id="s6c-b01" class="first" src="assets/captures/s6-bar-01.png" alt="" />
+      <img id="s6c-b02" src="assets/captures/s6-bar-02.png" alt="" />
+      <img id="s6c-b03" src="assets/captures/s6-bar-03.png" alt="" />
+      <img id="s6c-b04" src="assets/captures/s6-bar-04.png" alt="" />
+    </div>
+    <div class="card" data-layout-allow-overflow id="s6c-copied"><img class="first" src="assets/captures/s6-copied.png" alt="" /></div>
+    <h1 class="hl" id="s6c-hl"><span class="w">Pick</span> <span class="w">a</span><br /> <b><span class="w">backdrop</span></b> </h1>
+    <div class="dot" data-layout-allow-overflow id="s6c-dot"></div>
+  </div>
+  <script>
+    (function () {
+      const S = SH.scene(852);
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      // The picture exactly where S6b left it: centred in the 900 x 900 box at x 96, y 90.
+      const e = S.C("s6-export-05");
+      const pic = { x: 96 + Math.round((900 - e.w) / 2), y: 90 + Math.round((900 - e.h) / 2), w: e.w, h: e.h };
+      S.card($("#s6c-pic"), "s6-export-05", pic.x, pic.y);
+      $("#s6c-pic").style.overflow = "visible";
+      const hl = $("#s6c-hl");
+      hl.style.left = "1040px"; hl.style.top = "150px";
+      S.headlineSet(tl, hl);
+      // Home, where the edit lands: framed on the Recent grid and centred, at 0.82 (S7 pulls back from here).
+      const h = S.C("s6-home"), g = h.points.grid;
+      // The Photos and Files cards end just above the grid, so the top edge cuts nothing.
+      const HX = Math.round(960 - (g[0] + g[2] / 2)), HY = -Math.round(g[1] - 40);
+      Object.assign($("#s6c-home").style, { left: "0px", top: "0px", width: "1920px", height: "1080px" });
+      Object.assign($("#s6c-homeimg").style, { width: h.w + "px", height: h.h + "px", left: HX + "px", top: HY + "px" });
+      gsap.set("#s6c-home", { opacity: 0 });
+      // 852-856: the tool bar replaces the panel. The picture stays.
+      const bar = S.card($("#s6c-bar"), "s6-bar-01", 1040, 640);
+      tl.fromTo("#s6c-bar", { opacity: 0.5, filter: "blur(4px)" }, { opacity: 1, filter: "blur(0px)", duration: S.dur(4), ease: "expo.out" }, S.at(852));
+      // 864: Copy, pressed on the capsule's glyph so its label stays clear; the finger lifts at once.
+      // The real Copy burst: pressed, then the capsule turning to Copied.
+      const dot = $("#s6c-dot");
+      const copy = S.pt(bar, "s6-bar-01", "copy");
+      S.dotEnter(tl, dot, copy, 854, 9, [1980, copy[1]]);
+      S.dotPress(tl, dot, 864);
+      S.dotExit(tl, dot, 866, 5);
+      S.step(tl, ["#s6c-b01", "#s6c-b02", "#s6c-b03", "#s6c-b04"].map((s) => $(s)), [852, 864, 866, 868]);
+      tl.to(["#s6c-hl", "#s6c-bar"], { opacity: 0, filter: "blur(8px)", duration: S.dur(5), ease: "power3.in" }, S.at(867));
+      // 864-884: the backdrop becomes the world. The gradient grows out from behind the picture,
+      // which scales to 1.06 and glides to the centre of the frame.
+      const cx = pic.x + pic.w / 2, cy = pic.y + pic.h / 2;
+      tl.fromTo("#s6c-flood", { clipPath: "circle(0px at " + cx + "px " + cy + "px)" }, { clipPath: "circle(2300px at " + cx + "px " + cy + "px)", duration: S.dur(20), ease: "power2.inOut" }, S.at(864));
+      tl.to("#s6c-pic", { x: 960 - cx, y: 540 - cy, scale: 1.06, transformOrigin: "50% 50%", duration: S.dur(20), ease: "power2.inOut" }, S.at(864));
+      // 880: the real Copied card lands on the picture, spring 0.8 over 10 frames. 900: it leaves.
+      const cc = S.C("s6-copied");
+      S.card($("#s6c-copied"), "s6-copied", Math.round(960 - cc.w / 2), Math.round(540 - cc.h / 2));
+      $("#s6c-copied").style.boxShadow = "0 12px 28px rgba(0,0,0,0.14)";
+      gsap.set("#s6c-copied", { opacity: 0 });
+      tl.fromTo("#s6c-copied", { scale: 0.9, transformOrigin: "50% 50%" }, { scale: 1, duration: S.dur(10), ease: S.spring }, S.at(880));
+      tl.to("#s6c-copied", { opacity: 1, duration: S.dur(3), ease: "none" }, S.at(880));
+      tl.to("#s6c-copied", { opacity: 0, filter: "blur(8px)", duration: S.dur(5), ease: "power3.in" }, S.at(900));
+      // 924-944: on "paste" the picture is carried onto its own thumbnail in the first Recent tile ("1 sec. ago")
+      // while the page floods back and Home comes up under it.
+      const pv = h.points.preview;
+      const tCx = HX + pv[0] + pv[2] / 2, tCy = HY + pv[1] + pv[3] / 2, k = pv[3] / pic.h;
+      tl.to("#s6c-pic", { x: tCx - cx, y: tCy - cy, scale: k, duration: S.dur(20), ease: "power2.inOut" }, S.at(924));
+      tl.fromTo("#s6c-pic", { filter: "blur(0px)" }, { filter: "blur(6px)", duration: S.dur(10), ease: "power2.in", immediateRender: false }, S.at(924));
+      tl.to("#s6c-pic", { filter: "blur(0px)", duration: S.dur(10), ease: "power2.out" }, S.at(934));
+      tl.to("#s6c-flood", { opacity: 0, duration: S.dur(20), ease: "power2.inOut" }, S.at(924));
+      tl.to("#s6c-home", { opacity: 1, duration: S.dur(14), ease: "power2.out" }, S.at(928));
+      // 944: the carried picture hands over to the real thumbnail under it.
+      tl.set("#s6c-pic", { opacity: 0 }, S.at(944));
+      window.__timelines["s6c"] = tl;
+    })();
+  </script>
+</template>

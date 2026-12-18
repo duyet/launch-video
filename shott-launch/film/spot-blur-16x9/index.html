@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"color-ground","type":"color","label":"Page","default":"#F3E9E4"},{"id":"color-ink","type":"color","label":"Ink","default":"#141416"},{"id":"color-accent","type":"color","label":"Coral","default":"#FF6B4A"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/captures/captures.js"></script>
+    <script src="assets/captures/blur-captures.js"></script>
+    <script src="assets/lib/shott.js"></script>
+    <style>
+      @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #f3e9e4; }
+      #root { position: relative; width: 100%; height: 100%; font-family: "Geist", sans-serif; }
+      #page { position: absolute; inset: 0; background: var(--color-ground, #f3e9e4); }
+    </style>
+  </head>
+  <body>
+    <!-- Shott feature spot: blur ("Hide just the words"), 1920x1080, 14.4 s = 432 frames = 6 bars at 100 BPM. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="14.4" data-width="1920" data-height="1080" data-fps="30">
+      <div id="page"></div>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="3.4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <div id="chat" data-composition-id="chat" data-composition-src="compositions/chat.html" data-start="3.4" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
+      <div id="end" data-composition-id="end" data-composition-src="compositions/end.html" data-start="11.4" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:3"></div>
+<!-- audio:begin (written by scripts/spot-blur-audio.mjs) -->
+      <audio id="bed" class="clip" src="assets/audio/blur-bed.wav" data-start="0" data-duration="14.4" data-track-index="20" data-volume="1"></audio>
+      <audio id="vo-b1" class="clip" src="assets/vo/blur/norm/b1.wav" data-start="0.2" data-duration="3.437" data-track-index="21" data-volume="1"></audio>
+      <audio id="vo-b2" class="clip" src="assets/vo/blur/norm/b2.wav" data-start="3.4" data-duration="4.969" data-track-index="22" data-volume="1"></audio>
+      <audio id="vo-b3" class="clip" src="assets/vo/blur/norm/b3.wav" data-start="8.1" data-duration="2.74" data-track-index="21" data-volume="1"></audio>
+      <audio id="vo-b4" class="clip" src="assets/vo/blur/norm/b4.wav" data-start="12.067" data-duration="0.697" data-track-index="22" data-volume="1"></audio>
+<!-- audio:end -->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

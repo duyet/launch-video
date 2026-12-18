@@ -1,0 +1,64 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root .card.shot { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    #root .ground { position: absolute; inset: 0; background: #f3e9e4; }
+    #root .card { position: absolute; overflow: hidden; transform-origin: 0 0; }
+    #root .card img, #root .card .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .mask img { position: absolute; display: block; }
+    #root .hl { position: absolute; margin: 0; font-size: 96px; line-height: 1.04; letter-spacing: -0.02em; font-weight: 300; white-space: nowrap; opacity: 0; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(20, 20, 22, 0.85); opacity: 0; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.18); }
+    #root .ground { background: #141317; }
+    #root .hl { color: #f4f1ee; }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1920" data-height="1080">
+    <div class="ground" id="s2-ground"></div>
+    <div id="s2-stage" style="position:absolute;inset:0">
+      <div class="card shot" data-layout-allow-overflow id="s2-card">
+        <img id="s2-c01" src="assets/captures/s2-01.png" alt="" />
+        <div class="mask" data-layout-allow-overflow id="s2-m0"><div class="layer" style="background-image: url('assets/captures/s2-02.png'); background-size: 100% 100%"></div></div>
+        <div class="mask" data-layout-allow-overflow id="s2-m1"><div class="layer" style="background-image: url('assets/captures/s2-02.png'); background-size: 100% 100%"></div></div>
+        <div class="mask" data-layout-allow-overflow id="s2-m2"><div class="layer" style="background-image: url('assets/captures/s2-02.png'); background-size: 100% 100%"></div></div>
+        <div class="mask" data-layout-allow-overflow id="s2-m3"><div class="layer" style="background-image: url('assets/captures/s2-02.png'); background-size: 100% 100%"></div></div>
+      </div>
+      <div class="card toast" data-layout-allow-overflow id="s2-toast"><img src="assets/captures/s2-toast.png" alt="" /></div>
+    </div>
+    <h1 class="hl" id="s2-hl"><span class="w">Keys</span> <span class="w">and</span><br /> <b><span class="w">passwords</span></b> </h1>
+  </div>
+  <script>
+    (function () {
+      const S = SH.scene(144);
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const c1 = S.C("s2-01"), c2 = S.C("s2-02"), ct = S.C("s2-toast");
+      const box = S.card($("#s2-card"), "s2-01", 1004 + Math.round((796 - c1.w) / 2), 54 + Math.round((972 - c1.h) / 2));
+      const hero = $("#s2-card");
+      const hl = $("#s2-hl");
+      hl.style.left = "192px"; hl.style.top = "300px";
+      // 144-160: the card arrives in slot B (1.04 to 1, expo.out, 14 frames).
+      tl.fromTo(hero, { scale: 1.04, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: S.dur(14), ease: "expo.out" }, S.at(144));
+      S.headlineIn(tl, hl, 150);
+      // 164-176: on "key" the four values hide in reading order: the IP, the key, the password, the token.
+      const masks = c1.points.masks;
+      ["#s2-m0", "#s2-m1", "#s2-m2", "#s2-m3"].forEach((sel, i) => {
+        const el = $(sel), m = masks[i];
+        Object.assign(el.style, { left: m[0] + "px", top: m[1] + "px", width: m[2] + "px", height: m[3] + "px", clipPath: "inset(0% 100% 0% 0%)" });
+        Object.assign(el.querySelector(".layer").style, { left: -m[0] + "px", top: -m[1] + "px", width: c2.w + "px", height: c2.h + "px" });
+        S.reveal(tl, el, 164 + 4 * i);
+      });
+      // 180: the real toast lands over the card's top edge.
+      S.card($("#s2-toast"), "s2-toast", Math.round(box.x + (box.w - ct.w) / 2), Math.max(54, box.y - Math.round(ct.h / 2)));
+      gsap.set($("#s2-toast"), { opacity: 0 });
+      tl.fromTo($("#s2-toast"), { y: -24, scale: 0.92 }, { y: 0, scale: 1, duration: S.dur(10), ease: S.spring }, S.at(180));
+      tl.to($("#s2-toast"), { opacity: 1, duration: S.dur(4), ease: "none" }, S.at(180));
+      // 240-252: the page floods back to the warm ground; card and headline leave from 242.
+      tl.to($("#s2-ground"), { backgroundColor: "#f3e9e4", duration: S.dur(12), ease: "power2.inOut" }, S.at(240));
+      tl.to(["#s2-stage", "#s2-hl"], { opacity: 0, filter: "blur(8px)", duration: S.dur(6), ease: "power3.in" }, S.at(242));
+      window.__timelines["s2"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,227 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #070605;
+      font-family: var(--font-display);
+      color: var(--color-ink);
+    }
+    #limb {
+      position: absolute;
+      left: 50%;
+      top: 560px;
+      width: 1760px;
+      height: 1760px;
+      margin-left: -880px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #100e0c;
+      box-shadow:
+        0 -1px 0 rgba(255, 246, 236, 0.95),
+        0 -8px 18px rgba(255, 186, 150, 0.2);
+    }
+    .plate {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 86px;
+      background: #f3e9e4;
+      opacity: 0;
+    }
+    .plate img {
+      width: 1200px;
+      height: auto;
+    }
+    #p-edge {
+      opacity: 1;
+    }
+    #p-edge img {
+      width: 1040px;
+    }
+    #p-blur {
+      background: #f6f6f7;
+    }
+    #p-blur img {
+      width: 920px;
+      margin-top: 8px;
+    }
+    #p-wall {
+      background: #f7f7f8;
+    }
+    #p-wall img {
+      width: 1040px;
+      margin-top: 24px;
+    }
+    #p-copy {
+      background: #f1e8e3;
+    }
+    #p-copy img {
+      width: 760px;
+      margin-top: 12px;
+    }
+    .shade {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(60% 18% at 50% 0%, rgba(255, 248, 240, 0.16), transparent 72%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0) 46%, rgba(0, 0, 0, 0.72) 82%);
+      pointer-events: none;
+    }
+    .clip {
+      z-index: 2;
+    }
+    .stack {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 150px;
+      text-align: center;
+      opacity: 0;
+    }
+    .end-stack {
+      top: 250px;
+    }
+    .print-frame {
+      display: inline-block;
+      border: 3px solid #f4efea;
+      padding: 36px 72px 32px;
+    }
+    h1 {
+      font-weight: 700;
+      font-size: 72px;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+    }
+    .sub {
+      margin-top: 16px;
+      font-weight: 400;
+      font-size: 32px;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: rgba(244, 239, 234, 0.78);
+    }
+    .mark-wrap {
+      width: 168px;
+      height: 168px;
+      margin: 0 auto 28px;
+      opacity: 0;
+    }
+    #mark {
+      width: 168px;
+      height: 168px;
+      border-radius: 38px;
+      display: block;
+    }
+    .word {
+      font-weight: 700;
+      font-size: 92px;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      clip-path: inset(0 100% 0 0);
+    }
+    .cta {
+      margin-top: 16px;
+      font-weight: 400;
+      font-size: 32px;
+      color: rgba(244, 239, 234, 0.78);
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="world" data-width="1920" data-height="1080">
+    <div id="limb">
+      <div id="p-edge" class="plate"><img src="assets/cuts/edge.png" alt="" /></div>
+      <div id="p-blur" class="plate"><img src="assets/cuts/blur.png" alt="" /></div>
+      <div id="p-wall" class="plate"><img src="assets/cuts/wall.png" alt="" /></div>
+      <div id="p-copy" class="plate"><img src="assets/cuts/copy.png" alt="" /></div>
+      <div class="shade"></div>
+    </div>
+
+    <div id="beat-before" class="clip" data-hold="read" data-start="2.35" data-duration="3.7" data-track-index="2">
+      <div class="stack">
+        <h1 data-var-text="line-before">Before you share it.</h1>
+        <p class="sub" data-var-text="sub-before">Private details are still visible.</p>
+      </div>
+    </div>
+    <div id="beat-hide" class="clip" data-hold="read" data-start="8.15" data-duration="3.85" data-track-index="3">
+      <div class="stack">
+        <h1 data-var-text="line-hide">Hidden on open.</h1>
+        <p class="sub" data-var-text="sub-hide">Emails, phones and cards.</p>
+      </div>
+    </div>
+    <div id="beat-back" class="clip" data-hold="read" data-start="12.35" data-duration="3.85" data-track-index="4">
+      <div class="stack">
+        <h1 data-var-text="line-back">Put it on a backdrop.</h1>
+        <p class="sub" data-var-text="sub-back">Color, gradient or wallpaper.</p>
+      </div>
+    </div>
+    <div id="beat-copy" class="clip" data-hold="read" data-start="16.5" data-duration="3.7" data-track-index="5">
+      <div class="stack">
+        <h1 data-var-text="line-copy">Then one tap.</h1>
+        <p class="sub" data-var-text="sub-copy">Copy a full-resolution PNG.</p>
+      </div>
+    </div>
+    <div id="beat-end" class="clip" data-hold="end-card" data-start="20.55" data-duration="3.45" data-track-index="6">
+      <div class="stack end-stack">
+        <div class="print-frame">
+          <div class="mark-wrap">
+            <img id="mark" src="assets/app-icon.png" alt="" width="168" height="168" />
+          </div>
+          <div class="word" data-var-text="wordmark">Shott</div>
+          <p class="cta" data-var-text="cta">Free on the App Store</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#limb", { y: 30 }, { y: -50, duration: 24, ease: "none" }, 0);
+
+    function show(id, t) {
+      for (const other of ["#p-edge", "#p-blur", "#p-wall", "#p-copy"]) {
+        tl.to(other, { opacity: other === id ? 1 : 0, duration: 0.55, ease: "power2.inOut" }, t);
+      }
+    }
+    show("#p-blur", 6.05);
+    show("#p-wall", 11.05);
+    show("#p-copy", 15.55);
+    tl.to("#limb", { opacity: 0, duration: 0.35, ease: "power2.in" }, 20.25);
+
+    function beat(id, start, dur) {
+      const el = "#" + id + " .stack";
+      tl.fromTo(
+        el,
+        { opacity: 0, filter: "blur(10px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out" },
+        start,
+      );
+      tl.to(el, { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, start + dur - 0.32);
+    }
+    beat("beat-before", 2.35, 3.7);
+    beat("beat-hide", 8.15, 3.85);
+    beat("beat-back", 12.35, 3.85);
+    beat("beat-copy", 16.5, 3.7);
+
+    tl.fromTo("#beat-end .stack", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 20.55);
+    tl.fromTo("#beat-end .print-frame", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 20.6);
+    tl.fromTo(
+      "#beat-end .mark-wrap",
+      { opacity: 0, scale: 0.92 },
+      { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out" },
+      20.7,
+    );
+    tl.fromTo(
+      "#beat-end .word",
+      { clipPath: "inset(0 100% 0 0)" },
+      { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "power3.inOut" },
+      21.15,
+    );
+    tl.fromTo("#beat-end .cta", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 21.55);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["world"] = tl;
+  </script>
+</template>

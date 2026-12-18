@@ -1,0 +1,108 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    /* The plate is a window: a screen shows only inside it. stage-in keeps frame coordinates for everything in it. */
+    #root .stage { position: absolute; overflow: hidden; border-radius: 72px; }
+    #root .stage-in { position: absolute; }
+    #root .land .stage { left: 990px; top: 60px; width: 820px; height: 960px; }
+    #root .land .stage-in { left: -990px; top: -60px; width: 1920px; height: 1080px; }
+    #root .port .stage { left: 60px; top: 540px; width: 960px; height: 1320px; }
+    #root .port .stage-in { left: -60px; top: -540px; width: 1080px; height: 1920px; }
+    #root .cam { position: absolute; left: 0; top: 0; width: 600px; height: 1304.5px; transform-origin: 0 0; }
+    #root .phone { position: absolute; inset: 0; border-radius: 84px; overflow: hidden; background: #f3e9e4; opacity: 0; box-shadow: 0 30px 70px rgba(20, 20, 22, 0.18), 0 4px 14px rgba(20, 20, 22, 0.08); }
+    #root .phone img.s, #root .mask .layer { position: absolute; left: 0; top: 0; width: 600px; height: 1304.5px; max-width: none; display: block; background-size: 600px 1304.5px; }
+    #root .phone img.s + img.s { opacity: 0; }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .hlw { position: absolute; display: flex; }
+    #root .land .hlw { left: 140px; top: 0; width: 820px; height: 1080px; align-items: center; }
+    #root .port .hlw { left: 120px; top: 288px; width: 768px; height: 230px; align-items: flex-end; }
+    #root .hl { margin: 0; font-size: 112px; line-height: 1.02; letter-spacing: -0.03em; font-weight: 300; opacity: 0; }
+    #root .port .hl { font-size: 92px; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(20, 20, 22, 0.34); border: 1.5px solid rgba(255, 255, 255, 0.9); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s4">
+    <div id="s4-w" style="position:absolute;inset:0" data-layout-allow-overflow data-layout-allow-overlap>
+      <div class="stage" data-layout-allow-overflow data-layout-allow-overlap>
+        <div class="stage-in" data-layout-allow-overflow>
+          <div class="cam" id="s4-cam-a" data-layout-allow-overflow>
+            <div class="phone" id="s4-phone-a" data-layout-allow-overflow>
+              <img class="s" id="s4-bend-01" src="assets/v2/bend-01.jpg" alt="" />
+              <img class="s" id="s4-bend-02" src="assets/v2/bend-02.jpg" alt="" />
+              <img class="s" id="s4-bend-03" src="assets/v2/bend-03.jpg" alt="" />
+              <img class="s" id="s4-bend-04" src="assets/v2/bend-04.jpg" alt="" />
+              <img class="s" id="s4-bend-05" src="assets/v2/bend-05.jpg" alt="" />
+              <img class="s" id="s4-bend-06" src="assets/v2/bend-06.jpg" alt="" />
+              <img class="s" id="s4-bend-07" src="assets/v2/bend-07.jpg" alt="" />
+              <img class="s" id="s4-bend-08" src="assets/v2/bend-08.jpg" alt="" />
+              <img class="s" id="s4-bend-09" src="assets/v2/bend-09.jpg" alt="" />
+              <img class="s" id="s4-bend-10" src="assets/v2/bend-10.jpg" alt="" />
+              <img class="s" id="s4-bend-11" src="assets/v2/bend-11.jpg" alt="" />
+              <img class="s" id="s4-bend-12" src="assets/v2/bend-12.jpg" alt="" />
+            </div>
+          </div>
+          <div class="cam" id="s4-cam-b" data-layout-allow-overflow>
+            <div class="phone" id="s4-phone-b" data-layout-allow-overflow>
+              <img class="s" id="s4-note-01" src="assets/v2/note-01.jpg" alt="" />
+              <img class="s" id="s4-note-02" src="assets/v2/note-02.jpg" alt="" />
+            </div>
+          </div>
+          <div class="cam" id="s4-cam-c" data-layout-allow-overflow>
+            <div class="phone" id="s4-phone-c" data-layout-allow-overflow>
+              <img class="s" id="s4-draw-01" src="assets/v2/draw-01.jpg" alt="" />
+            </div>
+          </div>
+          <div class="cam" id="s4-cam-d" data-layout-allow-overflow>
+            <div class="phone" id="s4-phone-d" data-layout-allow-overflow>
+              <img class="s" id="s4-zoom-01" src="assets/v2/zoom-01.jpg" alt="" />
+            </div>
+          </div>
+          <div class="cam" id="s4-cam-e" data-layout-allow-overflow>
+            <div class="phone" id="s4-phone-e" data-layout-allow-overflow>
+              <img class="s" id="s4-crop-01" src="assets/v2/crop-01.jpg" alt="" />
+              <img class="s" id="s4-crop-02" src="assets/v2/crop-02.jpg" alt="" />
+              <img class="s" id="s4-crop-03" src="assets/v2/crop-03.jpg" alt="" />
+              <img class="s" id="s4-crop-04" src="assets/v2/crop-04.jpg" alt="" />
+              <img class="s" id="s4-crop-05" src="assets/v2/crop-05.jpg" alt="" />
+              <img class="s" id="s4-crop-06" src="assets/v2/crop-06.jpg" alt="" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hlw" data-layout-allow-overlap><h1 class="hl" id="s4-hl-a"><span class="w">Arrows</span><br /><b><span class="w">that</span> <span class="w">bend</span></b></h1></div>
+      <div class="hlw" data-layout-allow-overlap><h1 class="hl" id="s4-hl-b"><span class="w">Words</span><br /><b><span class="w">in</span> <span class="w">your</span> <span class="w">font</span></b></h1></div>
+      <div class="hlw" data-layout-allow-overlap><h1 class="hl" id="s4-hl-c"><span class="w">Pen,</span> <span class="w">marker,</span><br /><b><span class="w">eraser</span></b></h1></div>
+      <div class="hlw" data-layout-allow-overlap><h1 class="hl" id="s4-hl-d"><span class="w">Zoom</span><br /><b><span class="w">right</span> <span class="w">in</span></b></h1></div>
+      <div class="hlw" data-layout-allow-overlap><h1 class="hl" id="s4-hl-e"><span class="w">Keep</span><br /><b><span class="w">what</span> <span class="w">matters</span></b></h1></div>
+      <div class="dot" id="s4-dot"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = V2.scene("s4"), m = S.m, $ = S.el, BW = V2.BW, BH = V2.BH;
+      const tl = gsap.timeline({ paused: true });
+      $("#s4-w").classList.add(V2.PORT ? "port" : "land");
+      const dot = $("#s4-dot");
+      const cam = (k) => $("#s4-cam-" + k), phone = (k) => $("#s4-phone-" + k), im = (s) => $("#s4-" + s);
+      // Five short takes in one slot. Each lifts in, does its one thing in real frames, and folds away.
+      const take = (k, v) => { S.setView(cam(k), v); S.lift(tl, phone(k), m[k].in); S.hlIn(tl, $("#s4-hl-" + k), m[k].hl); S.fold(tl, phone(k), m[k].out); S.hlOut(tl, $("#s4-hl-" + k), m[k].out); };
+      take("a", m.a.view);
+      S.step(tl, ["bend-01","bend-02","bend-03","bend-04","bend-05","bend-06","bend-07","bend-08","bend-09","bend-10","bend-11","bend-12"].map(im), ["bend-01","bend-02","bend-03","bend-04","bend-05","bend-06","bend-07","bend-08","bend-09","bend-10","bend-11","bend-12"].map((_, i) => m.a.steps + (i - 1) * m.a.every));
+      take("b", m.b.view);
+      S.step(tl, [im("note-01"), im("note-02")], [0, m.b.cut]);
+      S.toView(tl, cam("b"), m.b.view2, m.b.punch, 18);
+      take("c", m.c.view);
+      const line = S.point("draw-01", "line");
+      S.dotIn(tl, dot, S.px(m.c.view, line[0]), m.c.trace[0] - 3);
+      S.dotTo(tl, dot, S.px(m.c.view, line[1]), m.c.trace[0], m.c.trace[1] - m.c.trace[0], "power1.inOut");
+      S.dotOut(tl, dot, m.c.trace[1]);
+      take("d", m.d.view);
+      S.toView(tl, cam("d"), m.d.view2, m.d.push[0], m.d.push[1] - m.d.push[0], "power2.out");
+      take("e", m.e.view);
+      S.step(tl, ["crop-01","crop-02","crop-03","crop-04","crop-05","crop-06"].map(im), [0, ...m.e.steps, m.e.done]);
+      window.__timelines["s4"] = tl;
+    })();
+  </script>
+</template>

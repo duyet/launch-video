@@ -1,0 +1,53 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    #root .line { position: absolute; left: 0; width: 1080px; text-align: center; margin: 0; line-height: 1; white-space: nowrap; opacity: 0; }
+    #root #end-name { font-size: 180px; font-weight: 800; letter-spacing: -0.03em; }
+    #root #end-tag { font-size: 68px; font-weight: 300; letter-spacing: -0.01em; }
+    #root #end-tag b { font-weight: 800; }
+    #root #end-store { font-size: 52px; font-weight: 500; }
+    #root #end-store .arrow { color: #ff6b4a; }
+    #root #end-icon { position: absolute; left: 330px; top: 500px; width: 420px; height: 420px; border-radius: 22.4%; overflow: hidden; opacity: 0; }
+    #root #end-icon svg { display: block; width: 100%; height: 100%; }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+    <div id="end-icon" data-layout-allow-overflow>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+        <defs>
+          <linearGradient id="end-bg" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#CFC4FF"/>
+            <stop offset="1" stop-color="#FFC9D6"/>
+          </linearGradient>
+        </defs>
+        <rect id="end-icon-ground" width="1024" height="1024" fill="url(#end-bg)"/>
+        <rect id="end-icon-card" x="-200" y="400" width="800" height="900" rx="200" fill="#FFFFFF"/>
+        <path id="end-icon-corner" d="M 300 270 H 400 A 330 330 0 0 1 730 600 V 700" fill="none" stroke="#FF6B4A" stroke-width="124" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1 class="line" id="end-name">Shott</h1>
+    <p class="line" id="end-tag" data-var-text="end-line">Post-ready in <b>one tap</b></p>
+    <p class="line" id="end-store" data-var-text="end-store"><span class="arrow">↗</span> On the App Store</p>
+  </div>
+  <script>
+    (function () {
+      // The launch film's end card (vertical v6, master s8): the icon lands on the bar 6 downbeat (frame 360), the name
+      // wipes in as the voice says it, then one line and where to get it. Still from 374 to the end (432).
+      const S = SH.scene(348);
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const place = (sel, baseline, size) => { $(sel).style.top = Math.round(baseline - size * 0.93) + "px"; };
+      place("#end-name", 1124, 180); place("#end-tag", 1236, 68); place("#end-store", 1336, 52);
+      tl.fromTo("#end-icon", { scale: 0.92, transformOrigin: "50% 50%" }, { scale: 1, duration: S.dur(10), ease: S.spring }, S.at(352));
+      tl.to("#end-icon", { opacity: 1, duration: S.dur(4), ease: "none" }, S.at(352));
+      tl.fromTo("#end-icon-card", { y: 640 }, { y: 0, duration: S.dur(8), ease: "expo.out" }, S.at(352));
+      tl.fromTo("#end-icon-corner", { strokeDasharray: 720, strokeDashoffset: 720, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: S.dur(8), ease: "power2.out" }, S.at(353));
+      tl.set("#end-icon-corner", { strokeDasharray: "none" }, S.at(362));
+      tl.set("#end-name", { opacity: 1 }, S.at(360));
+      tl.fromTo("#end-name", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: S.dur(10), ease: "power2.out", immediateRender: false }, S.at(360));
+      tl.fromTo("#end-tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: S.dur(6), ease: "expo.out", immediateRender: false }, S.at(366));
+      tl.fromTo("#end-store", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: S.dur(6), ease: "expo.out", immediateRender: false }, S.at(368));
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>

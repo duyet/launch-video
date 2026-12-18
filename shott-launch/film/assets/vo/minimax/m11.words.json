@@ -1,0 +1,78 @@
+[
+   {
+      "text": "Then",
+      "pronounce_text": "Then",
+      "time_begin": 0.0,
+      "time_end": 619.8185941043083,
+      "text_begin": 0,
+      "text_end": 4,
+      "pronounce_text_begin": 0,
+      "pronounce_text_end": 4,
+      "is_final_segment": true,
+      "timestamped_words": [
+         {
+            "word": "Then",
+            "word_begin": 0,
+            "word_end": 4,
+            "pronounce_word": "Then",
+            "pronounce_word_begin": 0,
+            "pronounce_word_end": 4,
+            "time_begin": 42.666666666666664,
+            "time_end": 341.3333333333333
+         }
+      ]
+   },
+   {
+      "text": "Copy.",
+      "pronounce_text": "Copy.",
+      "time_begin": 1069.8185941043084,
+      "time_end": 1817.3469387755104,
+      "text_begin": 12,
+      "text_end": 17,
+      "pronounce_text_begin": 4,
+      "pronounce_text_end": 9,
+      "is_final_segment": true,
+      "timestamped_words": [
+         {
+            "word": "C",
+            "word_begin": 14,
+            "word_end": 15,
+            "pronounce_word": "C",
+            "pronounce_word_begin": 4,
+            "pronounce_word_end": 5,
+            "time_begin": 1112.4852607709752,
+            "time_end": 1197.8185941043084
+         },
+         {
+            "word": "op",
+            "word_begin": 15,
+            "word_end": 17,
+            "pronounce_word": "op",
+            "pronounce_word_begin": 5,
+            "pronounce_word_end": 7,
+            "time_begin": 1197.8185941043084,
+            "time_end": 1240.4852607709752
+         },
+         {
+            "word": "y",
+            "word_begin": 17,
+            "word_end": 18,
+            "pronounce_word": "y",
+            "pronounce_word_begin": 7,
+            "pronounce_word_end": 8,
+            "time_begin": 1240.4852607709752,
+            "time_end": 1453.8185941043084
+         },
+         {
+            "word": ".",
+            "word_begin": 18,
+            "word_end": 19,
+            "pronounce_word": ".",
+            "pronounce_word_begin": 8,
+            "pronounce_word_end": 9,
+            "time_begin": 1453.8185941043084,
+            "time_end": 1667.1519274376417
+         }
+      ]
+   }
+]

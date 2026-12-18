@@ -1,0 +1,72 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    #root .ground { position: absolute; inset: 0; background: #f3e9e4; }
+    #root .card { position: absolute; overflow: hidden; transform-origin: 0 0; }
+    #root .card img, #root .card .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    #root .card img { opacity: 0; }
+    #root .card img.first { opacity: 1; }
+    #root .card.shot { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14); }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .hl { position: absolute; margin: 0; font-size: 96px; line-height: 1.04; letter-spacing: -0.02em; font-weight: 300; white-space: nowrap; opacity: 0; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(20, 20, 22, 0.85); opacity: 0; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.18); }
+  </style>
+  <div id="root" data-composition-id="crop" data-width="1080" data-height="1920">
+    <div class="ground"></div>
+    <div class="card shot" data-layout-allow-overflow id="cr-crop">
+      <img id="cr-c01" class="first" src="assets/captures/arrow-v-c01.png" alt="" />
+      <img id="cr-c02" src="assets/captures/arrow-v-c02.png" alt="" />
+      <img id="cr-c03" src="assets/captures/arrow-v-c03.png" alt="" />
+      <img id="cr-c04" src="assets/captures/arrow-v-c04.png" alt="" />
+      <img id="cr-c05" src="assets/captures/arrow-v-c05.png" alt="" />
+    </div>
+    <div class="card shot" data-layout-allow-overflow id="cr-done" style="border-radius: 48px"><img class="first" src="assets/captures/arrow-v-c06.png" alt="" /></div>
+    <h1 class="hl" id="cr-hl1"><span class="w">Trim</span> <span class="w">the</span><br /><b><span class="w">edges</span></b></h1>
+    <h1 class="hl" id="cr-hl2"><span class="w">Ready</span> <span class="w">to</span><br /><b><span class="w">send</span></b></h1>
+    <div class="dot" data-layout-allow-overflow id="cr-dot"></div>
+  </div>
+  <script>
+    (function () {
+      // Back on the bug (frames 216-354): on "crop" the Crop panel, the corner dragged up, Done on the bar 5 downbeat
+      // (288): the exported picture, the chart, the wrong total and one bent arrow.
+      const S = SH.scene(216);
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      // The hero box: x 40-940 (clear of the right-hand rail), y 450-1410 (between the headline and the captions).
+      const place = (c) => [40 + Math.round((900 - c.w) / 2), 450 + Math.round((960 - c.h) / 2)];
+      const cbox = S.card($("#cr-crop"), "arrow-v-c01", ...place(S.C("arrow-v-c01")));
+      S.card($("#cr-done"), "arrow-v-c06", ...place(S.C("arrow-v-c06")));
+      const hl1 = $("#cr-hl1"), hl2 = $("#cr-hl2");
+      [hl1, hl2].forEach((el) => { el.style.left = "90px"; el.style.top = "196px"; });
+      gsap.set("#cr-done", { opacity: 0 });
+      // 216-220: out of the blur swap, settling from 1.03.
+      tl.fromTo("#cr-crop", { opacity: 0, filter: "blur(8px)", scale: 1.03, transformOrigin: "50% 50%" }, { opacity: 1, filter: "blur(0px)", duration: S.dur(4), ease: "none" }, S.at(216));
+      tl.to("#cr-crop", { scale: 1, duration: S.dur(12), ease: "expo.out" }, S.at(216));
+      S.headlineIn(tl, hl1, 216);
+      // 226-252: the finger rides the bottom-right corner up; each real frame cuts in 2 frames after the finger.
+      const dot = $("#cr-dot");
+      const corner = (n) => S.pt(cbox, "arrow-v-c0" + n, "corner");
+      S.dotEnter(tl, dot, corner(1), 218, 6, [1140, corner(1)[1]]);
+      tl.to(dot, { scale: 0.82, duration: S.dur(3), ease: "power2.out" }, S.at(224));
+      [2, 3, 4, 5].forEach((n, i) => S.dotMove(tl, dot, corner(n), 228 + 6 * i, 4));
+      S.step(tl, [1, 2, 3, 4, 5].map((n) => $("#cr-c0" + n)), [216, 234, 240, 246, 252]);
+      tl.to(dot, { scale: 1, duration: S.dur(3) }, S.at(254));
+      // 262-288: to Done, pressed on the downbeat; the music held back for these two beats.
+      S.dotMove(tl, dot, S.pt(cbox, "arrow-v-c05", "done"), 262, 12);
+      S.dotPress(tl, dot, 285);
+      S.dotExit(tl, dot, 285, 3);
+      tl.set(dot, { opacity: 0 }, S.at(288));
+      tl.set("#cr-crop", { opacity: 0 }, S.at(288));
+      tl.set("#cr-done", { opacity: 1 }, S.at(288));
+      tl.fromTo("#cr-done", { scale: 1.04, transformOrigin: "50% 50%" }, { scale: 1, duration: S.dur(12), ease: "expo.out", immediateRender: false }, S.at(288));
+      S.headlineOut(tl, hl1, 283);
+      S.headlineIn(tl, hl2, 290);
+      // 348-354: whip up, as if sent.
+      tl.to(["#cr-done", "#cr-hl2"], { y: -1500, filter: "blur(18px)", duration: S.dur(6), ease: "power3.in" }, S.at(348));
+      window.__timelines["crop"] = tl;
+    })();
+  </script>
+</template>

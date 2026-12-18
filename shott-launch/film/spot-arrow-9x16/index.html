@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"color-ground","type":"color","label":"Page","default":"#F3E9E4"},{"id":"color-ink","type":"color","label":"Ink","default":"#141416"},{"id":"color-accent","type":"color","label":"Coral","default":"#FF6B4A"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/captures/arrow-captures.js"></script>
+    <script src="assets/lib/shott.js"></script>
+    <style>
+      @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #f3e9e4; }
+      #root { position: relative; width: 100%; height: 100%; font-family: "Geist", sans-serif; }
+      #page { position: absolute; inset: 0; background: var(--color-ground, #f3e9e4); }
+    </style>
+  </head>
+  <body>
+    <!-- Shott arrow spot, 9:16: "Point at what matters". 14.4 s = 6 bars at 100 BPM (18 frames a beat). -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="14.4" data-width="1080" data-height="1920" data-fps="30">
+      <div id="page"></div>
+      <div id="draw" data-composition-id="draw" data-composition-src="compositions/draw.html" data-start="0" data-duration="4.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="styles" data-composition-id="styles" data-composition-src="compositions/styles.html" data-start="4.2" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="crop" data-composition-id="crop" data-composition-src="compositions/crop.html" data-start="7.2" data-duration="4.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="end" data-composition-id="end" data-composition-src="compositions/end.html" data-start="11.8" data-duration="2.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="14.4" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:50"></div>
+<!-- audio:begin (written by scripts/spot-arrow-audio.mjs) -->
+      <audio id="bed" class="clip" src="assets/audio/arrow-bed.wav" data-start="0" data-duration="14.4" data-track-index="20" data-volume="1"></audio>
+      <audio id="vo-a1" class="clip" src="assets/vo/arrow/norm/a1.wav" data-start="0.208" data-duration="1.718" data-track-index="21" data-volume="1"></audio>
+      <audio id="vo-a2" class="clip" src="assets/vo/arrow/norm/a2.wav" data-start="2.352" data-duration="1.44" data-track-index="22" data-volume="1"></audio>
+      <audio id="vo-a3" class="clip" src="assets/vo/arrow/norm/a3.wav" data-start="4.652" data-duration="1.95" data-track-index="21" data-volume="1"></audio>
+      <audio id="vo-a4" class="clip" src="assets/vo/arrow/norm/a4.wav" data-start="6.945" data-duration="1.95" data-track-index="22" data-volume="1"></audio>
+      <audio id="vo-a5" class="clip" src="assets/vo/arrow/norm/a5.wav" data-start="9.939" data-duration="1.254" data-track-index="21" data-volume="1"></audio>
+      <audio id="vo-a6" class="clip" src="assets/vo/arrow/norm/a6.wav" data-start="12.2" data-duration="0.743" data-track-index="22" data-volume="1"></audio>
+<!-- audio:end -->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

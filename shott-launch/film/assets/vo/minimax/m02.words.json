@@ -1,0 +1,175 @@
+[
+   {
+      "text": "Shot has already hidden the card number.",
+      "pronounce_text": "Shot has already hidden the card number.",
+      "time_begin": 0.0,
+      "time_end": 2198.7755102040815,
+      "text_begin": 0,
+      "text_end": 40,
+      "pronounce_text_begin": 0,
+      "pronounce_text_end": 40,
+      "is_final_segment": true,
+      "timestamped_words": [
+         {
+            "word": "S",
+            "word_begin": 0,
+            "word_end": 1,
+            "pronounce_word": "S",
+            "pronounce_word_begin": 0,
+            "pronounce_word_end": 1,
+            "time_begin": 42.666666666666664,
+            "time_end": 170.66666666666666
+         },
+         {
+            "word": "hot",
+            "word_begin": 1,
+            "word_end": 4,
+            "pronounce_word": "hot",
+            "pronounce_word_begin": 1,
+            "pronounce_word_end": 4,
+            "time_begin": 170.66666666666666,
+            "time_end": 256.0
+         },
+         {
+            "word": " ",
+            "word_begin": 4,
+            "word_end": 5,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 4,
+            "pronounce_word_end": 5,
+            "time_begin": 256.0,
+            "time_end": 298.66666666666663
+         },
+         {
+            "word": "has",
+            "word_begin": 5,
+            "word_end": 8,
+            "pronounce_word": "has",
+            "pronounce_word_begin": 5,
+            "pronounce_word_end": 8,
+            "time_begin": 298.66666666666663,
+            "time_end": 426.66666666666663
+         },
+         {
+            "word": " ",
+            "word_begin": 8,
+            "word_end": 9,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 8,
+            "pronounce_word_end": 9,
+            "time_begin": 426.66666666666663,
+            "time_end": 469.3333333333333
+         },
+         {
+            "word": "already",
+            "word_begin": 9,
+            "word_end": 16,
+            "pronounce_word": "already",
+            "pronounce_word_begin": 9,
+            "pronounce_word_end": 16,
+            "time_begin": 469.3333333333333,
+            "time_end": 682.6666666666666
+         },
+         {
+            "word": " ",
+            "word_begin": 16,
+            "word_end": 17,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 16,
+            "pronounce_word_end": 17,
+            "time_begin": 682.6666666666666,
+            "time_end": 725.3333333333333
+         },
+         {
+            "word": "hid",
+            "word_begin": 17,
+            "word_end": 20,
+            "pronounce_word": "hid",
+            "pronounce_word_begin": 17,
+            "pronounce_word_end": 20,
+            "time_begin": 725.3333333333333,
+            "time_end": 1024.0
+         },
+         {
+            "word": "den",
+            "word_begin": 20,
+            "word_end": 23,
+            "pronounce_word": "den",
+            "pronounce_word_begin": 20,
+            "pronounce_word_end": 23,
+            "time_begin": 1024.0,
+            "time_end": 1152.0
+         },
+         {
+            "word": " ",
+            "word_begin": 23,
+            "word_end": 24,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 23,
+            "pronounce_word_end": 24,
+            "time_begin": 1152.0,
+            "time_end": 1194.6666666666665
+         },
+         {
+            "word": "the",
+            "word_begin": 24,
+            "word_end": 27,
+            "pronounce_word": "the",
+            "pronounce_word_begin": 24,
+            "pronounce_word_end": 27,
+            "time_begin": 1194.6666666666665,
+            "time_end": 1280.0
+         },
+         {
+            "word": " ",
+            "word_begin": 27,
+            "word_end": 28,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 27,
+            "pronounce_word_end": 28,
+            "time_begin": 1280.0,
+            "time_end": 1322.6666666666667
+         },
+         {
+            "word": "card",
+            "word_begin": 28,
+            "word_end": 32,
+            "pronounce_word": "card",
+            "pronounce_word_begin": 28,
+            "pronounce_word_end": 32,
+            "time_begin": 1322.6666666666667,
+            "time_end": 1450.6666666666665
+         },
+         {
+            "word": " ",
+            "word_begin": 32,
+            "word_end": 33,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 32,
+            "pronounce_word_end": 33,
+            "time_begin": 1450.6666666666665,
+            "time_end": 1493.3333333333333
+         },
+         {
+            "word": "number",
+            "word_begin": 33,
+            "word_end": 39,
+            "pronounce_word": "number",
+            "pronounce_word_begin": 33,
+            "pronounce_word_end": 39,
+            "time_begin": 1493.3333333333333,
+            "time_end": 1749.3333333333333
+         },
+         {
+            "word": ".",
+            "word_begin": 39,
+            "word_end": 40,
+            "pronounce_word": ".",
+            "pronounce_word_begin": 39,
+            "pronounce_word_end": 40,
+            "time_begin": 1749.3333333333333,
+            "time_end": 2090.6666666666665
+         }
+      ]
+   }
+]

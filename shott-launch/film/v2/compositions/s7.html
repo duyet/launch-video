@@ -1,0 +1,56 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    /* The plate is a window: a screen shows only inside it. stage-in keeps frame coordinates for everything in it. */
+    #root .stage { position: absolute; overflow: hidden; border-radius: 72px; }
+    #root .stage-in { position: absolute; }
+    #root .land .stage { left: 990px; top: 60px; width: 820px; height: 960px; }
+    #root .land .stage-in { left: -990px; top: -60px; width: 1920px; height: 1080px; }
+    #root .port .stage { left: 60px; top: 540px; width: 960px; height: 1320px; }
+    #root .port .stage-in { left: -60px; top: -540px; width: 1080px; height: 1920px; }
+    #root .cam { position: absolute; left: 0; top: 0; width: 600px; height: 1304.5px; transform-origin: 0 0; }
+    #root .phone { position: absolute; inset: 0; border-radius: 84px; overflow: hidden; background: #f3e9e4; opacity: 0; box-shadow: 0 30px 70px rgba(20, 20, 22, 0.18), 0 4px 14px rgba(20, 20, 22, 0.08); }
+    #root .phone img.s, #root .mask .layer { position: absolute; left: 0; top: 0; width: 600px; height: 1304.5px; max-width: none; display: block; background-size: 600px 1304.5px; }
+    #root .phone img.s + img.s { opacity: 0; }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .hlw { position: absolute; display: flex; }
+    #root .land .hlw { left: 140px; top: 0; width: 820px; height: 1080px; align-items: center; }
+    #root .port .hlw { left: 120px; top: 288px; width: 768px; height: 230px; align-items: flex-end; }
+    #root .hl { margin: 0; font-size: 112px; line-height: 1.02; letter-spacing: -0.03em; font-weight: 300; opacity: 0; }
+    #root .port .hl { font-size: 92px; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(20, 20, 22, 0.34); border: 1.5px solid rgba(255, 255, 255, 0.9); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); opacity: 0; }
+    #root .hl { color: #f6efea; }
+  </style>
+  <div id="root" data-composition-id="s7">
+    <div id="s7-w" style="position:absolute;inset:0" data-layout-allow-overflow data-layout-allow-overlap>
+      <div class="stage" data-layout-allow-overflow data-layout-allow-overlap>
+        <div class="stage-in" data-layout-allow-overflow>
+          <div class="cam" id="s7-cam" data-layout-allow-overflow>
+            <div class="phone" id="s7-phone" data-layout-allow-overflow>
+              <img class="s" src="assets/v2/dark-01.jpg" alt="" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hlw" data-layout-allow-overlap><h1 class="hl" id="s7-hl"><span class="w">Never</span> <span class="w">asks</span> <span class="w">to</span><br /><b><span class="w">read</span> <span class="w">your</span> <span class="w">photos</span></b></h1></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = V2.scene("s7"), m = S.m, $ = S.el, BW = V2.BW, BH = V2.BH;
+      const tl = gsap.timeline({ paused: true });
+      $("#s7-w").classList.add(V2.PORT ? "port" : "land");
+      const cam = $("#s7-cam"), phone = $("#s7-phone");
+      S.setView(cam, m.view);
+      S.lift(tl, phone, 0);
+      S.hlIn(tl, $("#s7-hl"), m.hl);
+      S.toView(tl, cam, m.view2, 0, m.out, "none");
+      S.fold(tl, phone, m.out);
+      S.hlOut(tl, $("#s7-hl"), m.out);
+      window.__timelines["s7"] = tl;
+    })();
+  </script>
+</template>

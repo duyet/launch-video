@@ -1,0 +1,205 @@
+[
+   {
+      "text": "The API key in your terminal, too.",
+      "pronounce_text": "The API key in your terminal, too.",
+      "time_begin": 0.0,
+      "time_end": 2500.6349206349205,
+      "text_begin": 0,
+      "text_end": 34,
+      "pronounce_text_begin": 0,
+      "pronounce_text_end": 34,
+      "is_final_segment": true,
+      "timestamped_words": [
+         {
+            "word": "The",
+            "word_begin": 0,
+            "word_end": 3,
+            "pronounce_word": "The",
+            "pronounce_word_begin": 0,
+            "pronounce_word_end": 3,
+            "time_begin": 42.666666666666664,
+            "time_end": 170.66666666666666
+         },
+         {
+            "word": " ",
+            "word_begin": 3,
+            "word_end": 4,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 3,
+            "pronounce_word_end": 4,
+            "time_begin": 170.66666666666666,
+            "time_end": 213.33333333333331
+         },
+         {
+            "word": "A",
+            "word_begin": 4,
+            "word_end": 5,
+            "pronounce_word": "A",
+            "pronounce_word_begin": 4,
+            "pronounce_word_end": 5,
+            "time_begin": 213.33333333333331,
+            "time_end": 341.3333333333333
+         },
+         {
+            "word": "P",
+            "word_begin": 5,
+            "word_end": 6,
+            "pronounce_word": "P",
+            "pronounce_word_begin": 5,
+            "pronounce_word_end": 6,
+            "time_begin": 341.3333333333333,
+            "time_end": 469.3333333333333
+         },
+         {
+            "word": "I",
+            "word_begin": 6,
+            "word_end": 7,
+            "pronounce_word": "I",
+            "pronounce_word_begin": 6,
+            "pronounce_word_end": 7,
+            "time_begin": 469.3333333333333,
+            "time_end": 597.3333333333333
+         },
+         {
+            "word": " ",
+            "word_begin": 7,
+            "word_end": 8,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 7,
+            "pronounce_word_end": 8,
+            "time_begin": 597.3333333333333,
+            "time_end": 640.0
+         },
+         {
+            "word": "key",
+            "word_begin": 8,
+            "word_end": 11,
+            "pronounce_word": "key",
+            "pronounce_word_begin": 8,
+            "pronounce_word_end": 11,
+            "time_begin": 640.0,
+            "time_end": 896.0
+         },
+         {
+            "word": " ",
+            "word_begin": 11,
+            "word_end": 12,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 11,
+            "pronounce_word_end": 12,
+            "time_begin": 896.0,
+            "time_end": 938.6666666666666
+         },
+         {
+            "word": "in",
+            "word_begin": 12,
+            "word_end": 14,
+            "pronounce_word": "in",
+            "pronounce_word_begin": 12,
+            "pronounce_word_end": 14,
+            "time_begin": 938.6666666666666,
+            "time_end": 1194.6666666666665
+         },
+         {
+            "word": " ",
+            "word_begin": 14,
+            "word_end": 15,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 14,
+            "pronounce_word_end": 15,
+            "time_begin": 1194.6666666666665,
+            "time_end": 1237.3333333333335
+         },
+         {
+            "word": "your",
+            "word_begin": 15,
+            "word_end": 19,
+            "pronounce_word": "your",
+            "pronounce_word_begin": 15,
+            "pronounce_word_end": 19,
+            "time_begin": 1237.3333333333335,
+            "time_end": 1322.6666666666667
+         },
+         {
+            "word": " ",
+            "word_begin": 19,
+            "word_end": 20,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 19,
+            "pronounce_word_end": 20,
+            "time_begin": 1322.6666666666667,
+            "time_end": 1365.3333333333333
+         },
+         {
+            "word": "ter",
+            "word_begin": 20,
+            "word_end": 23,
+            "pronounce_word": "ter",
+            "pronounce_word_begin": 20,
+            "pronounce_word_end": 23,
+            "time_begin": 1365.3333333333333,
+            "time_end": 1536.0
+         },
+         {
+            "word": "min",
+            "word_begin": 23,
+            "word_end": 26,
+            "pronounce_word": "min",
+            "pronounce_word_begin": 23,
+            "pronounce_word_end": 26,
+            "time_begin": 1536.0,
+            "time_end": 1749.3333333333333
+         },
+         {
+            "word": "al",
+            "word_begin": 26,
+            "word_end": 28,
+            "pronounce_word": "al",
+            "pronounce_word_begin": 26,
+            "pronounce_word_end": 28,
+            "time_begin": 1749.3333333333333,
+            "time_end": 1834.6666666666667
+         },
+         {
+            "word": ",",
+            "word_begin": 28,
+            "word_end": 29,
+            "pronounce_word": ",",
+            "pronounce_word_begin": 28,
+            "pronounce_word_end": 29,
+            "time_begin": 1834.6666666666667,
+            "time_end": 1920.0
+         },
+         {
+            "word": " ",
+            "word_begin": 29,
+            "word_end": 30,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 29,
+            "pronounce_word_end": 30,
+            "time_begin": 1920.0,
+            "time_end": 1962.6666666666665
+         },
+         {
+            "word": "too",
+            "word_begin": 30,
+            "word_end": 33,
+            "pronounce_word": "too",
+            "pronounce_word_begin": 30,
+            "pronounce_word_end": 33,
+            "time_begin": 1962.6666666666665,
+            "time_end": 2005.3333333333333
+         },
+         {
+            "word": ".",
+            "word_begin": 33,
+            "word_end": 34,
+            "pronounce_word": ".",
+            "pronounce_word_begin": 33,
+            "pronounce_word_end": 34,
+            "time_begin": 2005.3333333333333,
+            "time_end": 2304.0
+         }
+      ]
+   }
+]

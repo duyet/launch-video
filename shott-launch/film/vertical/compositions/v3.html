@@ -1,0 +1,123 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    #root .ground { position: absolute; inset: 0; background: #f3e9e4; }
+    #root .card { position: absolute; overflow: hidden; transform-origin: 0 0; }
+    #root .card img, #root .card .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .mask img { position: absolute; display: block; }
+    #root .hl { position: absolute; margin: 0; font-size: 96px; line-height: 1.04; letter-spacing: -0.02em; font-weight: 300; white-space: nowrap; opacity: 0; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(20, 20, 22, 0.85); opacity: 0; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.18); }
+    #root .win { position: absolute; overflow: hidden; }
+    #root .win img { position: absolute; left: 0; display: block; }
+    #root .card.shot { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14); }
+    #root .card img { opacity: 0; }
+    #root .card img.first { opacity: 1; }
+  </style>
+  <div id="root" data-composition-id="v3" data-width="1080" data-height="1920">
+    <div class="ground"></div>
+    <div id="v3-stage" style="position:absolute;inset:0">
+      <div class="card shot" data-layout-allow-overflow id="v3-arrow">
+        <img id="v3-ia01" class="first" src="assets/captures/v3-a01.png" alt="" />
+        <img id="v3-ia03" src="assets/captures/v3-a03.png" alt="" />
+        <img id="v3-ib02" src="assets/captures/v3-b02.png" alt="" />
+        <img id="v3-ib03" src="assets/captures/v3-b03.png" alt="" />
+        <img id="v3-ib04" src="assets/captures/v3-b04.png" alt="" />
+        <img id="v3-ib05" src="assets/captures/v3-b05.png" alt="" />
+        <img id="v3-ib06" src="assets/captures/v3-b06.png" alt="" />
+        <img id="v3-ib07" src="assets/captures/v3-b07.png" alt="" />
+        <img id="v3-ib08" src="assets/captures/v3-b08.png" alt="" />
+        <img id="v3-ib09" src="assets/captures/v3-b09.png" alt="" />
+        <img id="v3-ib10" src="assets/captures/v3-b10.png" alt="" />
+        <img id="v3-ib11" src="assets/captures/v3-b11.png" alt="" />
+        <img id="v3-ib12" src="assets/captures/v3-b12.png" alt="" />
+        <img id="v3-ib13" src="assets/captures/v3-b13.png" alt="" />
+        <img id="v3-ib14" src="assets/captures/v3-b14.png" alt="" />
+        <img id="v3-ia07" src="assets/captures/v3-a07.png" alt="" />
+        <div class="mask" data-layout-allow-overflow id="v3-draw"><div class="layer" style="background-image: url('assets/captures/v3-a03.png'); background-size: 100% 100%"></div></div>
+      </div>
+      <div class="card shot" data-layout-allow-overflow id="v3-crop">
+        <img id="v3-ic01" class="first" src="assets/captures/v3-c01.png" alt="" />
+        <img id="v3-ic02" src="assets/captures/v3-c02.png" alt="" />
+        <img id="v3-ic03" src="assets/captures/v3-c03.png" alt="" />
+        <img id="v3-ic04" src="assets/captures/v3-c04.png" alt="" />
+        <img id="v3-ic05" src="assets/captures/v3-c05.png" alt="" />
+      </div>
+      <div class="card shot" data-layout-allow-overflow id="v3-done" style="border-radius: 48px"><img class="first" src="assets/captures/v3-c06.png" alt="" /></div>
+      <h1 class="hl" id="v3-hl1"><span class="w">Point</span> <span class="w">with</span><br /><span class="w">an</span> <b><span class="w">arrow</span></b> </h1>
+      <h1 class="hl" id="v3-hl2"><span class="w">Trim</span> <span class="w">the</span><br /> <b><span class="w">edges</span></b> </h1>
+      <div class="dot" data-layout-allow-overflow id="v3-dot"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = SH.scene(252);
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const hero = (state) => { const c = S.C(state); return [Math.round((1080 - c.w) / 2), 430 + Math.round((710 - c.h) / 2)]; };
+      const box = S.card($("#v3-arrow"), "v3-a01", ...hero("v3-a01"));
+      const cbox = S.card($("#v3-crop"), "v3-c01", ...hero("v3-c01"));
+      S.card($("#v3-done"), "v3-c06", ...hero("v3-c06"));
+      const hl1 = $("#v3-hl1"), hl2 = $("#v3-hl2");
+      [hl1, hl2].forEach((el) => { el.style.left = "90px"; el.style.top = "196px"; });
+      gsap.set(["#v3-crop", "#v3-done"], { opacity: 0 });
+      const img = (k) => $("#v3-i" + k);
+      // 252-262: out of the blur swap.
+      tl.fromTo("#v3-arrow", { opacity: 0, filter: "blur(8px)", scale: 1.04, transformOrigin: "50% 50%" }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: S.dur(10), ease: "expo.out" }, S.at(252));
+      S.headlineIn(tl, hl1, 254);
+      // 258-276: on "Point" the arrow draws tail to head under the finger (the capture with the arrow, through a mask).
+      const a1 = S.C("v3-a01"), tail = a1.points.tail, head = a1.points.head;
+      const pad = 60, mx = Math.min(tail[0], head[0]) - pad, my = Math.min(tail[1], head[1]) - pad;
+      const draw = $("#v3-draw");
+      Object.assign(draw.style, { left: mx + "px", top: my + "px", width: Math.abs(head[0] - tail[0]) + 2 * pad + "px", height: Math.abs(head[1] - tail[1]) + 2 * pad + "px" });
+      Object.assign(draw.querySelector(".layer").style, { left: -mx + "px", top: -my + "px", width: a1.w + "px", height: a1.h + "px" });
+      tl.fromTo(draw, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: S.dur(18), ease: "power2.out" }, S.at(258));
+      const dot = $("#v3-dot");
+      const P = (name, i) => S.pt(box, "v3-a01", name, i);
+      S.dotEnter(tl, dot, P("tail"), 253, 4, [P("tail")[0], 1200]);
+      tl.to(dot, { scale: 0.82, duration: S.dur(1) }, S.at(257));
+      S.dotMove(tl, dot, P("head"), 258, 18, "power2.out");
+      tl.to(dot, { scale: 1, duration: S.dur(2) }, S.at(276));
+      S.cut(tl, img("a03"), img("a01"), 276);
+      tl.set(draw, { opacity: 0 }, S.at(276));
+      // 281-293: the real bend burst, one frame a frame, the finger on the middle handle 2 frames ahead.
+      S.dotMove(tl, dot, P("mids", 0), 276, 2);
+      tl.to(dot, { scale: 0.82, duration: S.dur(3) }, S.at(278));
+      const bend = ["b02", "b03", "b04", "b05", "b06", "b07", "b08", "b09", "b10", "b11", "b12", "b13", "b14"];
+      const bendAt = bend.map((_, i) => 281 + i);
+      S.step(tl, [img("a03"), ...bend.map(img)], [276, ...bendAt]);
+      bendAt.forEach((f, i) => S.dotMove(tl, dot, P("mids", i + 1), f - 3, 1, "none"));
+      tl.to(dot, { scale: 1, duration: S.dur(3) }, S.at(294));
+      // 300: a tap on empty image unpicks it: the bent arrow alone.
+      S.dotMove(tl, dot, [box.x + box.w * 0.82, box.y + box.h * 0.12], 294, 5);
+      S.dotPress(tl, dot, 300);
+      S.cut(tl, img("a07"), img("b14"), 300);
+      // 306: on "Crop" the whole Crop panel cuts in; the headline changes with it.
+      S.headlineOut(tl, hl1, 301);
+      S.headlineIn(tl, hl2, 306);
+      tl.set("#v3-arrow", { opacity: 0 }, S.at(306));
+      tl.set("#v3-crop", { opacity: 1 }, S.at(306));
+      tl.fromTo("#v3-crop", { scale: 1.03, transformOrigin: "50% 50%" }, { scale: 1, duration: S.dur(12), ease: "expo.out", immediateRender: false }, S.at(306));
+      // 310-330: the finger rides the bottom-right corner up; each real frame 2 frames after the finger. 342 Done.
+      const corner = (k) => S.pt(cbox, "v3-c" + k, "corner");
+      S.dotMove(tl, dot, corner("01"), 302, 8);
+      tl.to(dot, { scale: 0.82, duration: S.dur(3) }, S.at(310));
+      ["02", "03", "04", "05"].forEach((k, i) => S.dotMove(tl, dot, corner(k), 310 + 6 * i, 4));
+      S.step(tl, ["c01", "c02", "c03", "c04", "c05"].map(img), [306, 316, 322, 328, 334]);
+      tl.to(dot, { scale: 1, duration: S.dur(3) }, S.at(334));
+      S.dotMove(tl, dot, S.pt(cbox, "v3-c05", "done"), 334, 7);
+      S.dotPress(tl, dot, 342);
+      S.dotExit(tl, dot, 346, 6);
+      // 342: Done, on beat 19: the exported picture.
+      tl.set("#v3-crop", { opacity: 0 }, S.at(342));
+      tl.set("#v3-done", { opacity: 1 }, S.at(342));
+      tl.fromTo("#v3-done", { scale: 1.04, transformOrigin: "50% 50%" }, { scale: 1, duration: S.dur(10), ease: "expo.out", immediateRender: false }, S.at(342));
+      // 354-360: whip up.
+      tl.to(["#v3-done", "#v3-hl2"], { y: -1500, filter: "blur(18px)", duration: S.dur(6), ease: "power3.in" }, S.at(354));
+      window.__timelines["v3"] = tl;
+    })();
+  </script>
+</template>

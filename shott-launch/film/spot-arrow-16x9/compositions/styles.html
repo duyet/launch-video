@@ -1,0 +1,69 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    #root .ground { position: absolute; inset: 0; background: #f3e9e4; }
+    #root .card { position: absolute; overflow: hidden; transform-origin: 0 0; }
+    #root .card img, #root .card .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    #root .card img { opacity: 0; }
+    #root .card img.first { opacity: 1; }
+    #root .card.shot { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14); }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .hl { position: absolute; margin: 0; font-size: 96px; line-height: 1.04; letter-spacing: -0.02em; font-weight: 300; white-space: nowrap; opacity: 0; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(20, 20, 22, 0.85); opacity: 0; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.18); }
+    #root #st-panel { border-radius: 24px; }
+  </style>
+  <div id="root" data-composition-id="styles" data-width="1920" data-height="1080">
+    <div class="ground"></div>
+    <div id="st-stage" style="position:absolute;inset:0" data-layout-allow-overlap>
+      <div class="card shot" data-layout-allow-overflow id="st-canvas">
+        <img id="st-c1" class="first" src="assets/captures/arrow-h-sc1.png" alt="" />
+        <img id="st-c2" src="assets/captures/arrow-h-sc2.png" alt="" />
+        <img id="st-c3" src="assets/captures/arrow-h-sc3.png" alt="" />
+      </div>
+      <div class="card" data-layout-allow-overflow id="st-panel">
+        <img id="st-p1" class="first" src="assets/captures/arrow-h-sp1.png" alt="" />
+        <img id="st-p2" src="assets/captures/arrow-h-sp2.png" alt="" />
+        <img id="st-p3" src="assets/captures/arrow-h-sp3.png" alt="" />
+      </div>
+    </div>
+    <h1 class="hl" id="st-hl"><span class="w">Any</span> <span class="w">style,</span><br /><span class="w">any</span> <b><span class="w">color</span></b></h1>
+    <div class="dot" data-layout-allow-overflow id="st-dot"></div>
+  </div>
+  <script>
+    (function () {
+      // The same tool on another screenshot (frames 126-216): the Arrow panel's styles and colours, from the real
+      // gif-arrow captures. The arrow region of the small canvas and the panel's style and colour rows, cut together.
+      const S = SH.scene(126);
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const cv = S.C("arrow-h-sc1"), pn = S.C("arrow-h-sp1"), gap = 20, top = 54 + Math.round((972 - (cv.h + gap + pn.h)) / 2);
+      const cbox = S.card($("#st-canvas"), "arrow-h-sc1", 1004 + Math.round((796 - cv.w) / 2), top);
+      const pbox = S.card($("#st-panel"), "arrow-h-sp1", 1004 + Math.round((796 - pn.w) / 2), top + cv.h + gap);
+      const hl = $("#st-hl");
+      hl.style.left = "192px"; hl.style.top = "300px";
+      // 126-134: whips in from the right, sharp in 8 frames.
+      tl.fromTo(["#st-canvas", "#st-panel"], { x: 1000, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: S.dur(8), ease: "expo.out" }, S.at(126));
+      S.headlineIn(tl, hl, 132);
+      // 150: on "style", Outline pressed: the arrow turns outlined and blue (the next real capture changes both).
+      // 180: Double pressed. One press, one cut.
+      const dot = $("#st-dot");
+      const B = (name) => S.pt(pbox, "arrow-h-sp1", name);
+      S.dotEnter(tl, dot, B("outline"), 136, 10, [1980, B("outline")[1]]);
+      S.dotPress(tl, dot, 147);
+      S.cut(tl, $("#st-c2"), $("#st-c1"), 150);
+      S.cut(tl, $("#st-p2"), $("#st-p1"), 150);
+      S.dotMove(tl, dot, B("double"), 153, 10);
+      S.dotPress(tl, dot, 177);
+      S.cut(tl, $("#st-c3"), $("#st-c2"), 180);
+      S.cut(tl, $("#st-p3"), $("#st-p2"), 180);
+      S.dotExit(tl, dot, 183, 6);
+      // 208-216: out by a blur swap: the page never cuts.
+      S.headlineOut(tl, hl, 207);
+      tl.to("#st-stage", { opacity: 0, filter: "blur(8px)", duration: S.dur(6), ease: "power3.in" }, S.at(210));
+      window.__timelines["styles"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,19 @@
+1
+00:00:00,200 --> 00:00:03,231
+Shott hides your card number and email the moment it opens.
+
+2
+00:00:03,400 --> 00:00:06,267
+A name to hide? Drag over it.
+
+3
+00:00:06,500 --> 00:00:07,970
+The box fits the words.
+
+4
+00:00:08,100 --> 00:00:10,587
+Blur, pixelate, solid, or erase.
+
+5
+00:00:12,067 --> 00:00:12,628
+Shott.

@@ -1,0 +1,62 @@
+[
+ {
+  "text": "A",
+  "start": 0,
+  "end": 0.104
+ },
+ {
+  "text": "name",
+  "start": 0.186,
+  "end": 0.372
+ },
+ {
+  "text": "to",
+  "start": 0.395,
+  "end": 0.441
+ },
+ {
+  "text": "hide?",
+  "start": 0.499,
+  "end": 0.964
+ },
+ {
+  "text": "Drag",
+  "start": 1.776,
+  "end": 2.09
+ },
+ {
+  "text": "over",
+  "start": 2.148,
+  "end": 2.334
+ },
+ {
+  "text": "it.",
+  "start": 2.403,
+  "end": 2.717
+ },
+ {
+  "text": "The",
+  "start": 3.1,
+  "end": 3.216
+ },
+ {
+  "text": "box",
+  "start": 3.262,
+  "end": 3.529
+ },
+ {
+  "text": "fits",
+  "start": 3.599,
+  "end": 3.831
+ },
+ {
+  "text": "the",
+  "start": 3.889,
+  "end": 3.959
+ },
+ {
+  "text": "words.",
+  "start": 3.994,
+  "end": 4.969
+ }
+]

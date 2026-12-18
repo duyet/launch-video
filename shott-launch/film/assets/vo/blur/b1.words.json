@@ -1,0 +1,57 @@
+[
+ {
+  "text": "Shot",
+  "start": 0,
+  "end": 0.325
+ },
+ {
+  "text": "hides",
+  "start": 0.383,
+  "end": 0.604
+ },
+ {
+  "text": "your",
+  "start": 0.627,
+  "end": 0.72
+ },
+ {
+  "text": "card",
+  "start": 0.755,
+  "end": 0.964
+ },
+ {
+  "text": "number",
+  "start": 1.01,
+  "end": 1.277
+ },
+ {
+  "text": "and",
+  "start": 1.347,
+  "end": 1.463
+ },
+ {
+  "text": "email",
+  "start": 1.544,
+  "end": 1.846
+ },
+ {
+  "text": "the",
+  "start": 1.892,
+  "end": 1.962
+ },
+ {
+  "text": "moment",
+  "start": 2.02,
+  "end": 2.276
+ },
+ {
+  "text": "it",
+  "start": 2.31,
+  "end": 2.368
+ },
+ {
+  "text": "opens.",
+  "start": 2.426,
+  "end": 3.437
+ }
+]

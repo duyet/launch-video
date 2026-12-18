@@ -1,0 +1,94 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root .card.shot { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    #root .ground { position: absolute; inset: 0; background: #f3e9e4; }
+    #root .card { position: absolute; overflow: hidden; transform-origin: 0 0; }
+    #root .card img, #root .card .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .mask img { position: absolute; display: block; }
+    #root .hl { position: absolute; margin: 0; font-size: 96px; line-height: 1.04; letter-spacing: -0.02em; font-weight: 300; white-space: nowrap; opacity: 0; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(20, 20, 22, 0.85); opacity: 0; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.18); }
+    #root .toast { box-shadow: 0 12px 28px rgba(0,0,0,0.14); }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1920" data-height="1080">
+    <div class="ground" id="s1-ground"></div>
+    <div id="s1-stage" style="position:absolute;inset:0" data-layout-allow-overlap>
+      <div class="card shot" data-layout-allow-overflow id="s1-hook"><img src="assets/captures/s1-hook.png" alt="" /></div>
+      <div class="card shot" data-layout-allow-overflow id="s1-ctop">
+        <img id="s1-c01" src="assets/captures/s1-01.png" alt="" />
+        <div class="mask" data-layout-allow-overflow id="s1-m0"><div class="layer" style="background-image: url('assets/captures/s1-02.png'); background-size: 100% 100%"></div></div>
+        <div class="mask" data-layout-allow-overflow id="s1-m1"><div class="layer" style="background-image: url('assets/captures/s1-02.png'); background-size: 100% 100%"></div></div>
+        <div class="mask" data-layout-allow-overflow id="s1-m2"><div class="layer" style="background-image: url('assets/captures/s1-02.png'); background-size: 100% 100%"></div></div>
+        <div class="mask" data-layout-allow-overflow id="s1-m3"><div class="layer" style="background-image: url('assets/captures/s1-02.png'); background-size: 100% 100%"></div></div>
+      </div>
+    </div>
+    <div class="card toast" data-layout-allow-overflow id="s1-toast"><img src="assets/captures/s1-toast.png" alt="" /></div>
+    <h1 class="hl" id="s1-hl1"><span class="w">Before</span> <span class="w">you</span><br /> <b><span class="w">send</span> <span class="w">it</span></b> </h1>
+    <h1 class="hl" id="s1-hl2"> <b><span class="w">Hidden</span></b> <br /><span class="w">on</span> <span class="w">open</span></h1>
+    <div class="dot" data-layout-allow-overflow id="s1-dot"></div>
+  </div>
+  <script>
+    (function () {
+      const S = SH.scene(0);
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      // Frame 0: the hook crop, large, on the left; the headline beside it, already landed.
+      const hookC = S.C("s1-hook");
+      const hook = S.card($("#s1-hook"), "s1-hook", 96, Math.round((1080 - hookC.h) / 2));
+      // Slot A: C-TOP of the editor, vertically centred in 54..1026.
+      const c01 = S.C("s1-01");
+      const ctop = S.card($("#s1-ctop"), "s1-01", 120, Math.round(54 + (972 - c01.h) / 2));
+      // The hook and C-TOP show the same rows: compute the hook's pose in C-TOP's mapping (capture px).
+      const A = hookC.align || hookC.crop, hookPx = hookC.w / A[2];
+      const k = c01.scale / hookPx;
+      const target = [ctop.x + (A[0] - c01.crop[0]) * c01.scale, ctop.y + (A[1] - c01.crop[1]) * c01.scale];
+      const fromC = [hook.x - (A[0] - c01.crop[0]) * hookPx, hook.y - (A[1] - c01.crop[1]) * hookPx];
+      // Masks: one per hidden row, holding the later capture at the same offset.
+      const masks = (c01.points && c01.points.masks) || [];
+      ["#s1-m0", "#s1-m1", "#s1-m2", "#s1-m3"].forEach((sel, i) => {
+        const el = $(sel), m = masks[i];
+        if (!m) { el.style.display = "none"; return; }
+        el.style.left = m[0] + "px"; el.style.top = m[1] + "px"; el.style.width = m[2] + "px"; el.style.height = m[3] + "px";
+        const img = el.querySelector(".layer");
+        img.style.left = -m[0] + "px"; img.style.top = -m[1] + "px"; img.style.width = c01.w + "px"; img.style.height = c01.h + "px";
+        el.style.clipPath = "inset(0% 100% 0% 0%)";
+      });
+      const toastC = S.C("s1-toast");
+      const toast = S.card($("#s1-toast"), "s1-toast", Math.round(ctop.x + (ctop.w - toastC.w) / 2), Math.max(54, ctop.y - Math.round(toastC.h / 2)));
+      const hl1 = $("#s1-hl1"), hl2 = $("#s1-hl2");
+      hl1.style.left = "1250px"; hl1.style.top = "300px";
+      hl2.style.left = "1040px"; hl2.style.top = "300px";
+
+      S.headlineSet(tl, hl1);
+      gsap.set($("#s1-ctop"), { opacity: 0, x: fromC[0] - ctop.x, y: fromC[1] - ctop.y, scale: 1 / k });
+      gsap.set($("#s1-toast"), { opacity: 0 });
+      // 6-20: the finger enters from the right edge toward the card, about to share it; it leaves as the card moves.
+      const dot = $("#s1-dot");
+      S.dotEnter(tl, dot, [hook.x + hook.w - 120, hook.y + hook.h * 0.62], 6, 14, [1980, hook.y + hook.h * 0.62]);
+      S.dotExit(tl, dot, 30, 6);
+      // 30-60: carry across. Both images ride one move so the rows stay aligned; blur peaks at frame 45.
+      tl.to($("#s1-hook"), { x: target[0] - hook.x, y: target[1] - hook.y, scale: k, duration: S.dur(30), ease: "power2.inOut" }, S.at(30));
+      tl.to($("#s1-ctop"), { x: 0, y: 0, scale: 1, duration: S.dur(30), ease: "power2.inOut" }, S.at(30));
+      tl.fromTo($("#s1-stage"), { filter: "blur(0px)" }, { filter: "blur(6px)", duration: S.dur(15), ease: "power2.in" }, S.at(30));
+      tl.to($("#s1-stage"), { filter: "blur(0px)", duration: S.dur(15), ease: "power2.out" }, S.at(45));
+      tl.to($("#s1-ctop"), { opacity: 1, duration: S.dur(12), ease: "none" }, S.at(44));
+      tl.to($("#s1-hook"), { opacity: 0, duration: S.dur(12), ease: "none" }, S.at(44));
+      tl.to(hl1, { x: 1040 - 1250, duration: S.dur(30), ease: "power2.inOut" }, S.at(30));
+      // 81-86 out, 86 in: "Hidden on open" on the spoken word "hidden"; rows hide one by one at 86, 90, 94, 98.
+      S.headlineOut(tl, hl1, 81);
+      S.headlineIn(tl, hl2, 86);
+      ["#s1-m0", "#s1-m1", "#s1-m2", "#s1-m3"].forEach((sel, i) => { if (masks[i]) S.reveal(tl, $(sel), 86 + 4 * i); });
+      // 108: the toast lands above the card, spring 0.8 over 10 frames. The only thing that moves.
+      tl.fromTo($("#s1-toast"), { y: -24, scale: 0.92 }, { y: 0, scale: 1, duration: S.dur(10), ease: S.spring }, S.at(108));
+      tl.to($("#s1-toast"), { opacity: 1, duration: S.dur(4), ease: "none" }, S.at(108));
+      // 132-144: the page floods dark; the card, toast and headline leave with it (blur 8 px, 6 frames from 134).
+      tl.to($("#s1-ground"), { backgroundColor: "#141317", duration: S.dur(12), ease: "power2.inOut" }, S.at(132));
+      tl.to(["#s1-stage", "#s1-toast", "#s1-hl2"], { opacity: 0, filter: "blur(8px)", duration: S.dur(6), ease: "power3.in" }, S.at(134));
+      window.__timelines["s1"] = tl;
+    })();
+  </script>
+</template>

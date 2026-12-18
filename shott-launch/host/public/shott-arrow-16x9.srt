@@ -1,0 +1,23 @@
+1
+00:00:00,266 --> 00:00:01,892
+Found a bug? Point at it.
+
+2
+00:00:02,400 --> 00:00:03,692
+Drag the middle to bend it.
+
+3
+00:00:04,750 --> 00:00:06,142
+Pick a style and a color.
+
+4
+00:00:07,018 --> 00:00:08,476
+Then crop out everything else.
+
+5
+00:00:10,000 --> 00:00:11,132
+Now nobody misses it.
+
+6
+00:00:12,200 --> 00:00:12,772
+Shott.

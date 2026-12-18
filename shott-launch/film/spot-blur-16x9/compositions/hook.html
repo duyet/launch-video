@@ -1,0 +1,59 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    #root .ground { position: absolute; inset: 0; background: #f3e9e4; }
+    #root .card { position: absolute; overflow: hidden; transform-origin: 0 0; }
+    #root .card img, #root .card .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .hl { position: absolute; margin: 0; font-size: 96px; line-height: 1.04; letter-spacing: -0.02em; font-weight: 300; white-space: nowrap; opacity: 0; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(20, 20, 22, 0.85); opacity: 0; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.18); }
+    #root .card.shot { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14); }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div class="ground"></div>
+    <div id="hook-stage" style="position:absolute;inset:0" data-layout-allow-overlap>
+      <div class="card shot" data-layout-allow-overflow id="hook-card">
+        <img src="assets/captures/blur-r01.png" alt="" />
+        <div class="mask" data-layout-allow-overflow id="hook-m0"><div class="layer" style="background-image: url('assets/captures/blur-r02.png'); background-size: 100% 100%"></div></div>
+        <div class="mask" data-layout-allow-overflow id="hook-m1"><div class="layer" style="background-image: url('assets/captures/blur-r02.png'); background-size: 100% 100%"></div></div>
+        <div class="mask" data-layout-allow-overflow id="hook-m2"><div class="layer" style="background-image: url('assets/captures/blur-r02.png'); background-size: 100% 100%"></div></div>
+        <div class="mask" data-layout-allow-overflow id="hook-m3"><div class="layer" style="background-image: url('assets/captures/blur-r02.png'); background-size: 100% 100%"></div></div>
+      </div>
+      <div class="card shot" data-layout-allow-overflow id="hook-toast"><img src="assets/captures/blur-toast.png" alt="" /></div>
+      <h1 class="hl" id="hook-hl"><span class="w">Hide</span> <span class="w">just</span><br /><span class="w">the</span> <b><span class="w">words</span></b></h1>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // The receipt as the editor opened it: the rows sharp on frame 0, then auto-hide blurs four of them on "hides".
+      const L = {"card":[120,300],"hl":[1170,331],"whip":1200,"toastY":150};
+      const S = SH.scene(0);
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const box = S.card($("#hook-card"), "blur-r01", L.card[0], L.card[1]);
+      const c = S.C("blur-r01");
+      ["#hook-m0", "#hook-m1", "#hook-m2", "#hook-m3"].forEach((sel, i) => {
+        const el = $(sel), m = c.points.masks[i];
+        Object.assign(el.style, { left: m[0] + "px", top: m[1] + "px", width: m[2] + "px", height: m[3] + "px", clipPath: "inset(0% 100% 0% 0%)" });
+        Object.assign(el.querySelector(".layer").style, { left: -m[0] + "px", top: -m[1] + "px", width: c.w + "px", height: c.h + "px" });
+      });
+      const t = S.C("blur-toast");
+      S.card($("#hook-toast"), "blur-toast", Math.round(box.x + (box.w - t.w) / 2), L.toastY === undefined ? box.y - Math.round(t.h / 2) : L.toastY);
+      const hl = $("#hook-hl");
+      hl.style.left = L.hl[0] + "px"; hl.style.top = L.hl[1] + "px";
+      S.headlineSet(tl, hl);
+      gsap.set("#hook-toast", { opacity: 0 });
+      // 17-29: on "hides", IBAN, card, email and phone blur in reading order (the later capture through four masks).
+      ["#hook-m0", "#hook-m1", "#hook-m2", "#hook-m3"].forEach((sel, i) => S.reveal(tl, $(sel), 17 + 4 * i));
+      // 38: the real "Hid 4 private details" toast, spring 0.8 over 10 frames.
+      tl.fromTo("#hook-toast", { y: -24, scale: 0.92 }, { y: 0, scale: 1, duration: S.dur(10), ease: S.spring }, S.at(38));
+      tl.to("#hook-toast", { opacity: 1, duration: S.dur(4), ease: "none" }, S.at(38));
+      // 96-102: whip up.
+      tl.to("#hook-stage", { y: -L.whip, filter: "blur(18px)", duration: S.dur(6), ease: "power3.in" }, S.at(96));
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,115 @@
+[
+   {
+      "text": "Point at what matters.",
+      "pronounce_text": "Point at what matters.",
+      "time_begin": 0.0,
+      "time_end": 1211.9274376417234,
+      "text_begin": 0,
+      "text_end": 22,
+      "pronounce_text_begin": 0,
+      "pronounce_text_end": 22,
+      "is_final_segment": true,
+      "timestamped_words": [
+         {
+            "word": "Po",
+            "word_begin": 0,
+            "word_end": 2,
+            "pronounce_word": "Po",
+            "pronounce_word_begin": 0,
+            "pronounce_word_end": 2,
+            "time_begin": 42.666666666666664,
+            "time_end": 128.0
+         },
+         {
+            "word": "int",
+            "word_begin": 2,
+            "word_end": 5,
+            "pronounce_word": "int",
+            "pronounce_word_begin": 2,
+            "pronounce_word_end": 5,
+            "time_begin": 128.0,
+            "time_end": 213.33333333333331
+         },
+         {
+            "word": " ",
+            "word_begin": 5,
+            "word_end": 6,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 5,
+            "pronounce_word_end": 6,
+            "time_begin": 213.33333333333331,
+            "time_end": 256.0
+         },
+         {
+            "word": "at",
+            "word_begin": 6,
+            "word_end": 8,
+            "pronounce_word": "at",
+            "pronounce_word_begin": 6,
+            "pronounce_word_end": 8,
+            "time_begin": 256.0,
+            "time_end": 341.3333333333333
+         },
+         {
+            "word": " ",
+            "word_begin": 8,
+            "word_end": 9,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 8,
+            "pronounce_word_end": 9,
+            "time_begin": 341.3333333333333,
+            "time_end": 384.0
+         },
+         {
+            "word": "what",
+            "word_begin": 9,
+            "word_end": 13,
+            "pronounce_word": "what",
+            "pronounce_word_begin": 9,
+            "pronounce_word_end": 13,
+            "time_begin": 384.0,
+            "time_end": 469.3333333333333
+         },
+         {
+            "word": " ",
+            "word_begin": 13,
+            "word_end": 14,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 13,
+            "pronounce_word_end": 14,
+            "time_begin": 469.3333333333333,
+            "time_end": 512.0
+         },
+         {
+            "word": "mat",
+            "word_begin": 14,
+            "word_end": 17,
+            "pronounce_word": "mat",
+            "pronounce_word_begin": 14,
+            "pronounce_word_end": 17,
+            "time_begin": 512.0,
+            "time_end": 682.6666666666666
+         },
+         {
+            "word": "ters",
+            "word_begin": 17,
+            "word_end": 21,
+            "pronounce_word": "ters",
+            "pronounce_word_begin": 17,
+            "pronounce_word_end": 21,
+            "time_begin": 682.6666666666666,
+            "time_end": 853.3333333333333
+         },
+         {
+            "word": ".",
+            "word_begin": 21,
+            "word_end": 22,
+            "pronounce_word": ".",
+            "pronounce_word_begin": 21,
+            "pronounce_word_end": 22,
+            "time_begin": 853.3333333333333,
+            "time_end": 1066.6666666666667
+         }
+      ]
+   }
+]

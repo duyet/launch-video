@@ -1,0 +1,95 @@
+[
+   {
+      "text": "Crop the rest.",
+      "pronounce_text": "Crop the rest.",
+      "time_begin": 0.0,
+      "time_end": 956.5079365079366,
+      "text_begin": 0,
+      "text_end": 14,
+      "pronounce_text_begin": 0,
+      "pronounce_text_end": 14,
+      "is_final_segment": true,
+      "timestamped_words": [
+         {
+            "word": "C",
+            "word_begin": 0,
+            "word_end": 1,
+            "pronounce_word": "C",
+            "pronounce_word_begin": 0,
+            "pronounce_word_end": 1,
+            "time_begin": 42.666666666666664,
+            "time_end": 128.0
+         },
+         {
+            "word": "ro",
+            "word_begin": 1,
+            "word_end": 3,
+            "pronounce_word": "ro",
+            "pronounce_word_begin": 1,
+            "pronounce_word_end": 3,
+            "time_begin": 128.0,
+            "time_end": 170.66666666666666
+         },
+         {
+            "word": "p",
+            "word_begin": 3,
+            "word_end": 4,
+            "pronounce_word": "p",
+            "pronounce_word_begin": 3,
+            "pronounce_word_end": 4,
+            "time_begin": 170.66666666666666,
+            "time_end": 213.33333333333331
+         },
+         {
+            "word": " ",
+            "word_begin": 4,
+            "word_end": 5,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 4,
+            "pronounce_word_end": 5,
+            "time_begin": 213.33333333333331,
+            "time_end": 256.0
+         },
+         {
+            "word": "the",
+            "word_begin": 5,
+            "word_end": 8,
+            "pronounce_word": "the",
+            "pronounce_word_begin": 5,
+            "pronounce_word_end": 8,
+            "time_begin": 256.0,
+            "time_end": 384.0
+         },
+         {
+            "word": " ",
+            "word_begin": 8,
+            "word_end": 9,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 8,
+            "pronounce_word_end": 9,
+            "time_begin": 384.0,
+            "time_end": 426.66666666666663
+         },
+         {
+            "word": "rest",
+            "word_begin": 9,
+            "word_end": 13,
+            "pronounce_word": "rest",
+            "pronounce_word_begin": 9,
+            "pronounce_word_end": 13,
+            "time_begin": 426.66666666666663,
+            "time_end": 554.6666666666666
+         },
+         {
+            "word": ".",
+            "word_begin": 13,
+            "word_end": 14,
+            "pronounce_word": ".",
+            "pronounce_word_begin": 13,
+            "pronounce_word_end": 14,
+            "time_begin": 554.6666666666666,
+            "time_end": 810.6666666666666
+         }
+      ]
+   }
+]

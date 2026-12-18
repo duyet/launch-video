@@ -1,0 +1,235 @@
+[
+   {
+      "text": "A name you'd rather not show? Drag over it.",
+      "pronounce_text": "A name you'd rather not show? Drag over it.",
+      "time_begin": 0.0,
+      "time_end": 3731.2925170068024,
+      "text_begin": 0,
+      "text_end": 43,
+      "pronounce_text_begin": 0,
+      "pronounce_text_end": 43,
+      "is_final_segment": true,
+      "timestamped_words": [
+         {
+            "word": "A",
+            "word_begin": 0,
+            "word_end": 1,
+            "pronounce_word": "A",
+            "pronounce_word_begin": 0,
+            "pronounce_word_end": 1,
+            "time_begin": 42.666666666666664,
+            "time_end": 128.0
+         },
+         {
+            "word": " ",
+            "word_begin": 1,
+            "word_end": 2,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 1,
+            "pronounce_word_end": 2,
+            "time_begin": 128.0,
+            "time_end": 170.66666666666666
+         },
+         {
+            "word": "name",
+            "word_begin": 2,
+            "word_end": 6,
+            "pronounce_word": "name",
+            "pronounce_word_begin": 2,
+            "pronounce_word_end": 6,
+            "time_begin": 170.66666666666666,
+            "time_end": 298.66666666666663
+         },
+         {
+            "word": " ",
+            "word_begin": 6,
+            "word_end": 7,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 6,
+            "pronounce_word_end": 7,
+            "time_begin": 298.66666666666663,
+            "time_end": 341.3333333333333
+         },
+         {
+            "word": "you",
+            "word_begin": 7,
+            "word_end": 10,
+            "pronounce_word": "you",
+            "pronounce_word_begin": 7,
+            "pronounce_word_end": 10,
+            "time_begin": 341.3333333333333,
+            "time_end": 554.6666666666666
+         },
+         {
+            "word": "'",
+            "word_begin": 10,
+            "word_end": 11,
+            "pronounce_word": "'",
+            "pronounce_word_begin": 10,
+            "pronounce_word_end": 11,
+            "time_begin": 554.6666666666666,
+            "time_end": 597.3333333333333
+         },
+         {
+            "word": "d",
+            "word_begin": 11,
+            "word_end": 12,
+            "pronounce_word": "d",
+            "pronounce_word_begin": 11,
+            "pronounce_word_end": 12,
+            "time_begin": 597.3333333333333,
+            "time_end": 682.6666666666666
+         },
+         {
+            "word": " ",
+            "word_begin": 12,
+            "word_end": 13,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 12,
+            "pronounce_word_end": 13,
+            "time_begin": 682.6666666666666,
+            "time_end": 725.3333333333333
+         },
+         {
+            "word": "rather",
+            "word_begin": 13,
+            "word_end": 19,
+            "pronounce_word": "rather",
+            "pronounce_word_begin": 13,
+            "pronounce_word_end": 19,
+            "time_begin": 725.3333333333333,
+            "time_end": 810.6666666666666
+         },
+         {
+            "word": " ",
+            "word_begin": 19,
+            "word_end": 20,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 19,
+            "pronounce_word_end": 20,
+            "time_begin": 810.6666666666666,
+            "time_end": 853.3333333333333
+         },
+         {
+            "word": "not",
+            "word_begin": 20,
+            "word_end": 23,
+            "pronounce_word": "not",
+            "pronounce_word_begin": 20,
+            "pronounce_word_end": 23,
+            "time_begin": 853.3333333333333,
+            "time_end": 1066.6666666666667
+         },
+         {
+            "word": " ",
+            "word_begin": 23,
+            "word_end": 24,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 23,
+            "pronounce_word_end": 24,
+            "time_begin": 1066.6666666666667,
+            "time_end": 1109.3333333333333
+         },
+         {
+            "word": "show",
+            "word_begin": 24,
+            "word_end": 28,
+            "pronounce_word": "show",
+            "pronounce_word_begin": 24,
+            "pronounce_word_end": 28,
+            "time_begin": 1109.3333333333333,
+            "time_end": 1450.6666666666665
+         },
+         {
+            "word": "?",
+            "word_begin": 28,
+            "word_end": 29,
+            "pronounce_word": "?",
+            "pronounce_word_begin": 28,
+            "pronounce_word_end": 29,
+            "time_begin": 1450.6666666666665,
+            "time_end": 1706.6666666666665
+         },
+         {
+            "word": " ",
+            "word_begin": 29,
+            "word_end": 30,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 29,
+            "pronounce_word_end": 30,
+            "time_begin": 1706.6666666666665,
+            "time_end": 1749.3333333333333
+         },
+         {
+            "word": "Dr",
+            "word_begin": 30,
+            "word_end": 32,
+            "pronounce_word": "Dr",
+            "pronounce_word_begin": 30,
+            "pronounce_word_end": 32,
+            "time_begin": 1749.3333333333333,
+            "time_end": 2858.6666666666665
+         },
+         {
+            "word": "ag",
+            "word_begin": 32,
+            "word_end": 34,
+            "pronounce_word": "ag",
+            "pronounce_word_begin": 32,
+            "pronounce_word_end": 34,
+            "time_begin": 2858.6666666666665,
+            "time_end": 2944.0
+         },
+         {
+            "word": " ",
+            "word_begin": 34,
+            "word_end": 35,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 34,
+            "pronounce_word_end": 35,
+            "time_begin": 2944.0,
+            "time_end": 2986.6666666666665
+         },
+         {
+            "word": "over",
+            "word_begin": 35,
+            "word_end": 39,
+            "pronounce_word": "over",
+            "pronounce_word_begin": 35,
+            "pronounce_word_end": 39,
+            "time_begin": 2986.6666666666665,
+            "time_end": 3157.3333333333335
+         },
+         {
+            "word": " ",
+            "word_begin": 39,
+            "word_end": 40,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 39,
+            "pronounce_word_end": 40,
+            "time_begin": 3157.3333333333335,
+            "time_end": 3199.9999999999995
+         },
+         {
+            "word": "it",
+            "word_begin": 40,
+            "word_end": 42,
+            "pronounce_word": "it",
+            "pronounce_word_begin": 40,
+            "pronounce_word_end": 42,
+            "time_begin": 3199.9999999999995,
+            "time_end": 3370.6666666666665
+         },
+         {
+            "word": ".",
+            "word_begin": 42,
+            "word_end": 43,
+            "pronounce_word": ".",
+            "pronounce_word_begin": 42,
+            "pronounce_word_end": 43,
+            "time_begin": 3370.6666666666665,
+            "time_end": 3584.0
+         }
+      ]
+   }
+]

@@ -1,0 +1,60 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    #root .ground { position: absolute; inset: 0; background: #f3e9e4; }
+    #root .card { position: absolute; overflow: hidden; transform-origin: 0 0; }
+    #root .card img, #root .card .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .mask img { position: absolute; display: block; }
+    #root .hl { position: absolute; margin: 0; font-size: 96px; line-height: 1.04; letter-spacing: -0.02em; font-weight: 300; white-space: nowrap; opacity: 0; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(20, 20, 22, 0.85); opacity: 0; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.18); }
+    #root .hl { font-size: 72px; }
+    #root .win { position: absolute; overflow: hidden; }
+    #root .win img { position: absolute; left: 0; top: 0; display: block; }
+  </style>
+  <div id="root" data-composition-id="s6a" data-width="1920" data-height="1080">
+    <div class="ground"></div>
+    <div class="win" data-layout-allow-overflow id="s6a-win">
+      <img id="s6a-i1" src="assets/captures/s6-share01.png" alt="" />
+      <div class="win" data-layout-allow-overflow id="s6a-sheet" style="left:0;top:0;width:100%;height:100%"><img id="s6a-i2" src="assets/captures/s6-share02.png" alt="" /></div>
+    </div>
+    <h1 class="hl" id="s6a-hl"><span class="w">From</span> <span class="w">the</span><br /> <b><span class="w">share</span></b> <br /> <b><span class="w">sheet</span></b> </h1>
+    <div class="dot" data-layout-allow-overflow id="s6a-dot"></div>
+  </div>
+  <script>
+    (function () {
+      const S = SH.scene(684);
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      // A centred column: a 904 x 972 window onto the Photos screen and then the share sheet (both at 0.75).
+      const c1 = S.C("s6-share01"), c2 = S.C("s6-share02");
+      const W = c1.w, H = 972, X = Math.round((1920 - W) / 2), Y = 54, tilt = c1.h - H;
+      Object.assign($("#s6a-win").style, { left: X + "px", top: Y + "px", width: W + "px", height: H + "px" });
+      Object.assign($("#s6a-i1").style, { width: c1.w + "px", height: c1.h + "px" });
+      Object.assign($("#s6a-i2").style, { width: c2.w + "px", height: c2.h + "px" });
+      const hl = $("#s6a-hl");
+      hl.style.left = "96px"; hl.style.top = "330px";
+      // 684-692: the Photos screen whips in from the right and sharpens.
+      tl.fromTo($("#s6a-win"), { x: 700, filter: "blur(16px)" }, { x: 0, filter: "blur(16px)", duration: S.dur(8), ease: "expo.out" }, S.at(684));
+      tl.to($("#s6a-win"), { filter: "blur(0px)", duration: S.dur(4), ease: "power2.out" }, S.at(690));
+      S.headlineIn(tl, hl, 690);
+      // 696-714: the window tilts down the photo to the bottom bar, where Share is.
+      tl.to(["#s6a-i1", "#s6a-i2"], { y: -tilt, duration: S.dur(18), ease: "power2.inOut" }, S.at(696));
+      // 718: on "Share" the finger presses Share; the share sheet rises from the bottom edge in 10 frames.
+      const dot = $("#s6a-dot");
+      const share = S.pt({ x: X, y: Y - tilt }, "s6-share01", "share");
+      gsap.set($("#s6a-sheet"), { clipPath: "inset(100% 0% 0% 0%)" });
+      S.dotEnter(tl, dot, share, 706, 10, [share[0], 1140]);
+      S.dotPress(tl, dot, 718);
+      tl.to($("#s6a-sheet"), { clipPath: "inset(0% 0% 0% 0%)", duration: S.dur(10), ease: "expo.out" }, S.at(718));
+      // 763: on "Shott" the finger presses "Edit in Shott". The match cut follows on the rebound (765).
+      const row = S.pt({ x: X, y: Y - tilt }, "s6-share02", "row");
+      S.dotMove(tl, dot, row, 732, 24);
+      S.dotPress(tl, dot, 763);
+      window.__timelines["s6a"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,99 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    #root .ground { position: absolute; inset: 0; background: #f3e9e4; }
+    #root .card { position: absolute; overflow: hidden; transform-origin: 0 0; }
+    #root .card img, #root .card .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .hl { position: absolute; margin: 0; font-size: 96px; line-height: 1.04; letter-spacing: -0.02em; font-weight: 300; white-space: nowrap; opacity: 0; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(20, 20, 22, 0.85); opacity: 0; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.18); }
+    #root .card.shot { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14); }
+    #root .card img { opacity: 0; }
+    #root .card img.first { opacity: 1; }
+  </style>
+  <div id="root" data-composition-id="chat" data-width="1920" data-height="1080">
+    <div class="ground"></div>
+    <div id="chat-stage" style="position:absolute;inset:0" data-layout-allow-overlap>
+      <div class="card shot" data-layout-allow-overflow id="chat-card">
+        <img id="chat-i01" class="first" src="assets/captures/s4-01.png" alt="" />
+        <img id="chat-id02" src="assets/captures/s4-d02.png" alt="" />
+        <img id="chat-id03" src="assets/captures/s4-d03.png" alt="" />
+        <img id="chat-id04" src="assets/captures/s4-d04.png" alt="" />
+        <img id="chat-id05" src="assets/captures/s4-d05.png" alt="" />
+        <img id="chat-id06" src="assets/captures/s4-d06.png" alt="" />
+        <img id="chat-id07" src="assets/captures/s4-d07.png" alt="" />
+        <img id="chat-id08" src="assets/captures/s4-d08.png" alt="" />
+        <img id="chat-id09" src="assets/captures/s4-d09.png" alt="" />
+        <img id="chat-id10" src="assets/captures/s4-d10.png" alt="" />
+        <img id="chat-id11" src="assets/captures/s4-d11.png" alt="" />
+        <img id="chat-id12" src="assets/captures/s4-d12.png" alt="" />
+        <img id="chat-id13" src="assets/captures/s4-d13.png" alt="" />
+        <img id="chat-i06" src="assets/captures/s4-06.png" alt="" />
+        <img id="chat-i07" src="assets/captures/s4-07.png" alt="" />
+        <img id="chat-i08" src="assets/captures/s4-08.png" alt="" />
+      </div>
+      <div class="card shot" data-layout-allow-overflow id="chat-erase">
+        <img class="first" src="assets/captures/blur-we01.png" alt="" />
+        <div class="mask" data-layout-allow-overflow id="chat-em"><div class="layer" style="background-image: url('assets/captures/blur-we02.png'); background-size: 100% 100%"></div></div>
+      </div>
+      <h1 class="hl" id="chat-hl1"><span class="w">Just</span> <span class="w">the</span><br /><b><span class="w">name</span></b></h1>
+      <h1 class="hl" id="chat-hl2"><span class="w">Four</span> <span class="w">ways</span><br /><span class="w">to</span> <b><span class="w">hide</span></b></h1>
+      <div class="dot" data-layout-allow-overflow id="chat-dot"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // The chat: drag over the name, the box fits the words, then three styles on it; erase on a second chat.
+      const L = {"p":"s4","e":"blur-we","card":[120,54],"hl":[1250,311],"whip":1200};
+      const S = SH.scene(102);
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const first = L.p + "-01";
+      const box = S.card($("#chat-card"), first, L.card[0], L.card[1]);
+      S.card($("#chat-erase"), L.e + "01", L.card[0], L.card[1]);
+      const e = S.C(L.e + "01"), m = e.points.mask, em = $("#chat-em");
+      Object.assign(em.style, { left: m[0] + "px", top: m[1] + "px", width: m[2] + "px", height: m[3] + "px", clipPath: "inset(0% 100% 0% 0%)" });
+      Object.assign(em.querySelector(".layer").style, { left: -m[0] + "px", top: -m[1] + "px", width: e.w + "px", height: e.h + "px" });
+      const hl1 = $("#chat-hl1"), hl2 = $("#chat-hl2");
+      [hl1, hl2].forEach((el) => { el.style.left = L.hl[0] + "px"; el.style.top = L.hl[1] + "px"; });
+      gsap.set("#chat-erase", { opacity: 0 });
+      const img = (k) => $("#chat-i" + k);
+      // 102-110: the whip lands: the chat rises in from below.
+      tl.fromTo("#chat-card", { y: L.whip, filter: "blur(18px)" }, { y: 0, filter: "blur(0px)", duration: S.dur(8), ease: "power3.out" }, S.at(102));
+      S.headlineIn(tl, hl1, 108);
+      // 140-151: the finger comes in from the left edge to the name and goes down on "Drag" (155).
+      const dot = $("#chat-dot");
+      const from = S.pt(box, first, "dragFrom");
+      S.dotEnter(tl, dot, from, 140, 11, [-60, from[1]]);
+      tl.to(dot, { scale: 0.82, duration: S.dur(3), ease: "power2.out" }, S.at(151));
+      // 155-189: the real drag burst, the finger on the box's moving corner 2 frames ahead of the picture.
+      const drag = ["d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12", "d13"];
+      const dragAt = drag.map((_, i) => (i ? 157 + Math.round(((i - 1) * 32) / 10) : 155));
+      S.step(tl, [img("01"), ...drag.map(img)], [102, ...dragAt]);
+      dragAt.slice(1).forEach((f, i) => S.dotMove(tl, dot, S.pt(box, first, "corners", i), f - 4, 2, "none"));
+      // 210: finger up on "fits": the box fits the two words and its bar is there.
+      tl.to(dot, { scale: 1, duration: S.dur(5), ease: "power2.out" }, S.at(210));
+      S.cut(tl, img("06"), img("d13"), 210);
+      // 243 / 259 / 278: on "Blur", "pixelate", "solid", one press each (Blur is already on).
+      S.headlineOut(tl, hl1, 238);
+      S.headlineIn(tl, hl2, 243);
+      const press = (name, frame) => { S.dotMove(tl, dot, S.pt(box, first, name), frame - 11, 10); S.dotPress(tl, dot, frame); };
+      press("blur", 243);
+      press("pixelate", 259);
+      S.cut(tl, img("07"), img("06"), 259);
+      press("solid", 278);
+      S.cut(tl, img("08"), img("07"), 278);
+      S.dotExit(tl, dot, 286, 6);
+      // 292-302: blur swap on one stage to a second chat; on "erase" its first bubble's words go (304-310).
+      tl.to("#chat-card", { opacity: 0, filter: "blur(8px)", duration: S.dur(6), ease: "power3.in" }, S.at(292));
+      tl.fromTo("#chat-erase", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: S.dur(4), ease: "expo.out", immediateRender: false }, S.at(298));
+      S.reveal(tl, em, 304, 6);
+      // 336-342: out to the page.
+      tl.to("#chat-stage", { opacity: 0, filter: "blur(8px)", duration: S.dur(6), ease: "power3.in" }, S.at(336));
+      window.__timelines["chat"] = tl;
+    })();
+  </script>
+</template>

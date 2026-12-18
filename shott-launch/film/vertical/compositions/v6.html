@@ -1,0 +1,89 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    #root .ground { position: absolute; inset: 0; background: #f3e9e4; }
+    #root .card { position: absolute; overflow: hidden; transform-origin: 0 0; }
+    #root .card img, #root .card .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .mask img { position: absolute; display: block; }
+    #root .hl { position: absolute; margin: 0; font-size: 96px; line-height: 1.04; letter-spacing: -0.02em; font-weight: 300; white-space: nowrap; opacity: 0; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(20, 20, 22, 0.85); opacity: 0; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.18); }
+    #root .win { position: absolute; overflow: hidden; }
+    #root .win img { position: absolute; left: 0; display: block; }
+    #root .card.shot { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14); }
+    #root .line { position: absolute; left: 0; width: 1080px; text-align: center; margin: 0; line-height: 1; white-space: nowrap; }
+    #root #v6-name { font-size: 150px; font-weight: 800; letter-spacing: -0.03em; }
+    #root .tag { font-size: 64px; font-weight: 300; letter-spacing: -0.01em; }
+    #root .tag b { font-weight: 800; }
+    #root #v6-url { font-size: 44px; font-weight: 500; }
+    #root #v6-url .arrow { color: #ff6b4a; }
+    #root #v6-icon { position: absolute; left: 370px; top: 520px; width: 340px; height: 340px; border-radius: 22.4%; overflow: hidden; }
+    #root #v6-icon svg, #root #v6-mark svg { display: block; width: 100%; height: 100%; }
+    #root #v6-mark { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  </style>
+  <div id="root" data-composition-id="v6" data-width="1080" data-height="1920">
+    <div class="ground"></div>
+    <div class="win" data-layout-allow-overflow id="v6-home"><img id="v6-homeimg" src="assets/captures/v4-home.png" alt="" /></div>
+    <div id="v6-icon" data-layout-allow-overflow>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+        <defs>
+          <linearGradient id="v6-bg" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#CFC4FF"/>
+            <stop offset="1" stop-color="#FFC9D6"/>
+          </linearGradient>
+        </defs>
+        <rect id="v6-icon-ground" width="1024" height="1024" fill="url(#v6-bg)"/>
+        <rect id="v6-icon-card" x="-200" y="400" width="800" height="900" rx="200" fill="#FFFFFF"/>
+        <path id="v6-icon-corner" d="M 300 270 H 400 A 330 330 0 0 1 730 600 V 700" fill="none" stroke="#FF6B4A" stroke-width="124" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div id="v6-mark">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 70 70" width="70" height="70">
+        <path d="M 0 30 H 34 A 16 16 0 0 1 50 46 V 80 H 0 Z" fill="#141416"/>
+        <path d="M 22 16 H 34 A 30 30 0 0 1 64 46 V 58" fill="none" stroke="#141416" stroke-width="12" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1 class="line" id="v6-name">Shott</h1>
+    <p class="line tag" id="v6-tag1">Make your screenshot</p>
+    <p class="line tag" id="v6-tag2"><b>beautiful</b></p>
+    <p class="line" id="v6-url"><span class="arrow">↗</span> shott.duyet.net</p>
+  </div>
+  <script>
+    (function () {
+      const S = SH.scene(630);
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      // Home as V5 left it: its top, in the hero zone.
+      const h = S.C("v4-home"), HX = Math.round((1080 - h.w) / 2), WY = 430, TOP = Math.round(WY - 180 * h.scale);
+      Object.assign($("#v6-home").style, { left: HX + "px", top: WY + "px", width: h.w + "px", height: "684px" });
+      Object.assign($("#v6-homeimg").style, { width: h.w + "px", height: h.h + "px", top: TOP - WY + "px" });
+      const place = (sel, baseline, size) => { $(sel).style.top = Math.round(baseline - size * 0.93) + "px"; };
+      place("#v6-name", 1010, 150); place("#v6-tag1", 1110, 64); place("#v6-tag2", 1180, 64); place("#v6-url", 1270, 44);
+      gsap.set(["#v6-icon", "#v6-name", "#v6-tag1", "#v6-tag2", "#v6-url", "#v6-mark"], { opacity: 0 });
+      // 630-644: the camera pushes to the mark on Home; Home blurs out and the mark travels to the centre.
+      const m = h.points.mark, mk = [HX + m[0], TOP + m[1], m[2], m[3]];
+      const mark = $("#v6-mark");
+      Object.assign(mark.style, { width: mk[2] + "px", height: mk[3] + "px", left: mk[0] + "px", top: mk[1] + "px" });
+      tl.set(mark, { opacity: 1 }, S.at(630));
+      tl.to("#v6-home", { scale: 2.2, transformOrigin: (m[0] + m[2] / 2) + "px " + (TOP - WY + m[1] + m[3] / 2) + "px", filter: "blur(15px)", opacity: 0, duration: S.dur(9), ease: "power2.in" }, S.at(630));
+      const size = 240, tx = 540 - size / 2, ty = 690 - size / 2;
+      tl.to(mark, { x: tx - mk[0], y: ty - mk[1], scale: size / mk[2], duration: S.dur(14), ease: "power2.inOut" }, S.at(630));
+      // 640-648: the icon takes over; landed on 648 (beat 36). It ends as the untouched SVG.
+      tl.fromTo("#v6-icon", { scale: 0.92, transformOrigin: "50% 50%" }, { scale: 1, duration: S.dur(10), ease: S.spring, immediateRender: false }, S.at(640));
+      tl.to("#v6-icon", { opacity: 1, duration: S.dur(4), ease: "none" }, S.at(640));
+      tl.fromTo("#v6-icon-card", { y: 640 }, { y: 0, duration: S.dur(8), ease: "expo.out" }, S.at(640));
+      tl.fromTo("#v6-icon-corner", { strokeDasharray: 720, strokeDashoffset: 720, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: S.dur(8), ease: "power2.out" }, S.at(641));
+      tl.set("#v6-icon-corner", { strokeDasharray: "none" }, S.at(650));
+      tl.to(mark, { opacity: 0, duration: S.dur(4), ease: "none" }, S.at(642));
+      // 648-658: the name wipes in; 654-660 the tagline; 662 the address. Still from 668.
+      tl.set("#v6-name", { opacity: 1 }, S.at(648));
+      tl.fromTo("#v6-name", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: S.dur(10), ease: "power2.out", immediateRender: false }, S.at(648));
+      tl.fromTo(["#v6-tag1", "#v6-tag2"], { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: S.dur(6), ease: "expo.out", immediateRender: false }, S.at(654));
+      tl.fromTo("#v6-url", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: S.dur(6), ease: "expo.out", immediateRender: false }, S.at(656));
+      window.__timelines["v6"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Background","default":"#070605"},
+    {"id":"color-ink","type":"color","label":"Text","default":"#F4EFEA"},
+    {"id":"color-accent","type":"color","label":"Accent","default":"#FF6B4A"},
+    {"id":"font-display","type":"string","label":"Display font","default":"Inter"},
+    {"id":"line-before","type":"string","label":"Before","default":"Before you share it."},
+    {"id":"sub-before","type":"string","label":"Before sub","default":"Private details are still visible."},
+    {"id":"line-hide","type":"string","label":"Hide","default":"Hidden on open."},
+    {"id":"sub-hide","type":"string","label":"Hide sub","default":"Emails, phones and cards."},
+    {"id":"line-back","type":"string","label":"Backdrop","default":"Put it on a backdrop."},
+    {"id":"sub-back","type":"string","label":"Backdrop sub","default":"Color, gradient or wallpaper."},
+    {"id":"line-copy","type":"string","label":"Copy","default":"Then one tap."},
+    {"id":"sub-copy","type":"string","label":"Copy sub","default":"Copy a full-resolution PNG."},
+    {"id":"wordmark","type":"string","label":"Name","default":"Shott"},
+    {"id":"cta","type":"string","label":"Call to action","default":"Free on the App Store"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #070605;
+        --color-ink: #f4efea;
+        --color-accent: #ff6b4a;
+        --font-display: Inter, sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="24"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="world"
+        data-composition-id="world"
+        data-composition-src="compositions/world.html"
+        data-start="0"
+        data-duration="24"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

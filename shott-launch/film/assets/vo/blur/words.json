@@ -1,0 +1,171 @@
+[
+ {
+  "id": "b1",
+  "start": 0.2,
+  "words": [
+   {
+    "text": "Shott",
+    "start": 0.2,
+    "end": 0.525
+   },
+   {
+    "text": "hides",
+    "start": 0.583,
+    "end": 0.804
+   },
+   {
+    "text": "your",
+    "start": 0.827,
+    "end": 0.92
+   },
+   {
+    "text": "card",
+    "start": 0.955,
+    "end": 1.164
+   },
+   {
+    "text": "number",
+    "start": 1.21,
+    "end": 1.477
+   },
+   {
+    "text": "and",
+    "start": 1.547,
+    "end": 1.663
+   },
+   {
+    "text": "email",
+    "start": 1.744,
+    "end": 2.046
+   },
+   {
+    "text": "the",
+    "start": 2.092,
+    "end": 2.162
+   },
+   {
+    "text": "moment",
+    "start": 2.22,
+    "end": 2.476
+   },
+   {
+    "text": "it",
+    "start": 2.51,
+    "end": 2.568
+   },
+   {
+    "text": "opens.",
+    "start": 2.626,
+    "end": 3.081
+   }
+  ]
+ },
+ {
+  "id": "b2",
+  "start": 3.4,
+  "words": [
+   {
+    "text": "A",
+    "start": 3.4,
+    "end": 3.504
+   },
+   {
+    "text": "name",
+    "start": 3.586,
+    "end": 3.772
+   },
+   {
+    "text": "to",
+    "start": 3.795,
+    "end": 3.841
+   },
+   {
+    "text": "hide?",
+    "start": 3.899,
+    "end": 4.364
+   },
+   {
+    "text": "Drag",
+    "start": 5.176,
+    "end": 5.49
+   },
+   {
+    "text": "over",
+    "start": 5.548,
+    "end": 5.734
+   },
+   {
+    "text": "it.",
+    "start": 5.803,
+    "end": 6.117
+   },
+   {
+    "text": "The",
+    "start": 6.5,
+    "end": 6.616
+   },
+   {
+    "text": "box",
+    "start": 6.662,
+    "end": 6.929
+   },
+   {
+    "text": "fits",
+    "start": 6.999,
+    "end": 7.231
+   },
+   {
+    "text": "the",
+    "start": 7.289,
+    "end": 7.359
+   },
+   {
+    "text": "words.",
+    "start": 7.394,
+    "end": 7.82
+   }
+  ]
+ },
+ {
+  "id": "b3",
+  "start": 8.1,
+  "words": [
+   {
+    "text": "Blur,",
+    "start": 8.1,
+    "end": 8.599
+   },
+   {
+    "text": "pixelate,",
+    "start": 8.634,
+    "end": 9.226
+   },
+   {
+    "text": "solid,",
+    "start": 9.261,
+    "end": 9.725
+   },
+   {
+    "text": "or",
+    "start": 9.76,
+    "end": 9.888
+   },
+   {
+    "text": "erase.",
+    "start": 9.946,
+    "end": 10.437
+   }
+  ]
+ },
+ {
+  "id": "b4",
+  "start": 12.066666666666666,
+  "words": [
+   {
+    "text": "Shott.",
+    "start": 12.067,
+    "end": 12.478
+   }
+  ]
+ }
+]

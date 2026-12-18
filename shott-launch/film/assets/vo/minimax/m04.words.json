@@ -1,0 +1,85 @@
+[
+   {
+      "text": "This is Shot.",
+      "pronounce_text": "This is Shot.",
+      "time_begin": 0.0,
+      "time_end": 1467.3469387755101,
+      "text_begin": 0,
+      "text_end": 13,
+      "pronounce_text_begin": 0,
+      "pronounce_text_end": 13,
+      "is_final_segment": true,
+      "timestamped_words": [
+         {
+            "word": "This",
+            "word_begin": 0,
+            "word_end": 4,
+            "pronounce_word": "This",
+            "pronounce_word_begin": 0,
+            "pronounce_word_end": 4,
+            "time_begin": 42.666666666666664,
+            "time_end": 213.33333333333331
+         },
+         {
+            "word": " ",
+            "word_begin": 4,
+            "word_end": 5,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 4,
+            "pronounce_word_end": 5,
+            "time_begin": 213.33333333333331,
+            "time_end": 256.0
+         },
+         {
+            "word": "is",
+            "word_begin": 5,
+            "word_end": 7,
+            "pronounce_word": "is",
+            "pronounce_word_begin": 5,
+            "pronounce_word_end": 7,
+            "time_begin": 256.0,
+            "time_end": 512.0
+         },
+         {
+            "word": " ",
+            "word_begin": 7,
+            "word_end": 8,
+            "pronounce_word": " ",
+            "pronounce_word_begin": 7,
+            "pronounce_word_end": 8,
+            "time_begin": 512.0,
+            "time_end": 554.6666666666666
+         },
+         {
+            "word": "S",
+            "word_begin": 8,
+            "word_end": 9,
+            "pronounce_word": "S",
+            "pronounce_word_begin": 8,
+            "pronounce_word_end": 9,
+            "time_begin": 554.6666666666666,
+            "time_end": 810.6666666666666
+         },
+         {
+            "word": "hot",
+            "word_begin": 9,
+            "word_end": 12,
+            "pronounce_word": "hot",
+            "pronounce_word_begin": 9,
+            "pronounce_word_end": 12,
+            "time_begin": 810.6666666666666,
+            "time_end": 981.3333333333333
+         },
+         {
+            "word": ".",
+            "word_begin": 12,
+            "word_end": 13,
+            "pronounce_word": ".",
+            "pronounce_word_begin": 12,
+            "pronounce_word_end": 13,
+            "time_begin": 981.3333333333333,
+            "time_end": 1280.0
+         }
+      ]
+   }
+]

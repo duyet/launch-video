@@ -1,0 +1,48 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    #root .ground { position: absolute; inset: 0; background: #f3e9e4; }
+    #root .card { position: absolute; overflow: hidden; transform-origin: 0 0; }
+    #root .card img, #root .card .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .mask img { position: absolute; display: block; }
+    #root .hl { position: absolute; margin: 0; font-size: 96px; line-height: 1.04; letter-spacing: -0.02em; font-weight: 300; white-space: nowrap; opacity: 0; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(20, 20, 22, 0.85); opacity: 0; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.18); }
+    #root .win { position: absolute; overflow: hidden; }
+    #root .win img { position: absolute; left: 0; display: block; }
+    #root .card.shot { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14); }
+
+  </style>
+  <div id="root" data-composition-id="v5" data-width="1080" data-height="1920">
+    <div class="ground"></div>
+    <div class="win" data-layout-allow-overflow id="v5-home"><img id="v5-img" src="assets/captures/v4-home.png" alt="" /></div>
+    <h1 class="hl" id="v5-hl"><span class="w">Private</span> <span class="w">by</span><br /> <b><span class="w">design</span></b> </h1>
+  </div>
+  <script>
+    (function () {
+      const S = SH.scene(576);
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      // Home as V4 left it, framed on the Recent grid in the hero zone.
+      const h = S.C("v4-home"), g = h.points.grid, HX = Math.round((1080 - h.w) / 2), WY = 430, WH = 710;
+      const HY = Math.round(WY + (WH - g[3]) / 2 - g[1]);
+      Object.assign($("#v5-home").style, { left: HX + "px", top: WY + "px", width: h.w + "px", height: WH + "px" });
+      Object.assign($("#v5-img").style, { width: h.w + "px", height: h.h + "px", top: HY - WY + "px" });
+      // 576-594: the camera tilts up Home to its top, the mark and "Make your screenshot beautiful" (V6 pushes in).
+      const TOP = Math.round(WY - 180 * h.scale);
+      tl.to("#v5-img", { y: TOP - HY, duration: S.dur(18), ease: "power2.inOut" }, S.at(576));
+      // The window shortens to stop above the Recent tiles (source y 1338), so no tile tops peek in.
+      tl.to("#v5-home", { height: 684, duration: S.dur(18), ease: "power2.inOut" }, S.at(576));
+      tl.to("#v5-img", { filter: "blur(16px)", duration: S.dur(9), ease: "power2.in" }, S.at(576));
+      tl.to("#v5-img", { filter: "blur(0px)", duration: S.dur(9), ease: "power2.out" }, S.at(585));
+      const hl = $("#v5-hl");
+      hl.style.left = "90px"; hl.style.top = "196px";
+      S.headlineIn(tl, hl, 582);
+      tl.to(hl, { opacity: 0, filter: "blur(8px)", duration: S.dur(5), ease: "power3.in" }, S.at(625));
+      window.__timelines["v5"] = tl;
+    })();
+  </script>
+</template>

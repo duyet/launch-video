@@ -1,0 +1,121 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Geist", sans-serif; color: #141416; }
+    #root .ground { position: absolute; inset: 0; background: #f3e9e4; }
+    #root .card { position: absolute; overflow: hidden; transform-origin: 0 0; }
+    #root .card img, #root .card .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    #root .mask { position: absolute; overflow: hidden; }
+    #root .mask img { position: absolute; display: block; }
+    #root .hl { position: absolute; margin: 0; font-size: 96px; line-height: 1.04; letter-spacing: -0.02em; font-weight: 300; white-space: nowrap; opacity: 0; }
+    #root .hl b { font-weight: 800; }
+    #root .hl .w { display: inline-block; }
+    #root .dot { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(20, 20, 22, 0.85); opacity: 0; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.18); }
+    #root .win { position: absolute; overflow: hidden; }
+    #root .win img { position: absolute; left: 0; display: block; }
+    #root .card.shot { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14); }
+    #root .card img, #root .win img.cut { opacity: 0; }
+    #root .card img.first, #root .win img.first { opacity: 1; }
+    #root .flood { position: absolute; inset: 0; background: linear-gradient(180deg, #fda5ae 0%, #fdba74 50%, #fde589 100%); }
+  </style>
+  <div id="root" data-composition-id="v4" data-width="1080" data-height="1920">
+    <div class="ground"></div>
+    <div class="win" data-layout-allow-overflow id="v4-home"><img id="v4-homeimg" src="assets/captures/v4-home.png" alt="" /></div>
+    <div class="flood" id="v4-flood"></div>
+    <div class="card" data-layout-allow-overflow id="v4-box">
+      <img id="v4-e01" class="first" src="assets/captures/v4-export-01.png" alt="" />
+      <img id="v4-e02" src="assets/captures/v4-export-02.png" alt="" />
+      <img id="v4-e04" src="assets/captures/v4-export-04.png" alt="" />
+    </div>
+    <div class="card shot" data-layout-allow-overflow id="v4-pic"><img class="first" src="assets/captures/v4-pic.png" alt="" /></div>
+    <div class="card" data-layout-allow-overflow id="v4-sbar"><img class="first" src="assets/captures/v4-sbar.png" alt="" /></div>
+    <div class="card" data-layout-allow-overflow id="v4-swatch">
+      <img id="v4-s01" class="first" src="assets/captures/v4-swatch-01.png" alt="" />
+      <img id="v4-s04" src="assets/captures/v4-swatch-04.png" alt="" />
+    </div>
+    <div class="card" data-layout-allow-overflow id="v4-bar">
+      <img id="v4-b01" class="first" src="assets/captures/v4-bar-01.png" alt="" />
+      <img id="v4-b02" src="assets/captures/v4-bar-02.png" alt="" />
+    </div>
+    <div class="card shot" data-layout-allow-overflow id="v4-copied"><img class="first" src="assets/captures/v4-copied.png" alt="" /></div>
+    <h1 class="hl" id="v4-hl"><span class="w">Pick</span> <span class="w">a</span><br /> <b><span class="w">backdrop</span></b> </h1>
+    <div class="dot" data-layout-allow-overflow id="v4-dot"></div>
+  </div>
+  <script>
+    (function () {
+      const S = SH.scene(360);
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      // The export picture in a 560 x 560 box at x 260, y 430; each state centred in it.
+      Object.assign($("#v4-box").style, { left: "260px", top: "430px", width: "560px", height: "560px", overflow: "visible" });
+      ["01", "02", "04"].forEach((k) => {
+        const c = S.C("v4-export-" + k);
+        Object.assign($("#v4-e" + k).style, { width: c.w + "px", height: c.h + "px", left: Math.round((560 - c.w) / 2) + "px", top: Math.round((560 - c.h) / 2) + "px" });
+      });
+      // Under it: the editor's tool bar, then the swatch row once the panel opens, then the tool bar again for Copy.
+      const sbar = S.card($("#v4-sbar"), "v4-sbar", Math.round((1080 - S.C("v4-sbar").w) / 2), 990);
+      const sw = S.card($("#v4-swatch"), "v4-swatch-01", Math.round((1080 - S.C("v4-swatch-01").w) / 2), 996);
+      const bar = S.card($("#v4-bar"), "v4-bar-01", Math.round((1080 - S.C("v4-bar-01").w) / 2), 990);
+      gsap.set(["#v4-swatch", "#v4-bar", "#v4-pic", "#v4-copied", "#v4-home"], { opacity: 0 });
+      const hl = $("#v4-hl");
+      hl.style.left = "90px"; hl.style.top = "196px";
+      // 360-368: the whip lands; the bare picture and its tool bar rise in.
+      tl.fromTo(["#v4-box", "#v4-sbar"], { y: 1500, filter: "blur(18px)" }, { y: 0, filter: "blur(0px)", duration: S.dur(8), ease: "power3.out" }, S.at(360));
+      S.headlineIn(tl, hl, 366);
+      // 378: on "backdrop" the finger presses the Backdrop tool: the panel opens on the first gradient.
+      const dot = $("#v4-dot");
+      const tool = S.pt(sbar, "v4-sbar", "backdrop");
+      S.dotEnter(tl, dot, tool, 366, 11, [tool[0], 1400]);
+      S.dotPress(tl, dot, 378);
+      tl.set("#v4-sbar", { opacity: 0 }, S.at(378));
+      tl.set("#v4-swatch", { opacity: 1 }, S.at(378));
+      S.cut(tl, $("#v4-e02"), $("#v4-e01"), 378);
+      // 396: the third gradient, pink to yellow.
+      S.dotMove(tl, dot, S.pt(sw, "v4-swatch-01", "swatch3"), 386, 9);
+      S.dotPress(tl, dot, 396);
+      S.cut(tl, $("#v4-s04"), $("#v4-s01"), 396);
+      S.cut(tl, $("#v4-e04"), $("#v4-e02"), 396);
+      // 422: the panel closes; the tool bar is back for Copy.
+      tl.to("#v4-swatch", { opacity: 0, filter: "blur(8px)", duration: S.dur(4), ease: "power3.in" }, S.at(418));
+      tl.fromTo("#v4-bar", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: S.dur(4), ease: "expo.out", immediateRender: false }, S.at(422));
+      // 432: Copy, on the bar 7 downbeat, pressed on the capsule's glyph; the finger lifts at once.
+      const copy = S.pt(bar, "v4-bar-01", "copy");
+      S.dotMove(tl, dot, copy, 423, 8);
+      S.dotPress(tl, dot, 432);
+      S.dotExit(tl, dot, 434, 5);
+      S.cut(tl, $("#v4-b02"), $("#v4-b01"), 432);
+      tl.to(["#v4-hl", "#v4-bar"], { opacity: 0, filter: "blur(8px)", duration: S.dur(5), ease: "power3.in" }, S.at(435));
+      // 432-452: the gradient floods the frame and the picture grows to fill the hero zone.
+      const e4 = S.C("v4-export-04"), pc = S.C("v4-pic");
+      const pic = S.card($("#v4-pic"), "v4-pic", Math.round((1080 - pc.w) / 2), 400);
+      const sx = 260 + Math.round((560 - e4.w) / 2), sy = 430 + Math.round((560 - e4.h) / 2), k0 = e4.h / pc.h;
+      tl.set("#v4-box", { opacity: 0 }, S.at(432));
+      tl.set("#v4-pic", { opacity: 1 }, S.at(432));
+      tl.fromTo("#v4-pic", { x: sx - pic.x, y: sy - pic.y, scale: k0 }, { x: 0, y: 0, scale: 1, duration: S.dur(20), ease: "power2.inOut", immediateRender: false }, S.at(432));
+      const cx = sx + e4.w / 2, cy = sy + e4.h / 2;
+      tl.fromTo("#v4-flood", { clipPath: "circle(0px at " + cx + "px " + cy + "px)" }, { clipPath: "circle(2300px at " + cx + "px " + cy + "px)", duration: S.dur(20), ease: "power2.inOut" }, S.at(432));
+      // 448: the real Copied card; 486 it leaves.
+      const cc = S.C("v4-copied");
+      S.card($("#v4-copied"), "v4-copied", Math.round((1080 - cc.w) / 2), Math.round(pic.y + pic.h / 2 - cc.h / 2));
+      tl.fromTo("#v4-copied", { scale: 0.9, transformOrigin: "50% 50%" }, { scale: 1, duration: S.dur(10), ease: S.spring }, S.at(448));
+      tl.to("#v4-copied", { opacity: 1, duration: S.dur(3), ease: "none" }, S.at(448));
+      tl.to("#v4-copied", { opacity: 0, filter: "blur(8px)", duration: S.dur(5), ease: "power3.in" }, S.at(486));
+      // 504-524: on "paste" the picture is carried onto its thumbnail in the first Recent tile; the page floods back.
+      // Home is framed on the Recent grid inside the hero zone (x 178-902, y 430-1140); V5 tilts up from here.
+      const h = S.C("v4-home"), g = h.points.grid, HX = Math.round((1080 - h.w) / 2), WY = 430, WH = 710;
+      const HY = Math.round(WY + (WH - g[3]) / 2 - g[1]);
+      Object.assign($("#v4-home").style, { left: HX + "px", top: WY + "px", width: h.w + "px", height: WH + "px" });
+      Object.assign($("#v4-homeimg").style, { width: h.w + "px", height: h.h + "px", top: HY - WY + "px" });
+      const pv = h.points.preview;
+      const k = pv[3] / pic.h;
+      const tx = HX + pv[0] + pv[2] / 2, ty = HY + pv[1] + pv[3] / 2;
+      tl.to("#v4-pic", { x: tx - pic.w * k / 2 - pic.x, y: ty - pic.h * k / 2 - pic.y, scale: k, duration: S.dur(20), ease: "power2.inOut" }, S.at(504));
+      tl.fromTo("#v4-pic", { filter: "blur(0px)" }, { filter: "blur(6px)", duration: S.dur(10), ease: "power2.in", immediateRender: false }, S.at(504));
+      tl.to("#v4-pic", { filter: "blur(0px)", duration: S.dur(10), ease: "power2.out" }, S.at(514));
+      tl.to("#v4-flood", { opacity: 0, duration: S.dur(20), ease: "power2.inOut" }, S.at(504));
+      tl.to("#v4-home", { opacity: 1, duration: S.dur(14), ease: "power2.out" }, S.at(508));
+      tl.set("#v4-pic", { opacity: 0 }, S.at(524));
+      window.__timelines["v4"] = tl;
+    })();
+  </script>
+</template>
