@@ -4,7 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repo structure
 
-This repo holds multiple launch videos, one per top-level folder (e.g. `build-agent-intro/`). Each folder is an **independent Remotion + Bun project** — its own `package.json`, `tsconfig.json`, `remotion.config.ts`, `bun.lock`, and `src/`. There is no shared root-level package.json; `cd` into a video's folder before running any command.
+This repo holds multiple launch videos, one per top-level folder (e.g. `build-agent-intro/`).
+
+The `aidr-*` and `shott-*` folders are **HyperFrames** films (HTML rendered to video), moved here from `duyet/aidr` `videos/` and the Shott launch work in Dec 2026. Each one's `BRIEF.md` (or `direction/` for `shott-launch`) says how to rebuild it. Every command runs from that folder: `node scripts/<step>.mjs`, then `npx hyperframes@0.8.181 lint|snapshot|render`. Render output, captures and raw recordings stay out of git. The AI;DR films read the voice cast (`videos/brand/voices.json`), the ElevenLabs script (`videos/releases/scripts/tts-elevenlabs.mjs`) and the review rubric from an aidr checkout: set `AIDR_REPO`, which defaults to `../aidr` next to this repo. How those films were built and checked: `videos/docs/workflow.md` in aidr, section "Films cut from a screen recording". AnyRouter films live in `AnyRouterHQ/video`, not here.
+
+`build-agent-intro/` is an **independent Remotion + Bun project** — its own `package.json`, `tsconfig.json`, `remotion.config.ts`, `bun.lock`, and `src/`. There is no shared root-level package.json; `cd` into a video's folder before running any command.
 
 Standard layout inside a video folder:
 ```

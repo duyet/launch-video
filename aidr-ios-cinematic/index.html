@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>AI;DR iPhone — cinematic review</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Source Sans 3 Variable";
+        font-style: normal;
+        font-weight: 200 900;
+        font-display: block;
+        src: url("assets/fonts/captured-source-sans-3-latin-wght-normal-BqRLTx4X.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "EB Garamond Variable";
+        font-style: normal;
+        font-weight: 400 800;
+        font-display: block;
+        src: url("assets/fonts/captured-eb-garamond-latin-wght-normal-CRpggXlh.woff2") format("woff2");
+      }
+      body { margin: 0; background: #000; }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+      .clip { position: absolute; inset: 0; overflow: hidden; background: #000; }
+      .plate { position: absolute; inset: 0; }
+      .plate img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform-origin: 50% 100%;
+      }
+      /* A circle set below the frame, so the subject reads as a curve, not a rectangle. */
+      .world {
+        position: absolute;
+        width: 2400px;
+        height: 2400px;
+        left: 50%;
+        margin-left: -1200px;
+        bottom: -1760px;
+        border-radius: 50%;
+        overflow: hidden;
+      }
+      .world img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 18%;
+        transform-origin: 50% 30%;
+      }
+      .world.story img { object-position: 82% 38%; }
+      .world.days img { object-position: center 38%; }
+      .copy {
+        position: absolute;
+        left: 120px;
+        right: 120px;
+        top: 168px;
+        text-align: center;
+      }
+      .copy h1 {
+        margin: 0;
+        font-family: "EB Garamond Variable", "Times New Roman", serif;
+        font-weight: 500;
+        font-size: 84px;
+        line-height: 1.02;
+        letter-spacing: -0.025em;
+        color: #f7f4ee;
+      }
+      .copy p, .end p {
+        margin: 18px 0 0;
+        font-family: "Source Sans 3 Variable", sans-serif;
+        font-weight: 400;
+        font-size: 34px;
+        line-height: 1.25;
+        color: rgba(247, 244, 238, 0.9);
+      }
+      .end {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 200px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+      }
+      .end img { width: 132px; height: 132px; }
+      .end p { margin: 0; font-size: 28px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="24">
+      <section class="clip" id="s0" data-start="0" data-duration="3" data-track-index="1">
+        <div class="plate" id="plate0"><img src="assets/plates/01-limb-dawn.jpg" alt="" /></div>
+        <div class="copy" id="copy0">
+          <h1>AI news never stops.</h1>
+          <p>You are allowed to.</p>
+        </div>
+      </section>
+
+      <section class="clip" id="s1" data-start="3" data-duration="3" data-track-index="1">
+        <div class="world story" id="world1"><img src="assets/ui/cuts/hero-tight.jpg" alt="" /></div>
+        <div class="copy" id="copy1">
+          <h1>One story at a time.</h1>
+          <p>Swipe up for the next.</p>
+        </div>
+      </section>
+
+      <section class="clip" id="s2" data-start="6" data-duration="3" data-track-index="1">
+        <div class="plate" id="plate2"><img src="assets/plates/02-limb-yellow.jpg" alt="" /></div>
+        <div class="copy" id="copy2">
+          <h1>One edition a day.</h1>
+          <p>Ranked. Then it ends.</p>
+        </div>
+      </section>
+
+      <section class="clip" id="s3" data-start="9" data-duration="3" data-track-index="1">
+        <div class="world days" id="world3"><img src="assets/ui/cuts/calendar-tight.jpg" alt="" /></div>
+        <div class="copy" id="copy3">
+          <h1>Every past edition.</h1>
+          <p>One tap away.</p>
+        </div>
+      </section>
+
+      <section class="clip" id="s4" data-start="12" data-duration="3" data-track-index="1">
+        <div class="plate" id="plate4"><img src="assets/plates/06-dial-brass.jpg" alt="" /></div>
+        <div class="copy" id="copy4">
+          <h1>Read it with no account.</h1>
+          <p>And no ads.</p>
+        </div>
+      </section>
+
+      <section class="clip" id="s5" data-start="15" data-duration="3" data-track-index="1">
+        <div class="plate" id="plate5"><img src="assets/plates/02-limb-yellow.jpg" alt="" /></div>
+        <div class="copy" id="copy5">
+          <h1>Two languages.</h1>
+          <p>English and Vietnamese.</p>
+        </div>
+      </section>
+
+      <section class="clip" id="s6" data-start="18" data-duration="3" data-track-index="1">
+        <div class="plate" id="plate6"><img src="assets/plates/16-paper-edge.jpg" alt="" /></div>
+        <div class="copy" id="copy6">
+          <h1>On your iPhone.</h1>
+          <p>The last edition stays.</p>
+        </div>
+      </section>
+
+      <section class="clip" id="s7" data-start="21" data-duration="3" data-track-index="1">
+        <div class="plate" id="plate7"><img src="assets/plates/17-limb-end.jpg" alt="" /></div>
+        <div class="end" id="end">
+          <img id="logo" src="assets/logo.svg" alt="" />
+          <p>aidr.today/ios</p>
+        </div>
+      </section>
+
+      <audio id="bed" src="assets/music/bed.m4a" data-start="0" data-duration="24" data-track-index="8" data-volume="0.9"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const shots = [
+        ["#plate0 img", "#copy0", 0],
+        ["#world1 img", "#copy1", 3],
+        ["#plate2 img", "#copy2", 6],
+        ["#world3 img", "#copy3", 9],
+        ["#plate4 img", "#copy4", 12],
+        ["#plate5 img", "#copy5", 15],
+        ["#plate6 img", "#copy6", 18],
+      ];
+      for (const [plate, copy, t] of shots) {
+        tl.fromTo(plate, { scale: 1.18 }, { scale: 1.26, duration: 3, ease: "none" }, t);
+        tl.fromTo(copy + " h1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, t + 0.15);
+        tl.fromTo(copy + " p", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, t + 0.32);
+      }
+      tl.fromTo("#plate7 img", { scale: 1.06 }, { scale: 1.0, duration: 3, ease: "power1.out" }, 21);
+      tl.fromTo("#logo", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 21.2);
+      tl.fromTo("#end p", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 21.5);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

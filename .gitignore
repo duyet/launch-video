@@ -1,3 +1,38 @@
 node_modules/
 .DS_Store
 *.log
+
+# HyperFrames films: render output, captures and per-machine caches stay out of git
+**/renders/
+**/capture/
+**/snapshots/
+**/.hyperframes/
+**/.waveform-cache/
+**/.thumbnails/
+**/audio_request.json
+**/audio_engine_meta.json
+
+# AI;DR films: files each project's scripts build from capture/ and data/
+aidr-feature-app-tour/index.html
+aidr-feature-app-tour/assets/plate.mp4
+aidr-feature-app-tour/assets/music/bed-film.wav
+aidr-feature-paper-of-the-day/index.html
+aidr-feature-paper-of-the-day/assets/plate.mp4
+aidr-launch-2026-9x16/assets/
+aidr-launch-2026/assets/bgm/bed.mp3
+aidr-promo-chrome-ext/9x16/assets/
+aidr-promo-chrome-ext/assets/bgm/
+aidr-promo-chrome-ext/cover/
+aidr-promo-chrome-ext/9x16/cover/
+aidr-promo-ios-launch/*/assets/
+aidr-promo-ios-launch/assets/bgm/
+aidr-promo-ios-launch/assets/live/
+aidr-promo-ios-launch/cover/
+aidr-promo-ios-launch/*/cover/
+aidr-promo-ios-launch/cuts/*/assets
+aidr-promo-ios-launch/cuts/*/cover/assets
+aidr-ios-cinematic/assets/ui/
+
+# Shott launch: raw inputs and final output live outside git
+shott-launch/raw/
+shott-launch/out/
