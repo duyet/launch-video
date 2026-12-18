@@ -2,6 +2,9 @@ node_modules/
 .DS_Store
 *.log
 
+# The aidr-launch* films stay in duyet/aidr (the daily reel and release films use their assets)
+aidr-launch*/
+
 # HyperFrames films: render output, captures and per-machine caches stay out of git
 **/renders/
 **/capture/
@@ -18,8 +21,6 @@ aidr-feature-app-tour/assets/plate.mp4
 aidr-feature-app-tour/assets/music/bed-film.wav
 aidr-feature-paper-of-the-day/index.html
 aidr-feature-paper-of-the-day/assets/plate.mp4
-aidr-launch-2026-9x16/assets/
-aidr-launch-2026/assets/bgm/bed.mp3
 aidr-promo-chrome-ext/9x16/assets/
 aidr-promo-chrome-ext/assets/bgm/
 aidr-promo-chrome-ext/cover/
